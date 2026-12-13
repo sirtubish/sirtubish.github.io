@@ -1,10 +1,11 @@
 <!DOCTYPE html><html lang="tr"><head><meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
-<title>En Sevdiğim Öğretmenime</title><style>
+<link id="dynFavicon" rel="icon">
+<title>Sir Tubish ✨</title><style>
 @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:wght@400;500;600&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#060811;min-height:100dvh;overflow-x:hidden;overflow-y:auto;font-family:'Poppins',sans-serif;color:#fff;user-select:none;-webkit-tap-highlight-color:transparent}
-body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(66px + env(safe-area-inset-top)) 14px calc(30px + env(safe-area-inset-bottom))}
+body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(66px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom))}
 #c{position:fixed;inset:0;pointer-events:none;z-index:99}
 .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}.orb{position:absolute;width:360px;height:360px;border-radius:50%;will-change:transform;animation:dr 9s infinite alternate}
 .b{background:radial-gradient(circle,rgba(164,36,75,.42) 0%,transparent 70%);top:5%;left:-110px}.m{background:radial-gradient(circle,rgba(43,108,176,.42) 0%,transparent 70%);bottom:5%;right:-110px;animation-delay:-4s}@keyframes dr{to{transform:translate3d(25px,-20px,0)}}
@@ -29,6 +30,14 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .top-bar{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;z-index:50;pointer-events:none}
 .top-bar button{pointer-events:auto;background:rgba(15,23,42,.88);backdrop-filter:blur(8px);border:1px solid rgba(165,180,252,.38);color:#fff;border-radius:999px;padding:10px 15px;font-size:.8rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s;min-height:40px}
 .top-bar button:active{transform:scale(.96)}
+
+#menuOpenBtn.menu-attention{border-color:rgba(255,209,102,.85);animation:goldPulse 2.1s infinite ease-in-out}
+@keyframes goldPulse{
+  0%,100%{box-shadow:0 0 0 0 rgba(255,209,102,.48),0 0 12px rgba(255,209,102,.28)}
+  50%{box-shadow:0 0 0 6px rgba(255,209,102,0),0 0 20px rgba(255,209,102,.58)}
+}
+.menu-badge{background:rgba(255,209,102,.2);border:1px solid rgba(255,209,102,.55);color:#ffd166;font-size:.67rem;font-weight:600;padding:2px 7px;border-radius:999px;line-height:1.2}
+.menu-badge.hidden{display:none}
 
 .drawer-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.72);backdrop-filter:blur(4px);z-index:60;display:none;align-items:flex-start;justify-content:flex-start;padding:calc(62px + env(safe-area-inset-top)) 14px 16px}
 .drawer-backdrop.open{display:flex}
@@ -65,6 +74,14 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .ay-subtag{font-size:.68rem;color:rgba(144,213,245,.9);font-weight:500}
 .ay-meal{font-size:clamp(.85rem,3.5vw,.97rem);line-height:1.62;color:#f8fafc;margin-bottom:6px}
 .ay-src{font-size:.74rem;color:rgba(144,213,245,.92);font-weight:500}
+
+.quick-grid{margin-top:12px;max-width:440px;width:94%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;z-index:3}
+.quick-card{background:linear-gradient(145deg,rgba(28,16,36,.88),rgba(15,28,54,.88));border:1px solid rgba(165,180,252,.28);border-radius:15px;padding:11px 12px;color:#f8fafc;text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:52px;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:.18s;touch-action:manipulation}
+.quick-card:hover{border-color:rgba(255,209,102,.6);transform:translateY(-1px)}
+.quick-card:active{transform:scale(.97);background:rgba(255,209,102,.15)}
+.quick-ic{font-size:1.05rem;flex-shrink:0}
+.quick-txt{font-size:.77rem;font-weight:500;line-height:1.25}
+
 .ht{margin-top:10px;font-size:.72rem;color:rgba(255,255,255,.45);z-index:3;text-align:center}
 
 .panel{max-width:430px;width:94%;padding:16px 14px;background:linear-gradient(145deg,rgba(32,16,36,.93),rgba(16,28,54,.93));border:1px solid rgba(165,180,252,.32);border-radius:22px;box-shadow:0 16px 36px rgba(0,0,0,.65);text-align:center;z-index:3}
@@ -131,7 +148,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 <div class="edge-frame" id="edgeFrame"></div>
 
 <div class="top-bar">
-  <button id="menuOpenBtn" type="button">☰ Menü</button>
+  <button id="menuOpenBtn" class="menu-attention" type="button"><span>☰ Menü</span><span id="menuSixBadge" class="menu-badge">6 Bölüm</span></button>
   <button id="soundToggleBtn" type="button">🔊 Ses Açık</button>
 </div>
 
@@ -149,7 +166,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 </div>
 
 <div class="view active" id="view-home">
-  <div class="hero-badge">En Sevdiğim Öğretmenime ✨</div>
+  <div class="hero-badge">Tuba Hocama ✨</div>
   <div class="sc" id="s"><div class="rb"></div></div>
   <div class="bouquet-note">Her zaman farklı kombinasyon ✨</div>
   <div class="mb"><p>"Bir hoş sadâ bırakanın kadrini bilir cân elbet,<br>İhsân eden el, dâima sultân olur elbet."</p></div>
@@ -160,6 +177,14 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
     </div>
     <div class="ay-meal" id="ayMeal"></div>
     <div class="ay-src" id="aySrc"></div>
+  </div>
+  <div class="quick-grid" id="homeQuickGrid">
+    <button class="quick-card" data-view="stress" type="button"><span class="quick-ic">🫧</span><span class="quick-txt">Stres Atma</span></button>
+    <button class="quick-card" data-view="mood" type="button"><span class="quick-ic">🎚️</span><span class="quick-txt">Şu Anki Modum</span></button>
+    <button class="quick-card" data-view="notes" type="button"><span class="quick-ic">📝</span><span class="quick-txt">Kendine Bir Not Bırak</span></button>
+    <button class="quick-card" data-view="zikir" type="button"><span class="quick-ic">📿</span><span class="quick-txt">Zikirmatik</span></button>
+    <button class="quick-card" data-view="catch" type="button"><span class="quick-ic">⚽</span><span class="quick-txt">Trabzon Kelime Yağmuru</span></button>
+    <button class="quick-card" data-view="runner" type="button"><span class="quick-ic">🏃</span><span class="quick-txt">Engel Atlama</span></button>
   </div>
   <div class="ht">Parmağını ekranda gezdir veya bukete dokun haburada ✨</div>
 </div>
@@ -371,7 +396,13 @@ renderScreenEdgeFlowers();
 window.addEventListener('resize', renderScreenEdgeFlowers);
 
 const drawer = document.getElementById('drawer');
-document.getElementById('menuOpenBtn').onclick = () => drawer.classList.toggle('open');
+const menuOpenBtn = document.getElementById('menuOpenBtn');
+const menuSixBadge = document.getElementById('menuSixBadge');
+menuOpenBtn.onclick = () => {
+  menuOpenBtn.classList.remove('menu-attention');
+  menuSixBadge.classList.add('hidden');
+  drawer.classList.toggle('open');
+};
 drawer.onclick = () => drawer.classList.remove('open');
 
 const views = {
@@ -383,14 +414,18 @@ const views = {
   catch: document.getElementById('view-catch'),
   runner: document.getElementById('view-runner')
 };
+function navigateToView(v, closeDrawer) {
+  if (!views[v]) return;
+  document.querySelectorAll('.menu-item').forEach(m => m.classList.toggle('active', m.dataset.view === v));
+  Object.keys(views).forEach(k => views[k].classList.toggle('active', k === v));
+  if (closeDrawer) drawer.classList.remove('open');
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
 document.querySelectorAll('.menu-item').forEach(btn => {
-  btn.onclick = () => {
-    const v = btn.dataset.view;
-    document.querySelectorAll('.menu-item').forEach(m => m.classList.remove('active'));
-    btn.classList.add('active');
-    Object.keys(views).forEach(k => views[k].classList.toggle('active', k === v));
-    drawer.classList.remove('open');
-  };
+  btn.onclick = () => navigateToView(btn.dataset.view, true);
+});
+document.querySelectorAll('#homeQuickGrid .quick-card').forEach(card => {
+  card.onclick = () => navigateToView(card.dataset.view, false);
 });
 
 function getTodayKey() {
@@ -1062,4 +1097,43 @@ s.onclick = e => {
 };
 onpointermove = e => st(e.clientX, e.clientY, 2);
 onpointerdown = e => st(e.clientX, e.clientY, 10);
+
+const baseTitle = 'Sir Tubish';
+const titleFrames = [
+  `${baseTitle} ✨`,
+  `${baseTitle} 🌸`,
+  `${baseTitle} ⚽`,
+  `${baseTitle} 💫`
+];
+let tIdx = 0;
+setInterval(() => {
+  if (document.hidden) return;
+  tIdx = (tIdx + 1) % titleFrames.length;
+  document.title = titleFrames[tIdx];
+}, 1400);
+
+const favCanvas = document.createElement('canvas');
+favCanvas.width = 32;
+favCanvas.height = 32;
+const favCtx = favCanvas.getContext('2d');
+const favLink = document.getElementById('dynFavicon');
+const favColors = ['#e5829e', '#ffd166', '#90d5f5'];
+let fIdx = 0;
+function updateFavicon() {
+  if (!favLink || document.hidden) return;
+  const col = favColors[fIdx % favColors.length];
+  favCtx.clearRect(0, 0, 32, 32);
+  favCtx.beginPath();
+  favCtx.arc(16, 16, 13, 0, Math.PI * 2);
+  favCtx.fillStyle = col;
+  favCtx.fill();
+  favCtx.beginPath();
+  favCtx.arc(16, 16, 5, 0, Math.PI * 2);
+  favCtx.fillStyle = '#060811';
+  favCtx.fill();
+  favLink.href = favCanvas.toDataURL('image/png');
+  fIdx++;
+}
+updateFavicon();
+setInterval(updateFavicon, 900);
 </script></body></html>
