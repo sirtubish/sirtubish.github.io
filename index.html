@@ -195,15 +195,11 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .l-btn:active{transform:scale(.96);background:rgba(56,189,248,.3)}
 .l-btn.reset{flex:0 0 auto;min-width:64px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#cbd5e1}
 
-/* Güzellik & Bakım Köşesi */
-.beauty-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;text-align:left}
-@media (max-width:400px){.beauty-grid{grid-template-columns:1fr}}
-.beauty-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
-.beauty-item.done{border-color:rgba(110,231,183,.55);background:rgba(16,185,129,.12)}
-.beauty-title{font-size:.8rem;font-weight:600;color:#ffd166;display:flex;align-items:center;justify-content:space-between;gap:6px}
-.beauty-desc{font-size:.72rem;color:rgba(255,255,255,.78);line-height:1.4}
-
-.quick-grid{max-width:480px;width:96%;margin-top:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;z-index:3}
+/* Sekme & Kart Izgaraları */
+.section-tabs{max-width:480px;width:96%;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px;margin-bottom:4px;z-index:3}
+.sec-tab{background:rgba(255,255,255,.06);border:1px solid rgba(165,180,252,.24);color:#e2e8f0;border-radius:999px;padding:7px 12px;font-size:.74rem;font-weight:500;cursor:pointer;min-height:36px;transition:.18s}
+.sec-tab.active{background:rgba(255,209,102,.2);border-color:#ffd166;color:#ffd166;font-weight:600}
+.tab-group-grid{max-width:480px;width:96%;margin-top:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;z-index:3}
 .quick-card{background:linear-gradient(145deg,rgba(28,16,36,.88),rgba(15,28,54,.88));border:1px solid rgba(165,180,252,.28);border-radius:15px;padding:11px 12px;color:#f8fafc;text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:52px;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:.18s;touch-action:manipulation}
 .quick-card:hover{border-color:rgba(255,209,102,.6);transform:translateY(-1px)}
 .quick-card:active{transform:scale(.97);background:rgba(255,209,102,.15)}
@@ -295,7 +291,6 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .g-chip{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#f8fafc}
 .g-chip.active{border-color:#6ee7b7;color:#a7f3d0;background:rgba(16,185,129,.16)}
 
-
 body.sky-rain .bm-wash{background:linear-gradient(180deg,rgba(15,23,42,.35) 0%,rgba(37,99,235,.14) 65%,rgba(6,8,17,.22) 100%)}
 body.sky-rain .st{opacity:.25}
 body.sky-sunset .bm-wash{background:linear-gradient(135deg,rgba(249,115,22,.14) 0%,rgba(164,36,75,.16) 52%,rgba(37,99,235,.10) 100%)}
@@ -313,7 +308,6 @@ body.sky-snow .st{opacity:.78}
 .wheel-readout.spinning{transform:scale(1.03);border-color:#ffd166}
 
 .timer-display{font-size:2.1rem;font-weight:700;color:#ffd166;text-align:center;margin:8px 0 10px;letter-spacing:1px}
-
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="bg"><div class="orb b"></div><div class="orb m"></div></div>
@@ -462,17 +456,29 @@ body.sky-snow .st{opacity:.78}
     </div>
   </div>
 
-  <div class="quick-grid" id="homeQuickGrid">
+  <div class="section-tabs" id="homeCategoryTabs" role="tablist">
+    <button class="sec-tab active" data-cat="mola" type="button">🌿 Bahçe &amp; Mola</button>
+    <button class="sec-tab" data-cat="oyun" type="button">🎮 Oyunlar</button>
+    <button class="sec-tab" data-cat="ic" type="button">💛 Mod &amp; Not</button>
+  </div>
+
+  <div class="tab-group-grid" id="homeQuickGrid" data-cat-panel="mola">
     <button class="quick-card" data-view="garden" type="button"><span class="quick-ic">🌷</span><span class="quick-txt">Çiçek Bahçesi</span></button>
     <button class="quick-card" data-view="deeds" type="button"><span class="quick-ic">💛</span><span class="quick-txt">İyilik Bankası</span></button>
     <button class="quick-card" data-view="wheel" type="button"><span class="quick-ic">🎡</span><span class="quick-txt">Şans Çarkı</span></button>
     <button class="quick-card" data-view="timer" type="button"><span class="quick-ic">⏱️</span><span class="quick-txt">Mola Zamanlayıcısı</span></button>
     <button class="quick-card" data-view="drinks" type="button"><span class="quick-ic">☕</span><span class="quick-txt">Çay &amp; Kahve Molası</span></button>
+    <button class="quick-card" data-view="stress" type="button"><span class="quick-ic">🫧</span><span class="quick-txt">Stres Atma</span></button>
+  </div>
+
+  <div class="tab-group-grid" id="homeGameGrid" data-cat-panel="oyun" style="display:none">
     <button class="quick-card" data-view="snake" type="button"><span class="quick-ic">🐍</span><span class="quick-txt">Yılan Oyunu</span></button>
     <button class="quick-card" data-view="catch" type="button"><span class="quick-ic">⚽</span><span class="quick-txt">Kelime Yağmuru</span></button>
     <button class="quick-card" data-view="reflex" type="button"><span class="quick-ic">⚡</span><span class="quick-txt">Hızlı Refleks</span></button>
     <button class="quick-card" data-view="runner" type="button"><span class="quick-ic">🏃</span><span class="quick-txt">Engel Atlama</span></button>
-    <button class="quick-card" data-view="stress" type="button"><span class="quick-ic">🫧</span><span class="quick-txt">Stres Atma</span></button>
+  </div>
+
+  <div class="tab-group-grid" id="homeInnerGrid" data-cat-panel="ic" style="display:none">
     <button class="quick-card" data-view="mood" type="button"><span class="quick-ic">🎚️</span><span class="quick-txt">Şu Anki Modum</span></button>
     <button class="quick-card" data-view="notes" type="button"><span class="quick-ic">📝</span><span class="quick-txt">Kendine Bir Not Bırak</span></button>
     <button class="quick-card" data-view="zikir" type="button"><span class="quick-ic">📿</span><span class="quick-txt">Zikirmatik</span></button>
@@ -513,7 +519,7 @@ body.sky-snow .st{opacity:.78}
 
       <div class="garden-card">
         <div>
-          <div class="garden-title"><span>🌱 Çiçek Büyüt</span><span id="gGrowCostLabel">15 🪙 + 1 💧</span></div>
+          <div class="garden-title"><span>🌱 Çiçek Büyüt</span><span id="gGrowCostLabel">12 🪙 + 1 💧</span></div>
           <div class="garden-desc">Bahçedeki çiçekleri 1 seviye büyütür (Max Sv.30).</div>
         </div>
         <button class="mini-refresh-btn g-grow-flower" id="gGrowFlowerBtn" type="button">Büyüt (+1 Sv)</button>
@@ -521,50 +527,50 @@ body.sky-snow .st{opacity:.78}
 
       <div class="garden-card" id="gCardFence">
         <div>
-          <div class="garden-title"><span>🪵 Ahşap Çit</span><span>35 🪙</span></div>
+          <div class="garden-title"><span>🪵 Ahşap Çit</span><span>65 🪙</span></div>
           <div class="garden-desc">Bahçe çevresini ahşap çitlerle çevirir.</div>
         </div>
-        <button class="mini-refresh-btn g-buy-item" data-item="fence" data-cost="35" type="button">Çit Kur (35 🪙)</button>
-      </div>
-
-      <div class="garden-card" id="gCardWall">
-        <div>
-          <div class="garden-title"><span>🧱 Taş Duvar</span><span>60 🪙</span></div>
-          <div class="garden-desc">Bahçeye taş duvar örer.</div>
-        </div>
-        <button class="mini-refresh-btn g-buy-item" data-item="wall" data-cost="60" type="button">Duvar Ör (60 🪙)</button>
-      </div>
-
-      <div class="garden-card" id="gCardHouse">
-        <div>
-          <div class="garden-title"><span>🏡 Bahçe Evi</span><span>110 🪙</span></div>
-          <div class="garden-desc">Bahçeye şirin bir ev kurar.</div>
-        </div>
-        <button class="mini-refresh-btn g-buy-item" data-item="house" data-cost="110" type="button">Ev Kur (110 🪙)</button>
-      </div>
-
-      <div class="garden-card" id="gCardWell">
-        <div>
-          <div class="garden-title"><span>⛲ Bahçe Çeşmesi</span><span>50 🪙</span></div>
-          <div class="garden-desc">Serin su akan taş çeşme ekler.</div>
-        </div>
-        <button class="mini-refresh-btn g-buy-item" data-item="well" data-cost="50" type="button">Çeşme Kur (50 🪙)</button>
+        <button class="mini-refresh-btn g-buy-item" data-item="fence" data-cost="65" type="button">Çit Kur (65 🪙)</button>
       </div>
 
       <div class="garden-card" id="gCardLantern">
         <div>
-          <div class="garden-title"><span>🏮 Bahçe Fenerleri</span><span>45 🪙</span></div>
+          <div class="garden-title"><span>🏮 Bahçe Fenerleri</span><span>85 🪙</span></div>
           <div class="garden-desc">Akşam/gece bahçeyi sıcak ışıkla aydınlatır.</div>
         </div>
-        <button class="mini-refresh-btn g-buy-item" data-item="lantern" data-cost="45" type="button">Fener As (45 🪙)</button>
+        <button class="mini-refresh-btn g-buy-item" data-item="lantern" data-cost="85" type="button">Fener As (85 🪙)</button>
+      </div>
+
+      <div class="garden-card" id="gCardWell">
+        <div>
+          <div class="garden-title"><span>⛲ Bahçe Çeşmesi</span><span>105 🪙</span></div>
+          <div class="garden-desc">Serin su akan taş çeşme ekler.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="well" data-cost="105" type="button">Çeşme Kur (105 🪙)</button>
       </div>
 
       <div class="garden-card" id="gCardButterfly">
         <div>
-          <div class="garden-title"><span>🦋 Kelebekler</span><span>55 🪙</span></div>
+          <div class="garden-title"><span>🦋 Kelebekler</span><span>120 🪙</span></div>
           <div class="garden-desc">Çiçeklerin arasında uçuşan kelebekler getirir.</div>
         </div>
-        <button class="mini-refresh-btn g-buy-item" data-item="butterfly" data-cost="55" type="button">Kelebek Çağır (55 🪙)</button>
+        <button class="mini-refresh-btn g-buy-item" data-item="butterfly" data-cost="120" type="button">Kelebek Çağır (120 🪙)</button>
+      </div>
+
+      <div class="garden-card" id="gCardWall">
+        <div>
+          <div class="garden-title"><span>🧱 Taş Duvar</span><span>140 🪙</span></div>
+          <div class="garden-desc">Bahçeye taş duvar örer.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="wall" data-cost="140" type="button">Duvar Ör (140 🪙)</button>
+      </div>
+
+      <div class="garden-card" id="gCardHouse">
+        <div>
+          <div class="garden-title"><span>🏡 Bahçe Evi</span><span>210 🪙</span></div>
+          <div class="garden-desc">Bahçeye şirin bir ev kurar.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="house" data-cost="210" type="button">Ev Kur (210 🪙)</button>
       </div>
     </div>
 
@@ -572,7 +578,7 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
-<!-- İyilik Jeton Bankası (Yazma Yok - Tek Tıkla Fiyat) -->
+<!-- İyilik Jeton Bankası -->
 <div class="view" id="view-deeds">
   <div class="panel">
     <h2>💛 İyilik Bankası</h2>
@@ -580,12 +586,12 @@ body.sky-snow .st{opacity:.78}
 
     <div class="game-hud">
       <span>🪙 Bakiye: <strong id="dCoinBal">0</strong></span>
-      <span>Bugün: <strong id="dEarnedToday">0</strong> / <strong id="dDailyCap">80</strong> 🪙</span>
+      <span>Bugün: <strong id="dEarnedToday">0</strong> / <strong id="dDailyCap">25</strong> 🪙</span>
       <span>Hak: <strong id="dCountToday">0</strong> / <strong id="dMaxDeeds">1</strong></span>
     </div>
 
     <div class="btn-row" style="margin-bottom:10px">
-      <button class="soft-btn" id="addDeedBtn" type="button">✨ Ödülü Al (+80 🪙)</button>
+      <button class="soft-btn" id="addDeedBtn" type="button">✨ Ödülü Al (+25 🪙)</button>
       <button class="soft-btn" id="goGardenFromDeedsBtn" type="button">🌷 Çiçek Bahçesi'ne Geç</button>
     </div>
     <div class="game-msg" id="deedStatus">Bugün içtenlikle birine veya kendine bir iyilik yap ve ödülünü alıp Çiçek Bahçesi'ne geç.</div>
@@ -790,16 +796,16 @@ body.sky-snow .st{opacity:.78}
 <div class="view" id="view-mood">
   <div class="panel">
     <h2>Şu Anki Modum</h2>
-    <div class="panel-sub">Çizgiyi sağa çektun mi orada durur; geri çekmek yok.</div>
+    <div class="panel-sub">Çizgiyi sağa veya sola özgürce çekebilirsin; modun düştüğünde de buradayız.</div>
     <div class="mood-box">
       <div class="mood-val-row">
-        <span>Mod Skoru: <strong id="moodVal">1</strong> / 10</span>
-        <span id="moodTag" style="color:#ffd166;font-size:.75rem;">Başlangıç</span>
+        <span>Mod Skoru: <strong id="moodVal">5</strong> / 10</span>
+        <span id="moodTag" style="color:#ffd166;font-size:.75rem;">Dengeli</span>
       </div>
-      <input class="mood-slider" id="moodSlider" type="range" min="1" max="10" value="1" step="1">
-      <div class="mood-note">Çizgi tek yönlü ilerler; yeni günde sıfırlanur.</div>
+      <input class="mood-slider" id="moodSlider" type="range" min="1" max="10" value="5" step="1">
+      <div class="mood-note">İki yönlü serbestçe ayarlayabilirsin; gün içinde dilediğin an güncelle.</div>
     </div>
-    <div class="mood-msg" id="moodMsg">Çizgiyi sağa doğru çekerek günün modunu aç.</div>
+    <div class="mood-msg" id="moodMsg">Çizgiyi sağa veya sola çekerek günün modunu ayarla.</div>
     <div class="btn-row" style="margin-top:10px;">
       <button class="soft-btn" id="moodNewCombo" type="button">Başka Bi Laf Çek</button>
     </div>
@@ -1017,7 +1023,17 @@ function navigateToView(v, closeDrawer) {
 document.querySelectorAll('.menu-item').forEach(btn => {
   btn.onclick = () => navigateToView(btn.dataset.view, true);
 });
-document.querySelectorAll('#homeQuickGrid .quick-card').forEach(card => {
+document.querySelectorAll('#homeCategoryTabs .sec-tab').forEach(tab => {
+  tab.onclick = () => {
+    const cat = tab.dataset.cat;
+    document.querySelectorAll('#homeCategoryTabs .sec-tab').forEach(t => t.classList.toggle('active', t === tab));
+    document.querySelectorAll('.tab-group-grid[data-cat-panel]').forEach(grid => {
+      grid.style.display = grid.dataset.catPanel === cat ? 'grid' : 'none';
+    });
+    playTone(520, 0.07, 'sine', 0.04);
+  };
+});
+document.querySelectorAll('.tab-group-grid .quick-card').forEach(card => {
   card.onclick = () => navigateToView(card.dataset.view, false);
 });
 
@@ -1172,7 +1188,7 @@ const GARDEN_KEY = 'tubish_garden_v2';
 const MAX_GARDEN_LV = 30;
 
 function getGrowPriceForLv(lv) {
-  return 15 + (lv - 1) * 3; // Sv.1 -> 15, Sv.15 -> 57, Sv.30 -> 102
+  return 12 + (lv - 1) * 4;
 }
 
 function loadGarden() {
@@ -1211,7 +1227,6 @@ function drawGardenCanvas(g) {
   const t = performance.now() * 0.002;
   ctxG.clearRect(0, 0, W, H);
 
-  // Sky & hills
   const sky = ctxG.createLinearGradient(0, 0, 0, H);
   sky.addColorStop(0, '#09182b');
   sky.addColorStop(0.62, '#132a46');
@@ -1220,13 +1235,11 @@ function drawGardenCanvas(g) {
   ctxG.fillStyle = sky;
   ctxG.fillRect(0, 0, W, H);
 
-  // Soft sun/moon
   ctxG.beginPath();
   ctxG.arc(365, 34, 15, 0, Math.PI * 2);
   ctxG.fillStyle = 'rgba(255,209,102,.88)';
   ctxG.fill();
 
-  // Optional Stone Wall (back)
   if (g.wall) {
     ctxG.fillStyle = '#64748b';
     ctxG.fillRect(18, 92, W - 36, 24);
@@ -1238,7 +1251,6 @@ function drawGardenCanvas(g) {
     }
   }
 
-  // Optional House in center-back
   if (g.house) {
     const hx = W / 2 - 34, hy = 72;
     ctxG.fillStyle = '#fef3c7';
@@ -1256,7 +1268,6 @@ function drawGardenCanvas(g) {
     ctxG.fillRect(hx + 40, hy + 32, 14, 30);
   }
 
-  // Optional Fountain/Well on left
   if (g.well) {
     ctxG.fillStyle = '#94a3b8';
     ctxG.fillRect(36, 126, 30, 18);
@@ -1269,7 +1280,6 @@ function drawGardenCanvas(g) {
     ctxG.fill();
   }
 
-  // Optional Garden Lanterns
   if (g.lantern) {
     [105, W - 105].forEach((lx, idx) => {
       ctxG.strokeStyle = '#cbd5e1';
@@ -1288,7 +1298,6 @@ function drawGardenCanvas(g) {
     });
   }
 
-  // Flowers scale dynamically from Lv.1 to Lv.30
   const progressRatio = (g.flowerLv - 1) / (MAX_GARDEN_LV - 1);
   const numFlowers = Math.min(11, 2 + Math.floor(g.flowerLv / 3));
   const stemHeight = 14 + progressRatio * 34;
@@ -1320,7 +1329,6 @@ function drawGardenCanvas(g) {
     ctxG.fill();
   }
 
-  // Optional Butterflies
   if (g.butterfly) {
     for (let b = 0; b < 3; b++) {
       const bx = (W * 0.25) + b * 95 + Math.cos(t * 1.6 + b * 2) * 22;
@@ -1334,7 +1342,6 @@ function drawGardenCanvas(g) {
     }
   }
 
-  // Optional Wooden Fence (front border)
   if (g.fence) {
     ctxG.strokeStyle = '#d9a066';
     ctxG.lineWidth = 3;
@@ -1427,7 +1434,7 @@ function renderGarden() {
 document.querySelector('.g-buy-water').onclick = () => {
   const cost = 10;
   if (getCoins() < cost) {
-    document.getElementById('gardenMsg').textContent = 'Yeterli jeton yok; giriş ödülü veya İyilik Jeton Bankası ile jeton alabilirsin.';
+    document.getElementById('gardenMsg').textContent = 'Yeterli jeton yok; giriş ödülü veya İyilik Bankası ile jeton alabilirsin.';
     return;
   }
   addCoins(-cost);
@@ -1462,7 +1469,7 @@ document.getElementById('gGrowFlowerBtn').onclick = () => {
 document.querySelectorAll('.g-buy-item').forEach(btn => {
   btn.onclick = () => {
     const item = btn.dataset.item;
-    const cost = Number(btn.dataset.cost) || 35;
+    const cost = Number(btn.dataset.cost) || 65;
     const g = loadGarden();
     if (g[item]) return;
     if (getCoins() < cost) {
@@ -1502,13 +1509,13 @@ document.getElementById('gResetGardenBtn').onclick = () => {
 
 renderGarden();
 
-/* İyilik Bankası (Günde Tek Seferlik • 80 Coin) */
+/* İyilik Bankası (Günde Tek Seferlik • 25 Jeton) */
 const DAILY_DEED_MAX = 1;
-const DEED_REWARD = 80;
-const DAILY_BANK_CAP = 80;
+const DEED_REWARD = 25;
+const DAILY_BANK_CAP = 25;
 
 function getBankDayData() {
-  const key = 'deeds_bank_v2_' + getTodayKey();
+  const key = 'deeds_bank_v3_' + getTodayKey();
   try {
     const d = JSON.parse(localStorage.getItem(key) || '{}');
     return {
@@ -1521,7 +1528,7 @@ function getBankDayData() {
   }
 }
 function saveBankDayData(d) {
-  localStorage.setItem('deeds_bank_v2_' + getTodayKey(), JSON.stringify(d));
+  localStorage.setItem('deeds_bank_v3_' + getTodayKey(), JSON.stringify(d));
 }
 
 function renderDeedsBank() {
@@ -1535,11 +1542,11 @@ function renderDeedsBank() {
   const btn = document.getElementById('addDeedBtn');
   if (btn) {
     if (bank.count >= DAILY_DEED_MAX) {
-      btn.textContent = '✅ Bugünkü Ödül Alındı (80 🪙)';
+      btn.textContent = '✅ Bugünkü Ödül Alındı (25 🪙)';
       btn.disabled = true;
       btn.style.opacity = '.65';
     } else {
-      btn.textContent = '✨ Ödülü Al (+80 🪙)';
+      btn.textContent = '✨ Ödülü Al (+25 🪙)';
       btn.disabled = false;
       btn.style.opacity = '1';
     }
@@ -1563,7 +1570,7 @@ document.getElementById('addDeedBtn').onclick = () => {
   const statusEl = document.getElementById('deedStatus');
   const bank = getBankDayData();
   if (bank.count >= DAILY_DEED_MAX || bank.earned >= DAILY_BANK_CAP) {
-    statusEl.textContent = "Bugünkü tek seferlik 80 coin ödülünü zaten aldın; yarın yenilenecek!";
+    statusEl.textContent = "Bugünkü tek seferlik 25 jeton ödülünü zaten aldın; yarın yenilenecek!";
     renderDeedsBank();
     return;
   }
@@ -1627,7 +1634,7 @@ const dailyQuests = [
   "Sevdiğin birine hiç sebep yokken içten bir mesaj atıp gününü güzelleştir.",
   "Şu an omuzlarını gevşet, 3 derin nefes al ve kendine bugünkü emeğin için teşekkür et.",
   "İnci veya Zeynep'le bugün ekstra neşeli bir oyun ya da sohbet vakti ayır.",
-  "İyilik Jeton Bankası'ndan tek tıkla iyilik jetonu al.",
+  "İyilik Bankası'ndan tek tıkla iyilik jetonu al.",
   "Bugün kendine sakin ve keyifli bir mola alanı aç."
 ];
 let questOffset = 0;
@@ -1745,10 +1752,9 @@ function applyDailyContent() {
   document.getElementById('zeynepWish').textContent = zeynepWishes[hashStr(key + '-zeynep') % zeynepWishes.length];
   if (key !== activeDayKey) {
     activeDayKey = key;
-    lockedMood = 1;
-    moodSlider.value = 1;
-    moodSlider.min = 1;
-    syncMoodUI(false);
+    currentMood = 5;
+    moodSlider.value = 5;
+    syncMoodUI(false, false);
     renderDailyQuest();
     renderWaterCups();
     renderDrinks();
@@ -1907,7 +1913,7 @@ document.getElementById('sStart').onclick = () => {
 snake = [{ x: 6, y: 7 }, { x: 5, y: 7 }, { x: 4, y: 7 }];
 drawSnakeBoard();
 
-/* Güncellenmiş Trabzon Kelime Yağmuru ("Sınıf Defteri" güncellendi) */
+/* Trabzon Kelime Yağmuru */
 const cArena = document.getElementById('cArena'), cScoreEl = document.getElementById('cScore'), cTimeEl = document.getElementById('cTime'), cBestEl = document.getElementById('cBest'), cMsgEl = document.getElementById('cMsg');
 let cBest = Number(localStorage.getItem('catch_best') || 0), cScore = 0, cTime = 30, cTimer = null, cSpawnTimeout = null, cActive = false;
 cBestEl.textContent = cBest;
@@ -2144,11 +2150,12 @@ document.getElementById('ventReleaseBtn').onclick = () => {
   playTone(600, 0.12, 'triangle', 0.05);
 };
 
+/* İki Yönlü Serbest Mod Kaydırıcısı */
 const lowMessages = [
-  "Bugün biraz yorgun olabilursun; çizgi sağa gittikçe yük de hafifler.",
-  "Ağır gün olsa bile tek bi adımla bile yukarı çıkabilursun.",
-  "Keyfin düşükse kendine yüklenme; kısa bi mola bile iyi gelur.",
-  "Düşük mod kalıcı değil; çizgiyi çektiğun her nokta ufak bi toparlanma."
+  "Bugün biraz yorgun olabilursun; modunu olduğu gibi kabul etmek de güzel bir nefes.",
+  "Ağır gün olsa bile kendini zorlamadan ufak bir mola verebilirsin.",
+  "Keyfin düştüğünde çizgiyi geri çekmek gayet doğal; bir çay veya kısa bir durak iyi gelebilir.",
+  "Düşük mod gelip geçici; gün içinde nasıl hissediyorsan öyle kalabilirsin."
 ];
 const highMessages = [
   "Modun yukarıda! Bu enerjiyle iş de keyif de tam kıvamında akar.",
@@ -2156,46 +2163,52 @@ const highMessages = [
   "Yüksek mod yakalandı! Bugünün temposu ve enerjisi yerli yerinde.",
   "Keyifler ve odak gayet güzel; verimli ve keyifli bi vakit."
 ];
+const dropMessages = [
+  "Modun biraz düştüyse hiç sorun değil; çizgiyi geri çekebilmek de gerçekçi olmak kadar kıymetli.",
+  "Gün içinde tempoyu düşürmek veya yorgun hissetmek gayet doğal; kendine ufak bir nefes alanı aç.",
+  "Skor aşağı indiyse zorlamana gerek yok; bir çay/kahve ya da kısa bir mola iyi gelebilir."
+];
 
 const moodSlider = document.getElementById('moodSlider');
 const moodValEl = document.getElementById('moodVal');
 const moodTagEl = document.getElementById('moodTag');
 const moodMsgEl = document.getElementById('moodMsg');
-let lockedMood = Number(localStorage.getItem('mood_lock_' + getTodayKey()) || 1);
-moodSlider.value = lockedMood;
-moodSlider.min = lockedMood;
+let currentMood = Number(localStorage.getItem('mood_val_' + getTodayKey()) || 5);
+moodSlider.min = 1;
+moodSlider.max = 10;
+moodSlider.value = currentMood;
 
-function pickMoodCombo(val, salt) {
+function pickMoodCombo(val, salt, dropped) {
+  if (dropped && val <= 5) {
+    return dropMessages[Math.abs(salt) % dropMessages.length];
+  }
   const pool = val <= 5 ? lowMessages : highMessages;
   const idx = hashStr(getTodayKey() + '-' + val + '-' + salt) % pool.length;
   return pool[idx];
 }
 let moodSalt = 0;
-function syncMoodUI(withSound) {
-  moodValEl.textContent = lockedMood;
-  moodSlider.min = lockedMood;
-  moodSlider.value = lockedMood;
-  moodTagEl.textContent = lockedMood <= 5 ? 'Düşük / Yorgun Mod' : 'İyi / Yüksek Mod';
-  moodMsgEl.textContent = pickMoodCombo(lockedMood, moodSalt);
-  localStorage.setItem('mood_lock_' + getTodayKey(), String(lockedMood));
-  if (withSound) playTone(380 + lockedMood * 35, 0.08, 'sine', 0.05);
+function syncMoodUI(withSound, dropped = false) {
+  moodValEl.textContent = currentMood;
+  moodSlider.min = 1;
+  moodSlider.value = currentMood;
+  moodTagEl.textContent = currentMood <= 5 ? 'Düşük / Yorgun Mod' : (currentMood <= 7 ? 'Dengeli Mod' : 'İyi / Yüksek Mod');
+  moodMsgEl.textContent = pickMoodCombo(currentMood, moodSalt, dropped);
+  localStorage.setItem('mood_val_' + getTodayKey(), String(currentMood));
+  if (withSound) playTone(360 + currentMood * 32, 0.08, 'sine', 0.05);
 }
 moodSlider.addEventListener('input', () => {
   const nextVal = Number(moodSlider.value);
-  if (nextVal < lockedMood) {
-    moodSlider.value = lockedMood;
-    return;
-  }
-  lockedMood = nextVal;
+  const dropped = nextVal < currentMood;
+  currentMood = nextVal;
   moodSalt = 0;
-  syncMoodUI(true);
+  syncMoodUI(true, dropped);
 });
 document.getElementById('moodNewCombo').onclick = () => {
   moodSalt += 1;
-  moodMsgEl.textContent = pickMoodCombo(lockedMood, moodSalt);
+  moodMsgEl.textContent = pickMoodCombo(currentMood, moodSalt, false);
   playTone(540, 0.08, 'triangle', 0.05);
 };
-syncMoodUI(false);
+syncMoodUI(false, false);
 
 const NOTES_STORAGE_KEY = 'self_notes_61';
 const qaTagEl = document.getElementById('qaTag');
@@ -2508,7 +2521,7 @@ function updateFavicon() {
   fIdx++;
 }
 
-/* 1) Ana Sayfa Gökyüzü / Atmosfer Modu */
+/* Gökyüzü / Atmosfer Modu */
 const SKY_KEY = 'tubish_sky_mode';
 const skyLabels = {
   starry: '🌌 Gökyüzü: Yıldızlı Gece',
@@ -2542,7 +2555,7 @@ document.querySelectorAll('#homeSkyStrip .sky-btn').forEach(btn => {
 });
 applySkyMode(localStorage.getItem(SKY_KEY) || 'starry');
 
-/* 2) Günlük Şans Çarkı */
+/* Günlük Şans Çarkı */
 const wheelPrizes = [
   { label: '🪙 +25 Altın Jeton', coins: 25, water: 0, note: 'Şansın açık! Hesabına +25 🪙 eklendi.' },
   { label: '💧 +3 Bahçe Suyu', coins: 0, water: 3, note: 'Bahçene +3 💧 su geldi; çiçekleri büyütmeye hazır!' },
@@ -2616,7 +2629,7 @@ document.getElementById('spinWheelBtn').onclick = () => {
 };
 renderWheelUI();
 
-/* 3) Mola Zamanlayıcısı (3 / 5 / 10 dk) */
+/* Mola Zamanlayıcısı (3 / 5 / 10 dk) */
 let timerTotalSec = 180;
 let timerRemainSec = 180;
 let timerInterval = null;
