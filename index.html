@@ -2,19 +2,81 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link id="dynFavicon" rel="icon">
 <title>Sir Tubish ✨</title><style>
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:wght@400;500;600&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital@1&family=Poppins:wght@400;500;600;700&display=swap');
 *{margin:0;padding:0;box-sizing:border-box}
-html,body{background:#060811;min-height:100dvh;overflow-x:hidden;overflow-y:auto;font-family:'Poppins',sans-serif;color:#fff;user-select:none;-webkit-tap-highlight-color:transparent}
-body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(66px + env(safe-area-inset-top)) 14px calc(32px + env(safe-area-inset-bottom))}
+html,body{background:#060811;min-height:100dvh;overflow-x:hidden;overflow-y:auto;font-family:'Poppins',sans-serif;color:#fff;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .5s ease,color .4s ease}
+
+/* Otomatik Gündüz / Gece Teması (Göz yormayan yumuşak geçişler) */
+body.daytime-theme{background:#0b1326;color:#f8fafc}
+body.daytime-theme .orb.b{background:radial-gradient(circle,rgba(164,36,75,.22) 0%,transparent 72%)}
+body.daytime-theme .orb.m{background:radial-gradient(circle,rgba(56,189,248,.24) 0%,transparent 72%)}
+body.daytime-theme .g-orb{background:radial-gradient(circle,rgba(255,209,102,.11) 0%,transparent 72%)}
+body.daytime-theme .st{opacity:.36}
+body.daytime-theme .shooting-star{opacity:.42}
+
+body.calm-mode{background:#04060d}
+body.calm-mode .orb.b{background:radial-gradient(circle,rgba(120,30,65,.16) 0%,transparent 70%)}
+body.calm-mode .orb.m{background:radial-gradient(circle,rgba(25,70,130,.18) 0%,transparent 70%)}
+body.calm-mode .st{opacity:.25}
+body.calm-mode .shooting-star{opacity:.28}
+
+body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(68px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom))}
 #c{position:fixed;inset:0;pointer-events:none;z-index:99}
-.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden}.orb{position:absolute;width:360px;height:360px;border-radius:50%;will-change:transform;animation:dr 9s infinite alternate}
-.b{background:radial-gradient(circle,rgba(164,36,75,.42) 0%,transparent 70%);top:5%;left:-110px}.m{background:radial-gradient(circle,rgba(43,108,176,.42) 0%,transparent 70%);bottom:5%;right:-110px;animation-delay:-4s}@keyframes dr{to{transform:translate3d(25px,-20px,0)}}
-.st{position:fixed;inset:0;background-image:radial-gradient(1.5px 1.5px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 20%,#90d5f5,transparent),radial-gradient(1.5px 1.5px at 40% 75%,#e5829e,transparent);background-size:240px 240px;opacity:.6;pointer-events:none}
-.pt{position:fixed;bottom:-10px;border-radius:50%;will-change:transform,opacity;animation:fu linear infinite;pointer-events:none;z-index:1}@keyframes fu{0%{transform:translate3d(0,0,0) scale(.5);opacity:0}20%{opacity:.95}80%{opacity:.75}100%{transform:translate3d(0,-105vh,0) scale(1.2);opacity:0}}
+
+/* Mobilde Akıcı Arka Plan Katmanları + Hafif Bordo-Mavi Işık & Kayan Yıldızlar */
+.bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.orb{position:absolute;width:360px;height:360px;border-radius:50%;transform:translate3d(0,0,0);will-change:transform;animation:dr 13s infinite alternate ease-in-out}
+.b{background:radial-gradient(circle,rgba(37,99,235,.36) 0%,transparent 72%);top:4%;left:-110px}
+.m{background:radial-gradient(circle,rgba(164,36,75,.38) 0%,transparent 72%);bottom:5%;right:-110px;animation-delay:-5s}
+.bm-wash{position:fixed;inset:0;pointer-events:none;z-index:0;background:linear-gradient(135deg,rgba(164,36,75,.07) 0%,rgba(6,8,17,0) 48%,rgba(37,99,235,.08) 100%)}
+.g-orb{position:fixed;width:290px;height:290px;border-radius:50%;background:radial-gradient(circle,rgba(255,209,102,.12) 0%,transparent 70%);top:38%;left:50%;transform:translate(-50%,-50%) translate3d(0,0,0);pointer-events:none;z-index:0;will-change:transform;animation:auroraDrift 16s infinite alternate ease-in-out}
+@keyframes dr{to{transform:translate3d(22px,-18px,0)}}
+@keyframes auroraDrift{0%{transform:translate(-50%,-50%) translate3d(-18px,10px,0) scale(.96)}100%{transform:translate(-50%,-50%) translate3d(20px,-14px,0) scale(1.06)}}
+.st{position:fixed;inset:0;background-image:radial-gradient(1.4px 1.4px at 20% 30%,rgba(255,255,255,.85),transparent),radial-gradient(1.2px 1.2px at 70% 20%,rgba(147,197,253,.8),transparent),radial-gradient(1.4px 1.4px at 40% 75%,rgba(244,114,182,.75),transparent),radial-gradient(1px 1px at 84% 64%,rgba(255,255,255,.65),transparent);background-size:250px 250px;opacity:.5;pointer-events:none;z-index:0;transform:translate3d(0,0,0);will-change:transform;animation:starDrift 38s linear infinite}
+@keyframes starDrift{0%{transform:translate3d(0,0,0)}100%{transform:translate3d(56px,34px,0)}}
+
+.shooting-layer{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.shooting-star{position:absolute;width:78px;height:1.6px;border-radius:999px;background:linear-gradient(90deg,rgba(255,255,255,0),rgba(147,197,253,.45),rgba(244,114,182,.65),rgba(255,255,255,.88));opacity:0;transform:rotate(-28deg);animation:shootAcross 9s linear infinite}
+.shooting-star.right-bordo{background:linear-gradient(90deg,rgba(164,36,75,0),rgba(190,24,93,.55),rgba(251,113,133,.82),rgba(255,209,102,.92));box-shadow:0 0 8px rgba(190,24,93,.45)}
+.shooting-star.left-star{background:linear-gradient(90deg,rgba(255,209,102,.92),rgba(125,211,252,.78),rgba(165,180,252,.45),rgba(255,255,255,0));box-shadow:0 0 8px rgba(125,211,252,.38);animation-name:shootLeft}
+.shooting-star.s1{top:12%;left:74%;animation-delay:1.1s;animation-duration:8.5s}
+.shooting-star.s2{top:34%;left:84%;animation-delay:4.6s;animation-duration:9.8s;width:66px}
+.shooting-star.s3{top:58%;left:78%;animation-delay:7.4s;animation-duration:9.1s;width:72px}
+.shooting-star.l1{top:16%;left:8%;animation-delay:2.0s;animation-duration:8.8s;width:74px}
+.shooting-star.l2{top:42%;left:6%;animation-delay:5.5s;animation-duration:10.2s;width:64px}
+.shooting-star.l3{top:66%;left:12%;animation-delay:8.1s;animation-duration:9.4s;width:68px}
+.constellation-left{position:fixed;left:0;top:14%;width:130px;height:68%;pointer-events:none;z-index:0;opacity:.65}
+.c-star{position:absolute;border-radius:50%;background:#ffd166;box-shadow:0 0 8px rgba(255,209,102,.8),0 0 14px rgba(125,211,252,.45);animation:twinkleStar 3.4s ease-in-out infinite alternate}
+.c-star.blue{background:#90d5f5;box-shadow:0 0 8px rgba(144,213,245,.85)}
+.c-star.cs1{width:4px;height:4px;top:8%;left:18%;animation-delay:0s}
+.c-star.cs2{width:3px;height:3px;top:22%;left:44%;animation-delay:.7s}
+.c-star.cs3{width:5px;height:5px;top:36%;left:14%;animation-delay:1.3s}
+.c-star.cs4{width:3px;height:3px;top:52%;left:38%;animation-delay:1.9s}
+.c-star.cs5{width:4px;height:4px;top:68%;left:20%;animation-delay:2.4s}
+.c-star.cs6{width:3px;height:3px;top:82%;left:48%;animation-delay:2.9s}
+@keyframes twinkleStar{0%{transform:scale(.75);opacity:.45}100%{transform:scale(1.35);opacity:1}}
+@keyframes shootAcross{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(-28deg)}
+  6%{opacity:.78}
+  18%{opacity:0;transform:translate3d(-240px,135px,0) rotate(-28deg)}
+  100%{opacity:0;transform:translate3d(-240px,135px,0) rotate(-28deg)}
+}
+@keyframes shootLeft{
+  0%{opacity:0;transform:translate3d(0,0,0) rotate(24deg)}
+  6%{opacity:.75}
+  18%{opacity:0;transform:translate3d(230px,115px,0) rotate(24deg)}
+  100%{opacity:0;transform:translate3d(230px,115px,0) rotate(24deg)}
+}
+
+@media (prefers-reduced-motion: reduce){
+  .orb,.g-orb,.st,.pt,.edge-fl,.shooting-star{animation:none !important}
+}
+
+.pt{position:fixed;bottom:-10px;border-radius:50%;transform:translate3d(0,0,0);will-change:transform,opacity;animation:fu linear infinite;pointer-events:none;z-index:1}@keyframes fu{0%{transform:translate3d(0,0,0) scale(.55);opacity:0}20%{opacity:.9}80%{opacity:.7}100%{transform:translate3d(0,-105vh,0) scale(1.15);opacity:0}}
 
 .edge-frame{position:fixed;inset:0;pointer-events:none;z-index:25;overflow:hidden}
-.edge-fl{position:absolute;width:20px;height:20px;display:flex;align-items:center;justify-content:center;transform:scale(0) rotate(-30deg);opacity:0;animation:efPop .9s cubic-bezier(.22,1,.36,1) forwards}
-@keyframes efPop{to{transform:scale(var(--es,1)) rotate(var(--er,0deg));opacity:.9}}
+.edge-fl{position:absolute;width:20px;height:20px;display:flex;align-items:center;justify-content:center;transform:scale(0) rotate(-30deg);opacity:0;animation:efPop .85s cubic-bezier(.22,1,.36,1) forwards}
+@keyframes efPop{to{transform:scale(var(--es,1)) rotate(var(--er,0deg));opacity:.88}}
 .edge-fl span{position:absolute;width:7px;height:12px;border-radius:50%/70% 70% 30% 30%;transform-origin:bottom center;bottom:50%}
 .edge-fl span:nth-child(1){transform:rotate(0deg)}
 .edge-fl span:nth-child(2){transform:rotate(72deg)}
@@ -27,8 +89,10 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .ef-g span{background:linear-gradient(#fde68a,#d97706)}
 .ef-p span{background:linear-gradient(#d8b4fe,#6b21a8)}
 
-.top-bar{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;z-index:50;pointer-events:none}
-.top-bar button{pointer-events:auto;background:rgba(15,23,42,.88);backdrop-filter:blur(8px);border:1px solid rgba(165,180,252,.38);color:#fff;border-radius:999px;padding:10px 15px;font-size:.8rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:6px;transition:.2s;min-height:40px}
+.top-bar{position:fixed;top:calc(12px + env(safe-area-inset-top));left:14px;right:14px;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:50;pointer-events:none}
+.top-right-group{display:flex;align-items:center;gap:6px;pointer-events:none;flex-wrap:wrap;justify-content:flex-end}
+.top-bar button,.top-coin-pill{pointer-events:auto;background:rgba(15,23,42,.88);backdrop-filter:blur(8px);border:1px solid rgba(165,180,252,.38);color:#fff;border-radius:999px;padding:8px 11px;font-size:.75rem;font-weight:500;cursor:pointer;display:inline-flex;align-items:center;gap:5px;transition:.2s;min-height:38px}
+.top-coin-pill{cursor:default;border-color:rgba(255,209,102,.55);color:#ffd166;font-weight:600}
 .top-bar button:active{transform:scale(.96)}
 
 #menuOpenBtn.menu-attention{border-color:rgba(255,209,102,.85);animation:goldPulse 2.1s infinite ease-in-out}
@@ -49,33 +113,97 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .view{width:100%;display:none;flex-direction:column;align-items:center;z-index:2}
 .view.active{display:flex}
 
-.hero-badge{margin-bottom:14px;padding:8px 18px;border-radius:999px;background:linear-gradient(90deg,rgba(164,36,75,.55),rgba(43,108,176,.55));border:1px solid rgba(255,209,102,.5);box-shadow:0 6px 20px rgba(0,0,0,.45);font-size:clamp(.82rem,3.6vw,.92rem);font-weight:600;letter-spacing:.3px;color:#fff8e7;text-align:center;z-index:10;position:relative}
+.hero-badge{margin-bottom:8px;padding:8px 18px;border-radius:999px;background:linear-gradient(90deg,rgba(164,36,75,.55),rgba(43,108,176,.55));border:1px solid rgba(255,255,255,.22);font-size:.84rem;letter-spacing:.4px;box-shadow:0 6px 20px rgba(0,0,0,.35)}
 
-.sc{position:relative;width:min(290px,84vw);height:215px;margin-top:2px;display:flex;align-items:flex-end;justify-content:center;cursor:pointer;z-index:2;transition:transform .25s;flex-shrink:0}.sc:active{transform:scale(.98)}.sh{animation:sk .5s}@keyframes sk{25%{transform:scale(1.06) rotate(-4deg)}50%{transform:scale(1.06) rotate(4deg)}}
-.bouquet-note{font-size:.71rem;color:rgba(255,209,102,.85);margin-top:2px;margin-bottom:6px;letter-spacing:.2px;text-align:center;z-index:3}
-.fu{position:absolute;bottom:12px;display:flex;flex-direction:column;align-items:center;transform-origin:bottom}.fh{position:relative;width:86px;height:86px;display:flex;align-items:center;justify-content:center;transform:scale(0) translateY(30px);opacity:0;animation:bh 1.4s forwards;z-index:3}@keyframes bh{to{transform:scale(var(--s,1)) translateY(14px);opacity:1}}
-.pe{position:absolute;width:35px;height:60px;border-radius:50%/70% 70% 30% 30%;transform-origin:bottom;bottom:50%;opacity:.95}
-.sh-lily .pe{width:25px;height:64px;border-radius:50% 50% 25% 25%/85% 85% 15% 15%}
-.sh-daisy .pe{width:21px;height:56px;border-radius:50%}
-.tb .pe{background:linear-gradient(#e5829e,#a4244b 55%,#5c1633);box-shadow:0 0 12px rgba(185,55,94,.45)}
-.tm .pe{background:linear-gradient(#90d5f5,#3a86ff 55%,#1e3a63);box-shadow:0 0 12px rgba(58,134,255,.45)}
-.tg .pe{background:linear-gradient(#fde68a,#f59e0b 55%,#92400e);box-shadow:0 0 12px rgba(245,158,11,.4)}
-.tp .pe{background:linear-gradient(#d8b4fe,#7e22ce 55%,#3b0764);box-shadow:0 0 12px rgba(147,51,234,.4)}
-.te .pe{background:linear-gradient(#6ee7b7,#059669 55%,#064e3b);box-shadow:0 0 12px rgba(16,185,129,.4)}
-.tk .pe:nth-child(odd){background:linear-gradient(#e07a96,#9b2247 60%,#4d152c)}.tk .pe:nth-child(even){background:linear-gradient(#8ecae6,#2b6cb0 60%,#1a365d)}
-.pe:nth-child(1){transform:translateY(8px);z-index:5}.pe:nth-child(2){transform:rotate(-34deg) translateY(10px) scale(.95);z-index:4}.pe:nth-child(3){transform:rotate(34deg) translateY(10px) scale(.95);z-index:4}.pe:nth-child(4){transform:rotate(-66deg) translateY(13px) scale(.88);z-index:3}.pe:nth-child(5){transform:rotate(66deg) translateY(13px) scale(.88);z-index:3}
-.cg{position:absolute;width:18px;height:18px;background:radial-gradient(#fff8d6,#ffd166 75%,transparent);border-radius:50%;box-shadow:0 0 14px #ffd166;z-index:6}.sm{width:5px;background:linear-gradient(90deg,#1b4332,#40916c,#1b4332);border-radius:4px;transform-origin:bottom;transform:scaleY(0);animation:gs 1.1s forwards;position:relative}@keyframes gs{to{transform:scaleY(1)}}
-.lf{position:absolute;width:34px;height:16px;background:linear-gradient(135deg,#52b788,#1b4332);opacity:0}.l{top:44px;right:4px;border-radius:0 36px;transform-origin:right;animation:gl .8s .9s forwards}.r{top:68px;left:4px;border-radius:36px 0;transform-origin:left;animation:gr .8s 1.1s forwards}@keyframes gl{to{transform:scale(1) rotate(-14deg);opacity:.95}}@keyframes gr{to{transform:scale(1) rotate(14deg);opacity:.95}}
-.rb{position:absolute;bottom:42px;width:44px;height:14px;background:linear-gradient(90deg,#a4244b,#3a86ff);border-radius:8px;box-shadow:0 0 12px rgba(164,36,75,.5);z-index:8}.rb::before,.rb::after{content:'';position:absolute;top:8px;width:12px;height:28px;border-radius:4px}.rb::before{left:6px;background:linear-gradient(#a4244b,#591632);transform:rotate(22deg)}.rb::after{right:6px;background:linear-gradient(#3a86ff,#1d3557);transform:rotate(-22deg)}
+.daily-header-strip{max-width:480px;width:96%;display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px;padding:8px 12px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);flex-wrap:wrap}
+.daily-greet{font-size:.78rem;color:#fff8e7;font-weight:500}
+.daily-pills{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.d-pill{font-size:.7rem;padding:3px 9px;border-radius:999px;background:rgba(255,209,102,.14);border:1px solid rgba(255,209,102,.38);color:#ffd166;font-weight:600}
+.d-pill.blue{background:rgba(125,211,252,.14);border-color:rgba(125,211,252,.38);color:#90d5f5}
 
-.mb{margin-top:4px;text-align:center;max-width:440px;width:94%;padding:14px 15px;background:linear-gradient(135deg,rgba(45,18,35,.88),rgba(20,35,65,.88));border:1px solid rgba(165,180,252,.35);border-radius:18px;box-shadow:0 12px 28px rgba(0,0,0,.6);z-index:3}.mb p{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.88rem,3.6vw,1.02rem);line-height:1.65}
-.ay{margin-top:10px;text-align:center;max-width:440px;width:94%;padding:14px 15px;background:linear-gradient(135deg,rgba(20,35,65,.85),rgba(45,18,35,.85));border:1px solid rgba(255,209,102,.32);border-radius:16px;box-shadow:0 10px 24px rgba(0,0,0,.55);z-index:3}
-.ay-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;font-size:.73rem;color:#ffd166;letter-spacing:.2px;flex-wrap:wrap}
-.ay-subtag{font-size:.68rem;color:rgba(144,213,245,.9);font-weight:500}
-.ay-meal{font-size:clamp(.85rem,3.5vw,.97rem);line-height:1.62;color:#f8fafc;margin-bottom:6px}
-.ay-src{font-size:.74rem;color:rgba(144,213,245,.92);font-weight:500}
+.reward-banner{max-width:480px;width:96%;margin-bottom:8px;padding:9px 13px;border-radius:14px;background:linear-gradient(90deg,rgba(164,36,75,.22),rgba(37,99,235,.22));border:1px solid rgba(255,209,102,.38);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:.75rem;color:#fff8e7}
 
-.quick-grid{margin-top:12px;max-width:440px;width:94%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;z-index:3}
+/* Ana Buket */
+.sc{position:relative;width:336px;height:336px;display:flex;align-items:center;justify-content:center;cursor:pointer;touch-action:manipulation;transform:scale(1.04)}
+.sc.sh{animation:sk .35s ease}@keyframes sk{0%,100%{transform:scale(1.04) rotate(0)}25%{transform:scale(1.04) rotate(-4deg)}75%{transform:scale(1.04) rotate(4deg)}}
+
+.bouquet-wrap{position:absolute;bottom:14px;width:176px;height:112px;z-index:22;pointer-events:none}
+.paper-back{position:absolute;bottom:24px;left:50%;transform:translateX(-50%);width:154px;height:78px;background:linear-gradient(150deg,#f5d0a9,#d9a066);clip-path:polygon(12% 0%,88% 0%,100% 100%,0% 100%);opacity:.92;box-shadow:0 6px 16px rgba(0,0,0,.45)}
+.paper-front{position:absolute;bottom:16px;left:50%;transform:translateX(-50%);width:162px;height:86px;background:linear-gradient(160deg,#fff3df,#edd0a8 65%,#cfa06e);clip-path:polygon(0% 14%,50% 42%,100% 14%,84% 100%,16% 100%);border-top:2px solid rgba(255,255,255,.65);box-shadow:0 10px 24px rgba(0,0,0,.6);z-index:24}
+.paper-fold-l{position:absolute;bottom:16px;left:14px;width:62px;height:76px;background:linear-gradient(135deg,rgba(255,250,240,.45),rgba(180,125,70,.25));clip-path:polygon(0 12%,100% 38%,68% 100%,16% 100%);z-index:25}
+.paper-fold-r{position:absolute;bottom:16px;right:14px;width:62px;height:76px;background:linear-gradient(225deg,rgba(255,250,240,.4),rgba(160,108,58,.28));clip-path:polygon(100% 12%,0 38%,32% 100%,84% 100%);z-index:25}
+.bouquet-ribbon{position:absolute;bottom:34px;left:50%;transform:translateX(-50%);width:48px;height:14px;border-radius:999px;background:linear-gradient(90deg,#be123c,#fb7185,#be123c);box-shadow:0 3px 10px rgba(0,0,0,.45);z-index:26;border:1px solid rgba(255,255,255,.45)}
+.ribbon-bow-l,.ribbon-bow-r{position:absolute;top:1px;width:16px;height:12px;border-radius:60% 40% 40% 60%;background:linear-gradient(135deg,#fb7185,#be123c);border:1px solid rgba(255,255,255,.35)}
+.ribbon-bow-l{left:-12px;transform:rotate(-16deg)}
+.ribbon-bow-r{right:-12px;transform:scaleX(-1) rotate(-16deg)}
+
+.fu{position:absolute;bottom:76px;width:64px;height:198px;transform-origin:bottom center;display:flex;flex-direction:column;align-items:center;justify-content:flex-end}
+.sm{width:5.5px;height:0;background:linear-gradient(to top,#14532d,#4ade80);border-radius:4px;animation:gr .85s cubic-bezier(.2,.8,.3,1) forwards;position:relative}@keyframes gr{to{height:var(--h,148px)}}
+.lf{position:absolute;width:23px;height:10px;background:linear-gradient(90deg,#22c55e,#86efac);border-radius:0 12px 0 12px;top:42%}.lf.l{left:-18px;transform:rotate(-24deg)}.lf.r{right:-18px;transform:scaleX(-1) rotate(-24deg)}
+.fh{position:relative;width:64px;height:64px;transform:scale(0);animation:bl .6s cubic-bezier(.3,1.4,.5,1) forwards;animation-delay:.75s;z-index:15}@keyframes bl{to{transform:scale(var(--s,1))}}
+.pe{position:absolute;left:50%;bottom:50%;margin-left:-14px;width:28px;height:34px;border-radius:50% 50% 45% 45%;transform-origin:bottom center;box-shadow:inset 0 -4px 7px rgba(0,0,0,.22),0 2px 6px rgba(0,0,0,.22)}
+.cg{position:absolute;left:50%;top:50%;width:17px;height:17px;margin:-8.5px 0 0 -8.5px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff7ad,#facc15 62%,#ca8a04);border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 11px rgba(250,204,21,.95),0 0 3px rgba(0,0,0,.5);z-index:35}
+
+.fu.sh-sunflower .pe{width:19px;height:32px;margin-left:-9.5px;border-radius:60% 60% 35% 35%}
+.fu.sh-sunflower .cg{width:22px;height:22px;margin:-11px 0 0 -11px}
+.fu.sh-tulip .pe{width:25px;height:38px;margin-left:-12.5px;border-radius:80% 80% 20% 20%}
+.fu.sh-tulip .cg{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;top:62%}
+.fu.sh-lily .pe{width:17px;height:38px;margin-left:-8.5px;border-radius:35% 85% 30% 75%}
+.fu.sh-lily .cg{width:14px;height:14px;margin:-7px 0 0 -7px}
+.fu.sh-daisy .pe{width:15px;height:30px;margin-left:-7.5px;border-radius:999px}
+.fu.sh-daisy .cg{width:18px;height:18px;margin:-9px 0 0 -9px}
+.fu.sh-rose .pe{width:30px;height:28px;margin-left:-15px;border-radius:48% 52% 65% 35%}
+.fu.sh-rose .cg{width:14px;height:14px;margin:-7px 0 0 -7px}
+.fu.sh-orchid .pe{width:23px;height:30px;margin-left:-11.5px;border-radius:80% 40% 75% 45%}
+.fu.sh-orchid .cg{width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
+.fu.sh-snowdrop .pe{width:17px;height:34px;margin-left:-8.5px;border-radius:25% 25% 85% 85%}
+.fu.sh-snowdrop .cg{width:13px;height:13px;margin:-6.5px 0 0 -6.5px;top:40%}
+.fu.sh-peony .pe{width:32px;height:30px;margin-left:-16px;border-radius:75% 75% 55% 55%}
+.fu.sh-peony .cg{width:15px;height:15px;margin:-7.5px 0 0 -7.5px}
+.fu.sh-starflower .pe{width:16px;height:36px;margin-left:-8px;border-radius:12% 88% 12% 88%}
+.fu.sh-starflower .cg{width:16px;height:16px;margin:-8px 0 0 -8px}
+
+.tb .pe{background:linear-gradient(#f472b6,#9d174d)}.tm .pe{background:linear-gradient(#7dd3fc,#1d4ed8)}.tk .pe{background:linear-gradient(#fbcfe8,#db2777)}.tg .pe{background:linear-gradient(#fef08a,#d97706)}.tp .pe{background:linear-gradient(#e9d5ff,#7e22ce)}.te .pe{background:linear-gradient(#a7f3d0,#047857)}.tc .pe{background:linear-gradient(#fed7aa,#c2410c)}.tr .pe{background:linear-gradient(#fecdd3,#be123c)}.tw .pe{background:linear-gradient(#ffffff,#cbd5e1)}
+
+.bouquet-controls{display:flex;align-items:center;justify-content:center;gap:8px;margin-bottom:8px;flex-wrap:wrap}
+.bouquet-note{font-size:.75rem;color:rgba(255,255,255,.8)}
+.mini-refresh-btn{background:rgba(255,255,255,.09);border:1px solid rgba(165,180,252,.32);color:#fff;border-radius:999px;padding:6px 12px;font-size:.73rem;cursor:pointer;min-height:34px;touch-action:manipulation;transition:.18s}
+.mini-refresh-btn:active{transform:scale(.96);background:rgba(255,209,102,.2)}
+
+.mb{max-width:460px;width:96%;margin-top:4px;padding:13px 16px;background:linear-gradient(135deg,rgba(255,255,255,.07),rgba(255,255,255,.02));backdrop-filter:blur(8px);border:1px solid rgba(255,255,255,.15);border-radius:18px;box-shadow:0 10px 30px rgba(0,0,0,.45);text-align:center}.mb p{font-family:'Playfair Display',serif;font-style:italic;font-size:clamp(.95rem,3.7vw,1.14rem);line-height:1.55;color:#fff8e7;text-shadow:0 2px 10px rgba(0,0,0,.5)}
+
+.ay{position:relative;max-width:468px;width:96%;margin-top:12px;padding:16px 18px;background:linear-gradient(145deg,rgba(164,36,75,.24),rgba(15,23,42,.92) 48%,rgba(37,99,235,.22));border:1.5px solid rgba(255,209,102,.68);border-radius:20px;box-shadow:0 12px 32px rgba(0,0,0,.55),0 0 22px rgba(255,209,102,.2),inset 0 0 18px rgba(255,209,102,.1);text-align:left;overflow:hidden}
+.ay::before{content:"";position:absolute;inset:4px;border-radius:16px;border:1px dashed rgba(255,209,102,.34);pointer-events:none}
+.ay::after{content:"✦";position:absolute;top:8px;right:12px;font-size:.82rem;color:rgba(255,209,102,.75);pointer-events:none}
+.ay-top{position:relative;z-index:1;display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:600;color:#ffd166;margin-bottom:8px;letter-spacing:.4px;gap:6px;flex-wrap:wrap;padding-bottom:6px;border-bottom:1px solid rgba(255,209,102,.22)}
+.ay-subtag{font-size:.67rem;color:rgba(255,248,231,.76);font-weight:400}
+.ay-meal{position:relative;z-index:1;font-family:'Playfair Display',serif;font-style:italic;font-size:.94rem;line-height:1.62;color:#fffdf7;margin-bottom:8px;text-shadow:0 2px 10px rgba(0,0,0,.45)}
+.ay-src{position:relative;z-index:1;font-size:.74rem;color:#ffd166;text-align:right;font-weight:600;letter-spacing:.25px}
+
+.daily-widgets{max-width:480px;width:96%;margin-top:10px;display:flex;flex-direction:column;gap:9px;z-index:3}
+.dw-card{background:linear-gradient(145deg,rgba(28,16,36,.88),rgba(15,28,54,.88));border:1px solid rgba(165,180,252,.28);border-radius:16px;padding:12px 13px;box-shadow:0 8px 20px rgba(0,0,0,.42);text-align:left}
+.dw-head{display:flex;justify-content:space-between;align-items:center;font-size:.76rem;font-weight:600;color:#ffd166;margin-bottom:6px;gap:6px}
+.dw-body{font-size:.79rem;line-height:1.45;color:#f8fafc;margin-bottom:8px}
+.dw-actions{display:flex;gap:7px;flex-wrap:wrap;align-items:center}
+.liter-readout{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;gap:8px;flex-wrap:wrap}
+.liter-big{font-size:.92rem;font-weight:600;color:#7dd3fc}
+.liter-goal{font-size:.71rem;color:rgba(255,255,255,.68)}
+.liter-bar-bg{width:100%;height:8px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-bottom:8px}
+.liter-bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#38bdf8,#7dd3fc,#ffd166);transition:width .25s ease}
+.liter-btns{display:flex;gap:6px;flex-wrap:wrap}
+.l-btn{flex:1;min-width:86px;background:rgba(56,189,248,.16);border:1px solid rgba(125,211,252,.38);color:#e0f2fe;border-radius:10px;padding:7px 9px;font-size:.73rem;font-weight:500;cursor:pointer;min-height:36px;touch-action:manipulation;transition:.16s}
+.l-btn:active{transform:scale(.96);background:rgba(56,189,248,.3)}
+.l-btn.reset{flex:0 0 auto;min-width:64px;background:rgba(255,255,255,.07);border-color:rgba(255,255,255,.18);color:#cbd5e1}
+
+/* Güzellik & Bakım Köşesi */
+.beauty-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;text-align:left}
+@media (max-width:400px){.beauty-grid{grid-template-columns:1fr}}
+.beauty-item{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:14px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.beauty-item.done{border-color:rgba(110,231,183,.55);background:rgba(16,185,129,.12)}
+.beauty-title{font-size:.8rem;font-weight:600;color:#ffd166;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.beauty-desc{font-size:.72rem;color:rgba(255,255,255,.78);line-height:1.4}
+
+.quick-grid{max-width:480px;width:96%;margin-top:12px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;z-index:3}
 .quick-card{background:linear-gradient(145deg,rgba(28,16,36,.88),rgba(15,28,54,.88));border:1px solid rgba(165,180,252,.28);border-radius:15px;padding:11px 12px;color:#f8fafc;text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:52px;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:.18s;touch-action:manipulation}
 .quick-card:hover{border-color:rgba(255,209,102,.6);transform:translateY(-1px)}
 .quick-card:active{transform:scale(.97);background:rgba(255,209,102,.15)}
@@ -84,9 +212,9 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 
 .ht{margin-top:10px;font-size:.72rem;color:rgba(255,255,255,.45);z-index:3;text-align:center}
 
-.panel{max-width:430px;width:94%;padding:16px 14px;background:linear-gradient(145deg,rgba(32,16,36,.93),rgba(16,28,54,.93));border:1px solid rgba(165,180,252,.32);border-radius:22px;box-shadow:0 16px 36px rgba(0,0,0,.65);text-align:center;z-index:3}
+.panel{max-width:480px;width:96%;padding:16px 14px;background:linear-gradient(145deg,rgba(32,16,36,.93),rgba(16,28,54,.93));border:1px solid rgba(165,180,252,.32);border-radius:22px;box-shadow:0 16px 36px rgba(0,0,0,.65);text-align:center;z-index:3}
 .panel h2{font-size:1.05rem;margin-bottom:4px;color:#ffd166}
-.panel-sub{font-size:.75rem;color:rgba(255,255,255,.68);margin-bottom:14px;line-height:1.5}
+.panel-sub{font-size:.74rem;color:rgba(255,255,255,.7);margin-bottom:12px;line-height:1.48}
 .targets{display:flex;justify-content:center;gap:8px;margin-bottom:14px;flex-wrap:wrap}
 .chip{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;border-radius:999px;padding:7px 14px;font-size:.76rem;cursor:pointer;transition:.2s;min-height:36px}
 .chip.active{background:rgba(255,209,102,.2);border-color:#ffd166;color:#ffd166}
@@ -96,8 +224,8 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .zikir-goal{font-size:.72rem;color:rgba(255,255,255,.65);margin-top:4px}
 .bar-wrap{width:100%;height:7px;background:rgba(255,255,255,.1);border-radius:999px;overflow:hidden;margin-bottom:14px}
 .bar-fill{height:100%;width:0%;background:linear-gradient(90deg,#e5829e,#ffd166,#90d5f5);transition:width .2s}
-.btn-row{display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
-.soft-btn{background:rgba(255,255,255,.11);border:1px solid rgba(165,180,252,.35);color:#fff;border-radius:12px;padding:10px 15px;font-size:.79rem;cursor:pointer;transition:.18s;min-height:40px;touch-action:manipulation}
+.btn-row{display:flex;justify-content:center;gap:8px;flex-wrap:wrap}
+.soft-btn{background:rgba(255,255,255,.11);border:1px solid rgba(165,180,252,.35);color:#fff;border-radius:12px;padding:10px 13px;font-size:.76rem;cursor:pointer;transition:.18s;min-height:40px;touch-action:manipulation}
 .soft-btn:active{transform:scale(.96);background:rgba(255,255,255,.2)}
 
 .kid-card{background:rgba(255,255,255,.04);border:1px solid rgba(255,209,102,.22);border-radius:14px;padding:11px 12px;margin-bottom:8px;text-align:left}
@@ -105,10 +233,22 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .kid-wish{font-size:.77rem;line-height:1.5;color:#f8fafc}
 .kid-actions{display:flex;gap:8px;margin-top:8px;flex-wrap:wrap}
 
-.game-hud{display:flex;justify-content:space-between;gap:8px;font-size:.78rem;margin-bottom:10px;padding:9px 12px;background:rgba(0,0,0,.32);border-radius:12px;border:1px solid rgba(255,255,255,.1)}
+.game-hud{display:flex;justify-content:space-between;gap:8px;font-size:.75rem;margin-bottom:8px;padding:8px 11px;background:rgba(0,0,0,.32);border-radius:12px;border:1px solid rgba(255,255,255,.1);flex-wrap:wrap}
 .game-arena{position:relative;width:100%;height:235px;background:rgba(6,8,17,.72);border:1px solid rgba(144,213,245,.25);border-radius:16px;overflow:hidden;margin-bottom:10px;touch-action:none}
 .drop-tag{position:absolute;top:-34px;padding:8px 13px;border-radius:999px;font-size:.78rem;font-weight:600;background:linear-gradient(135deg,rgba(164,36,75,.92),rgba(43,108,176,.92));border:1px solid rgba(255,255,255,.42);box-shadow:0 4px 14px rgba(0,0,0,.45);white-space:nowrap;transform:translateX(-50%);cursor:pointer}
 .drop-tag.special{background:linear-gradient(135deg,#a4244b,#1d4ed8);border-color:#ffd166;color:#fff8d6}
+.drop-tag.trap{background:linear-gradient(135deg,rgba(51,65,85,.95),rgba(15,23,42,.95));border-color:rgba(248,113,113,.65);color:#fecaca}
+
+.reflex-target{position:absolute;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#ffd166,#a4244b 70%);border:2px solid #fff;box-shadow:0 0 16px rgba(255,209,102,.65);transform:translate(-50%,-50%);cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+
+.snake-canvas{width:100%;max-width:300px;aspect-ratio:1/1;background:rgba(6,8,17,.85);border:1px solid rgba(144,213,245,.3);border-radius:16px;display:block;margin:0 auto 10px;touch-action:none}
+.dpad{display:grid;grid-template-columns:repeat(3,56px);grid-template-rows:repeat(2,50px);gap:6px;justify-content:center;margin:8px auto 10px}
+.dpad button{background:rgba(255,255,255,.1);border:1px solid rgba(165,180,252,.35);color:#fff;border-radius:12px;font-size:1.1rem;cursor:pointer;touch-action:manipulation}
+.dpad button:active{background:rgba(255,209,102,.25);transform:scale(.94)}
+.dpad .up{grid-column:2;grid-row:1}
+.dpad .left{grid-column:1;grid-row:2}
+.dpad .down{grid-column:2;grid-row:2}
+.dpad .right{grid-column:3;grid-row:2}
 
 .run-arena{position:relative;width:100%;height:210px;background:rgba(6,8,17,.75);border:1px solid rgba(144,213,245,.25);border-radius:16px;overflow:hidden;margin-bottom:10px;touch-action:none;cursor:pointer}
 .ground-line{position:absolute;left:0;right:0;bottom:32px;height:2px;background:linear-gradient(90deg,#a4244b,#ffd166,#3a86ff)}
@@ -116,7 +256,7 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .obs-unit{position:absolute;bottom:34px;background:linear-gradient(180deg,#ffd166,#d97706);border-radius:5px 5px 2px 2px;box-shadow:0 0 8px rgba(255,209,102,.3)}
 .obs-unit.red{background:linear-gradient(180deg,#e5829e,#a4244b)}
 .obs-unit.blue{background:linear-gradient(180deg,#90d5f5,#2563eb)}
-.game-msg{font-size:.8rem;color:#ffd166;min-height:20px;margin-bottom:8px}
+.game-msg{font-size:.77rem;color:#ffd166;min-height:22px;margin-bottom:8px;line-height:1.45}
 
 .mood-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);border-radius:16px;padding:14px;margin-bottom:12px}
 .mood-val-row{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;font-size:.82rem}
@@ -143,33 +283,143 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 .breath-circle.hold{transform:scale(1.24);border-color:#ffd166}
 .breath-circle.shrink{transform:scale(.88);border-color:#e5829e}
 .breath-hint{font-size:.73rem;color:rgba(255,255,255,.68);margin-bottom:8px}
+
+.garden-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px;margin-bottom:12px;text-align:left}
+@media (max-width:400px){.garden-grid{grid-template-columns:1fr}}
+.garden-card{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.14);border-radius:14px;padding:11px;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.garden-card.owned{border-color:rgba(110,231,183,.55);background:rgba(16,185,129,.12)}
+.garden-title{font-size:.82rem;font-weight:600;color:#ffd166;display:flex;justify-content:space-between;align-items:center;gap:6px}
+.garden-desc{font-size:.72rem;color:rgba(255,255,255,.8);line-height:1.4}
+.garden-stage{background:rgba(6,8,17,.68);border:1px dashed rgba(255,209,102,.35);border-radius:14px;padding:12px;margin-bottom:12px;text-align:left}
+.garden-scene-row{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;font-size:.78rem}
+.g-chip{padding:4px 9px;border-radius:999px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#f8fafc}
+.g-chip.active{border-color:#6ee7b7;color:#a7f3d0;background:rgba(16,185,129,.16)}
+
+
+body.sky-rain .bm-wash{background:linear-gradient(180deg,rgba(15,23,42,.35) 0%,rgba(37,99,235,.14) 65%,rgba(6,8,17,.22) 100%)}
+body.sky-rain .st{opacity:.25}
+body.sky-sunset .bm-wash{background:linear-gradient(135deg,rgba(249,115,22,.14) 0%,rgba(164,36,75,.16) 52%,rgba(37,99,235,.10) 100%)}
+body.sky-snow .bm-wash{background:linear-gradient(180deg,rgba(186,230,253,.11) 0%,rgba(15,23,42,.12) 100%)}
+body.sky-snow .st{opacity:.78}
+
+.sky-strip{max-width:480px;width:96%;margin-bottom:8px;padding:8px 11px;border-radius:14px;background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.11);display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;z-index:3}
+.sky-label{font-size:.73rem;color:#90d5f5;font-weight:500}
+.sky-btns{display:flex;gap:5px;flex-wrap:wrap}
+.sky-btn{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.15);color:#e2e8f0;border-radius:999px;padding:4px 9px;font-size:.69rem;cursor:pointer;transition:.16s}
+.sky-btn.active{background:rgba(255,209,102,.2);border-color:#ffd166;color:#ffd166;font-weight:600}
+
+.wheel-box{background:rgba(255,255,255,.05);border:1px solid rgba(255,209,102,.28);border-radius:16px;padding:14px;margin-bottom:12px;text-align:center}
+.wheel-readout{font-size:1.05rem;font-weight:700;color:#ffd166;padding:12px;border-radius:14px;background:rgba(6,8,17,.65);border:1px solid rgba(144,213,245,.25);margin-bottom:10px;min-height:48px;display:flex;align-items:center;justify-content:center;transition:transform .2s}
+.wheel-readout.spinning{transform:scale(1.03);border-color:#ffd166}
+
+.timer-display{font-size:2.1rem;font-weight:700;color:#ffd166;text-align:center;margin:8px 0 10px;letter-spacing:1px}
+
 </style></head><body>
-<canvas id="c"></canvas><div class="bg"><div class="orb b"></div><div class="orb m"></div></div><div class="st"></div>
+<canvas id="c"></canvas>
+<div class="bg"><div class="orb b"></div><div class="orb m"></div></div>
+<div class="bm-wash"></div>
+<div class="g-orb"></div>
+<div class="st"></div>
+<div class="shooting-layer">
+  <span class="shooting-star right-bordo s1"></span>
+  <span class="shooting-star right-bordo s2"></span>
+  <span class="shooting-star right-bordo s3"></span>
+  <span class="shooting-star left-star l1"></span>
+  <span class="shooting-star left-star l2"></span>
+  <span class="shooting-star left-star l3"></span>
+</div>
+<div class="constellation-left">
+  <span class="c-star blue cs1"></span>
+  <span class="c-star blue cs2"></span>
+  <span class="c-star cs3"></span>
+  <span class="c-star blue cs4"></span>
+  <span class="c-star cs5"></span>
+  <span class="c-star blue cs6"></span>
+</div>
+<div class="constellation-left" style="left:auto;right:0;top:18%">
+  <span class="c-star cs1" style="background:#fb7185;box-shadow:0 0 8px rgba(251,113,133,.85)"></span>
+  <span class="c-star cs2" style="background:#ffd166"></span>
+  <span class="c-star cs3" style="background:#f472b6;box-shadow:0 0 9px rgba(244,114,182,.85)"></span>
+  <span class="c-star cs4" style="background:#ffd166"></span>
+  <span class="c-star cs5" style="background:#fb7185;box-shadow:0 0 8px rgba(251,113,133,.85)"></span>
+  <span class="c-star cs6" style="background:#ffd166"></span>
+</div>
 <div class="edge-frame" id="edgeFrame"></div>
 
 <div class="top-bar">
-  <button id="menuOpenBtn" class="menu-attention" type="button"><span>☰ Menü</span><span id="menuSixBadge" class="menu-badge">6 Bölüm</span></button>
-  <button id="soundToggleBtn" type="button">🔊 Ses Açık</button>
+  <button id="menuOpenBtn" class="menu-attention" type="button"><span>☰ Menü</span><span id="menuSixBadge" class="menu-badge">Bahçe &amp; Banka</span></button>
+  <div class="top-right-group">
+    <span class="top-coin-pill">🪙 <strong id="headerCoinCount">0</strong></span>
+    <button id="calmModeBtn" type="button">🌙 Gece</button>
+    <button id="soundToggleBtn" type="button">🔊 Ses</button>
+  </div>
 </div>
 
 <div class="drawer-backdrop" id="drawer">
   <div class="menu-card" onclick="event.stopPropagation()">
     <div class="menu-title">Sayfa Bölümleri</div>
-    <button class="menu-item active" data-view="home" type="button"><span>🌸 Buket &amp; Günün Ayeti</span><span>›</span></button>
+    <button class="menu-item active" data-view="home" type="button"><span>🌸 Buket &amp; Günlük Akış</span><span>›</span></button>
+    <button class="menu-item" data-view="garden" type="button"><span>🌷 Çiçek Bahçesi</span><span>›</span></button>
+    <button class="menu-item" data-view="deeds" type="button"><span>💛 İyilik Bankası</span><span>›</span></button>
+    <button class="menu-item" data-view="wheel" type="button"><span>🎡 Şans Çarkı</span><span>›</span></button>
+    <button class="menu-item" data-view="timer" type="button"><span>⏱️ Mola Zamanlayıcısı</span><span>›</span></button>
+    <button class="menu-item" data-view="drinks" type="button"><span>☕ Çay &amp; Kahve Molası</span><span>›</span></button>
+    <button class="menu-item" data-view="snake" type="button"><span>🐍 Bordo-Mavi Yılan Oyunu</span><span>›</span></button>
+    <button class="menu-item" data-view="catch" type="button"><span>⚽ Trabzon Kelime Yağmuru</span><span>›</span></button>
+    <button class="menu-item" data-view="reflex" type="button"><span>⚡ Hızlı Refleks</span><span>›</span></button>
+    <button class="menu-item" data-view="runner" type="button"><span>🏃 Engel Atlama</span><span>›</span></button>
     <button class="menu-item" data-view="stress" type="button"><span>🫧 Stres Atma</span><span>›</span></button>
     <button class="menu-item" data-view="mood" type="button"><span>🎚️ Şu Anki Modum</span><span>›</span></button>
     <button class="menu-item" data-view="notes" type="button"><span>📝 Kendine Bir Not Bırak</span><span>›</span></button>
     <button class="menu-item" data-view="zikir" type="button"><span>📿 Zikirmatik</span><span>›</span></button>
-    <button class="menu-item" data-view="catch" type="button"><span>⚽ Trabzon Kelime Yağmuru</span><span>›</span></button>
-    <button class="menu-item" data-view="runner" type="button"><span>🏃 Engel Atlama</span><span>›</span></button>
   </div>
 </div>
 
 <div class="view active" id="view-home">
   <div class="hero-badge">Tuba Hocama ✨</div>
-  <div class="sc" id="s"><div class="rb"></div></div>
-  <div class="bouquet-note">Her zaman farklı kombinasyon ✨</div>
+  
+  <div class="daily-header-strip">
+    <span class="daily-greet" id="dailyGreeting">Hoş geldin ✨</span>
+    <div class="daily-pills">
+      <span class="d-pill" id="liveClock">00:00</span>
+      <span class="d-pill blue" id="streakBadge">🔥 1. Gün</span>
+    </div>
+  </div>
+
+  <div class="reward-banner" id="dailyRewardBanner">
+    <span id="dailyRewardText">🎁 Her girişte para! Bu giriş hakkın hazır</span>
+    <button class="mini-refresh-btn" id="claimDailyRewardBtn" type="button">+15 🪙 Al</button>
+  </div>
+
+  <div class="sky-strip" id="homeSkyStrip">
+    <span class="sky-label" id="skyModeLabel">🌌 Gökyüzü: Yıldızlı Gece</span>
+    <div class="sky-btns">
+      <button class="sky-btn active" data-sky="starry" type="button">🌌 Yıldızlı</button>
+      <button class="sky-btn" data-sky="sunset" type="button">🌅 Gün Batımı</button>
+      <button class="sky-btn" data-sky="rain" type="button">🌧️ Yağmurlu</button>
+      <button class="sky-btn" data-sky="snow" type="button">❄️ Karlı</button>
+    </div>
+  </div>
+
+  <div class="sc" id="s">
+    <div class="bouquet-wrap">
+      <div class="paper-back"></div>
+      <div class="paper-front"></div>
+      <div class="paper-fold-l"></div>
+      <div class="paper-fold-r"></div>
+      <div class="bouquet-ribbon">
+        <div class="ribbon-bow-l"></div>
+        <div class="ribbon-bow-r"></div>
+      </div>
+    </div>
+  </div>
+  <div class="bouquet-controls">
+    <span class="bouquet-note" id="flowerTypeLabel">Kağıt Sarımlı Buket ✨</span>
+    <button class="mini-refresh-btn" id="refreshBouquetBtn" type="button">🔄 Buketi Yenile</button>
+  </div>
+
   <div class="mb"><p>"Bir hoş sadâ bırakanın kadrini bilir cân elbet,<br>İhsân eden el, dâima sultân olur elbet."</p></div>
+  
   <div class="ay" id="ayBox">
     <div class="ay-top">
       <span>✨ Günün Ayeti</span>
@@ -178,15 +428,303 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
     <div class="ay-meal" id="ayMeal"></div>
     <div class="ay-src" id="aySrc"></div>
   </div>
+
+  <div class="daily-widgets">
+    <div class="dw-card">
+      <div class="dw-head">
+        <span>🌟 Günün Küçük İyilik / Keyif Görevi</span>
+        <span id="questStatusBadge" style="color:#90d5f5">Bekliyor</span>
+      </div>
+      <div class="dw-body" id="dailyQuestText"></div>
+      <div class="dw-actions">
+        <button class="mini-refresh-btn" id="questDoneBtn" type="button">✅ Tamamladım (+10 🪙)</button>
+        <button class="mini-refresh-btn" id="questNextBtn" type="button">↻ Değiştir</button>
+      </div>
+    </div>
+
+    <div class="dw-card">
+      <div class="dw-head">
+        <span>💧 Günlük Su Takibi</span>
+        <span style="color:#7dd3fc">3 Litre (15 Bardak × 200 ml)</span>
+      </div>
+      <div class="liter-readout">
+        <span class="liter-big" id="waterLiterText">0,00 L / 3,00 L</span>
+        <span class="liter-goal" id="waterCupText">0 / 15 bardak • 1 bardak = 200 ml</span>
+      </div>
+      <div class="liter-bar-bg">
+        <div class="liter-bar-fill" id="waterLiterBar"></div>
+      </div>
+      <div class="liter-btns">
+        <button class="l-btn" id="addWater200" type="button">+200 ml (1 Bardak)</button>
+        <button class="l-btn" id="addWater600" type="button">+600 ml (3 Bardak)</button>
+        <button class="l-btn reset" id="resetWaterBtn" type="button">Sıfırla</button>
+      </div>
+    </div>
+  </div>
+
   <div class="quick-grid" id="homeQuickGrid">
+    <button class="quick-card" data-view="garden" type="button"><span class="quick-ic">🌷</span><span class="quick-txt">Çiçek Bahçesi</span></button>
+    <button class="quick-card" data-view="deeds" type="button"><span class="quick-ic">💛</span><span class="quick-txt">İyilik Bankası</span></button>
+    <button class="quick-card" data-view="wheel" type="button"><span class="quick-ic">🎡</span><span class="quick-txt">Şans Çarkı</span></button>
+    <button class="quick-card" data-view="timer" type="button"><span class="quick-ic">⏱️</span><span class="quick-txt">Mola Zamanlayıcısı</span></button>
+    <button class="quick-card" data-view="drinks" type="button"><span class="quick-ic">☕</span><span class="quick-txt">Çay &amp; Kahve Molası</span></button>
+    <button class="quick-card" data-view="snake" type="button"><span class="quick-ic">🐍</span><span class="quick-txt">Yılan Oyunu</span></button>
+    <button class="quick-card" data-view="catch" type="button"><span class="quick-ic">⚽</span><span class="quick-txt">Kelime Yağmuru</span></button>
+    <button class="quick-card" data-view="reflex" type="button"><span class="quick-ic">⚡</span><span class="quick-txt">Hızlı Refleks</span></button>
+    <button class="quick-card" data-view="runner" type="button"><span class="quick-ic">🏃</span><span class="quick-txt">Engel Atlama</span></button>
     <button class="quick-card" data-view="stress" type="button"><span class="quick-ic">🫧</span><span class="quick-txt">Stres Atma</span></button>
     <button class="quick-card" data-view="mood" type="button"><span class="quick-ic">🎚️</span><span class="quick-txt">Şu Anki Modum</span></button>
     <button class="quick-card" data-view="notes" type="button"><span class="quick-ic">📝</span><span class="quick-txt">Kendine Bir Not Bırak</span></button>
     <button class="quick-card" data-view="zikir" type="button"><span class="quick-ic">📿</span><span class="quick-txt">Zikirmatik</span></button>
-    <button class="quick-card" data-view="catch" type="button"><span class="quick-ic">⚽</span><span class="quick-txt">Trabzon Kelime Yağmuru</span></button>
-    <button class="quick-card" data-view="runner" type="button"><span class="quick-ic">🏃</span><span class="quick-txt">Engel Atlama</span></button>
   </div>
   <div class="ht">Parmağını ekranda gezdir veya bukete dokun haburada ✨</div>
+</div>
+
+<!-- Çiçek Bahçesi -->
+<div class="view" id="view-garden">
+  <div class="panel">
+    <h2>🌷 Çiçek Bahçesi (30 Günlük Yolculuk)</h2>
+    <div class="panel-sub">1 ayda (30. seviyeye) maxlanacak şekilde tasarlandı. Bahçeyi canlı sahnede büyüt, çit, duvar ve ev kur!</div>
+
+    <div class="game-hud">
+      <span>🪙 Bakiye: <strong id="gCoinBal">0</strong></span>
+      <span>💧 Su: <strong id="gWaterStock">2</strong></span>
+      <span>🌸 Seviye: <strong id="gFlowerLv">1</strong> / 30</span>
+    </div>
+
+    <div class="garden-stage">
+      <div class="garden-title"><span>Canlı Bahçe Sahnesi</span><span id="gPlotSummary">Sv. 1/30 (%3)</span></div>
+      <canvas id="gardenVisualCanvas" width="420" height="190" style="width:100%;height:190px;border-radius:12px;display:block;margin-top:8px;background:#07131f;border:1px solid rgba(255,255,255,.12)"></canvas>
+      <div class="liter-bar-bg" style="margin-top:8px;margin-bottom:6px"><div class="liter-bar-fill" id="gProgressBar"></div></div>
+      <div class="garden-scene-row" id="gSceneChips"></div>
+      <div class="btn-row" style="margin-top:10px;justify-content:flex-start">
+        <button class="mini-refresh-btn" id="gResetGardenBtn" type="button" style="display:none;border-color:rgba(255,209,102,.85);color:#ffd166;background:rgba(255,209,102,.16)">🎉 Bahçe Fullendi! Sıfırla (Yeni Tur)</button>
+      </div>
+    </div>
+
+    <div class="garden-grid">
+      <div class="garden-card">
+        <div>
+          <div class="garden-title"><span>💧 Bahçe Suyu Al</span><span>10 🪙</span></div>
+          <div class="garden-desc">Tek tıkla +2 bahçe suyu ekler.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-water" type="button">Su Al (+2 💧 • 10 🪙)</button>
+      </div>
+
+      <div class="garden-card">
+        <div>
+          <div class="garden-title"><span>🌱 Çiçek Büyüt</span><span id="gGrowCostLabel">15 🪙 + 1 💧</span></div>
+          <div class="garden-desc">Bahçedeki çiçekleri 1 seviye büyütür (Max Sv.30).</div>
+        </div>
+        <button class="mini-refresh-btn g-grow-flower" id="gGrowFlowerBtn" type="button">Büyüt (+1 Sv)</button>
+      </div>
+
+      <div class="garden-card" id="gCardFence">
+        <div>
+          <div class="garden-title"><span>🪵 Ahşap Çit</span><span>35 🪙</span></div>
+          <div class="garden-desc">Bahçe çevresini ahşap çitlerle çevirir.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="fence" data-cost="35" type="button">Çit Kur (35 🪙)</button>
+      </div>
+
+      <div class="garden-card" id="gCardWall">
+        <div>
+          <div class="garden-title"><span>🧱 Taş Duvar</span><span>60 🪙</span></div>
+          <div class="garden-desc">Bahçeye taş duvar örer.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="wall" data-cost="60" type="button">Duvar Ör (60 🪙)</button>
+      </div>
+
+      <div class="garden-card" id="gCardHouse">
+        <div>
+          <div class="garden-title"><span>🏡 Bahçe Evi</span><span>110 🪙</span></div>
+          <div class="garden-desc">Bahçeye şirin bir ev kurar.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="house" data-cost="110" type="button">Ev Kur (110 🪙)</button>
+      </div>
+
+      <div class="garden-card" id="gCardWell">
+        <div>
+          <div class="garden-title"><span>⛲ Bahçe Çeşmesi</span><span>50 🪙</span></div>
+          <div class="garden-desc">Serin su akan taş çeşme ekler.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="well" data-cost="50" type="button">Çeşme Kur (50 🪙)</button>
+      </div>
+
+      <div class="garden-card" id="gCardLantern">
+        <div>
+          <div class="garden-title"><span>🏮 Bahçe Fenerleri</span><span>45 🪙</span></div>
+          <div class="garden-desc">Akşam/gece bahçeyi sıcak ışıkla aydınlatır.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="lantern" data-cost="45" type="button">Fener As (45 🪙)</button>
+      </div>
+
+      <div class="garden-card" id="gCardButterfly">
+        <div>
+          <div class="garden-title"><span>🦋 Kelebekler</span><span>55 🪙</span></div>
+          <div class="garden-desc">Çiçeklerin arasında uçuşan kelebekler getirir.</div>
+        </div>
+        <button class="mini-refresh-btn g-buy-item" data-item="butterfly" data-cost="55" type="button">Kelebek Çağır (55 🪙)</button>
+      </div>
+    </div>
+
+    <div class="mood-msg" id="gardenMsg">Bahçene hoş geldin! 30 seviyeye doğru çiçekleri büyütüp çit, duvar ve ev ekleyebilirsin.</div>
+  </div>
+</div>
+
+<!-- İyilik Jeton Bankası (Yazma Yok - Tek Tıkla Fiyat) -->
+<div class="view" id="view-deeds">
+  <div class="panel">
+    <h2>💛 İyilik Bankası</h2>
+    <div class="panel-sub">Bugün içtenlikle birine veya kendine bir iyilik yap ve ödülünü alıp Çiçek Bahçesi'ne geç.</div>
+
+    <div class="game-hud">
+      <span>🪙 Bakiye: <strong id="dCoinBal">0</strong></span>
+      <span>Bugün: <strong id="dEarnedToday">0</strong> / <strong id="dDailyCap">80</strong> 🪙</span>
+      <span>Hak: <strong id="dCountToday">0</strong> / <strong id="dMaxDeeds">1</strong></span>
+    </div>
+
+    <div class="btn-row" style="margin-bottom:10px">
+      <button class="soft-btn" id="addDeedBtn" type="button">✨ Ödülü Al (+80 🪙)</button>
+      <button class="soft-btn" id="goGardenFromDeedsBtn" type="button">🌷 Çiçek Bahçesi'ne Geç</button>
+    </div>
+    <div class="game-msg" id="deedStatus">Bugün içtenlikle birine veya kendine bir iyilik yap ve ödülünü alıp Çiçek Bahçesi'ne geç.</div>
+    <div class="qa-list" id="deedList"></div>
+  </div>
+</div>
+
+<!-- Şans Çarkı -->
+<div class="view" id="view-wheel">
+  <div class="panel">
+    <h2>🎡 Günlük Şans Çarkı</h2>
+    <div class="panel-sub">Günde 1 kez çevir; jeton, bahçe suyu veya keyifli bir mola cümlesi gelsin.</div>
+    <div class="game-hud">
+      <span>🪙 Bakiye: <strong id="wCoinBal">0</strong></span>
+      <span>💧 Bahçe Suyu: <strong id="wWaterBal">0</strong></span>
+      <span>Durum: <strong id="wStatusTag">Hazır</strong></span>
+    </div>
+    <div class="wheel-box">
+      <div class="wheel-readout" id="wheelDisplay">✨ Çark çevrilmeye hazır</div>
+      <div class="btn-row">
+        <button class="soft-btn" id="spinWheelBtn" type="button">🎡 Çarkı Çevir (Günlük 1 Hak)</button>
+      </div>
+    </div>
+    <div class="mood-msg" id="wheelResultMsg">Bugünkü şansını dene; ödül doğrudan hesabına ve bahçene yansır.</div>
+  </div>
+</div>
+
+<!-- Mola Zamanlayıcısı -->
+<div class="view" id="view-timer">
+  <div class="panel">
+    <h2>⏱️ Mola Zamanlayıcısı</h2>
+    <div class="panel-sub">3, 5 veya 10 dakikalık kısa molalarla kafayı toparla; süre bitince yumuşak tını verir.</div>
+    <div class="targets" id="timerPresets">
+      <button class="chip active" data-sec="180" type="button">3 dk</button>
+      <button class="chip" data-sec="300" type="button">5 dk</button>
+      <button class="chip" data-sec="600" type="button">10 dk</button>
+    </div>
+    <div class="timer-display" id="timerClock">03:00</div>
+    <div class="bar-wrap"><div class="bar-fill" id="timerBar" style="width:100%"></div></div>
+    <div class="btn-row">
+      <button class="soft-btn" id="timerStartPauseBtn" type="button">Başlat</button>
+      <button class="soft-btn" id="timerResetBtn" type="button">Sıfırla</button>
+    </div>
+    <div class="mood-msg" id="timerStatusMsg" style="margin-top:12px">Sakin bir mola zamanı. İstersen yanına bir çay veya kahve al.</div>
+  </div>
+</div>
+
+<!-- Çay & Kahve Molası -->
+<div class="view" id="view-drinks">
+  <div class="panel">
+    <h2>☕ Çay &amp; Kahve Molası</h2>
+    <div class="panel-sub">Günün çay ve kahve molalarını say, kendine kısa bir nefes alanı aç.</div>
+    <div class="game-hud">
+      <span>☕ Çay: <strong id="teaCount">0</strong></span>
+      <span>🤎 Kahve: <strong id="coffeeCount">0</strong></span>
+    </div>
+    <div class="btn-row" style="margin-bottom:12px">
+      <button class="soft-btn" id="addTeaBtn" type="button">+1 Çay</button>
+      <button class="soft-btn" id="addCoffeeBtn" type="button">+1 Kahve</button>
+      <button class="soft-btn" id="resetDrinksBtn" type="button">Sıfırla</button>
+    </div>
+    <div class="mood-msg" id="drinkNoteBox">Sıcak bir çay ya da kahve molası, günün temposunu yumuşatır.</div>
+  </div>
+</div>
+
+<div class="view" id="view-snake">
+  <div class="panel">
+    <h2>Bordo-Mavi Yılan Oyunu</h2>
+    <div class="panel-sub">Yemleri topla uzasın; altın 61 yemi +3 puan verir! Ekranda kaydır veya tuşları kullan.</div>
+    <div class="game-hud">
+      <span>Skor: <strong id="sScore">0</strong></span>
+      <span>Rekor: <strong id="sBest">0</strong></span>
+    </div>
+    <canvas class="snake-canvas" id="snakeCanvas" width="300" height="300"></canvas>
+    <div class="game-msg" id="sMsg"></div>
+    <div class="dpad">
+      <button class="up" data-dir="UP" type="button">▲</button>
+      <button class="left" data-dir="LEFT" type="button">◀</button>
+      <button class="down" data-dir="DOWN" type="button">▼</button>
+      <button class="right" data-dir="RIGHT" type="button">▶</button>
+    </div>
+    <div class="btn-row">
+      <button class="soft-btn" id="sStart" type="button">Oyunu Başlat</button>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-catch">
+  <div class="panel">
+    <h2>Trabzon Kelime Yağmuru</h2>
+    <div class="panel-sub">Âl-i Osman &amp; Profiterol (+3), Bordo / Mavi / 61 / Çaykara &amp; keyif kelimeleri (+1); Acele, Sınıf Defteri, Müdür, Toplantı (-2)!</div>
+    <div class="game-hud">
+      <span>Puan: <strong id="cScore">0</strong></span>
+      <span>Süre: <strong id="cTime">30</strong>s</span>
+      <span>Rekor: <strong id="cBest">0</strong></span>
+    </div>
+    <div class="game-arena" id="cArena"></div>
+    <div class="game-msg" id="cMsg"></div>
+    <div class="btn-row">
+      <button class="soft-btn" id="cStart" type="button">Oyunu Başlat</button>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-reflex">
+  <div class="panel">
+    <h2>Hızlı Refleks</h2>
+    <div class="panel-sub">20 saniyede beliren parıltılı hedeflere hızlı dokun; kafayı toparlamalık kısa tur.</div>
+    <div class="game-hud">
+      <span>İsabet: <strong id="rxScore">0</strong></span>
+      <span>Süre: <strong id="rxTime">20</strong>s</span>
+      <span>Rekor: <strong id="rxBest">0</strong></span>
+    </div>
+    <div class="game-arena" id="rxArena"></div>
+    <div class="game-msg" id="rxMsg"></div>
+    <div class="btn-row">
+      <button class="soft-btn" id="rxStart" type="button">Turu Başlat</button>
+    </div>
+  </div>
+</div>
+
+<div class="view" id="view-runner">
+  <div class="panel">
+    <h2>Engel Atlama</h2>
+    <div class="panel-sub">Farklı blok şekillerinden atla bakalum; hızlandıkça iş kızışır.</div>
+    <div class="game-hud">
+      <span>Skor: <strong id="rScore">0</strong></span>
+      <span>Rekor: <strong id="rBest">0</strong></span>
+    </div>
+    <div class="run-arena" id="rArena">
+      <div class="runner" id="rPlayer">⚽</div>
+      <div class="ground-line"></div>
+    </div>
+    <div class="game-msg" id="rMsg"></div>
+    <div class="btn-row">
+      <button class="soft-btn" id="rStart" type="button">Koşuyu Başlat</button>
+      <button class="soft-btn" id="rJumpBtn" type="button">Zıpla</button>
+    </div>
+  </div>
 </div>
 
 <div class="view" id="view-stress">
@@ -303,49 +841,12 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
   </div>
 </div>
 
-<div class="view" id="view-catch">
-  <div class="panel">
-    <h2>Trabzon Kelime Yağmuru</h2>
-    <div class="panel-sub">30 saniyede süzülen kelimelere dokun; Bordo, Mavi ve 61 +3 puan!</div>
-    <div class="game-hud">
-      <span>Puan: <strong id="cScore">0</strong></span>
-      <span>Süre: <strong id="cTime">30</strong>s</span>
-      <span>Rekor: <strong id="cBest">0</strong></span>
-    </div>
-    <div class="game-arena" id="cArena"></div>
-    <div class="game-msg" id="cMsg"></div>
-    <div class="btn-row">
-      <button class="soft-btn" id="cStart" type="button">Oyunu Başlat</button>
-    </div>
-  </div>
-</div>
-
-<div class="view" id="view-runner">
-  <div class="panel">
-    <h2>Engel Atlama</h2>
-    <div class="panel-sub">Farklı blok şekillerinden atla bakalum; hızlandıkça iş kızışır.</div>
-    <div class="game-hud">
-      <span>Skor: <strong id="rScore">0</strong></span>
-      <span>Rekor: <strong id="rBest">0</strong></span>
-    </div>
-    <div class="run-arena" id="rArena">
-      <div class="runner" id="rPlayer">⚽</div>
-      <div class="ground-line"></div>
-    </div>
-    <div class="game-msg" id="rMsg"></div>
-    <div class="btn-row">
-      <button class="soft-btn" id="rStart" type="button">Koşuyu Başlat</button>
-      <button class="soft-btn" id="rJumpBtn" type="button">Zıpla</button>
-    </div>
-  </div>
-</div>
-
 <script>
 let soundOn = true, audioCtx = null;
 const soundBtn = document.getElementById('soundToggleBtn');
 soundBtn.onclick = () => {
   soundOn = !soundOn;
-  soundBtn.textContent = soundOn ? '🔊 Ses Açık' : '🔇 Ses Kapalı';
+  soundBtn.textContent = soundOn ? '🔊 Ses' : '🔇 Kapalı';
 };
 function playTone(freq, dur, type = 'sine', gainVal = 0.06) {
   if (!soundOn) return;
@@ -362,12 +863,94 @@ function playTone(freq, dur, type = 'sine', gainVal = 0.06) {
   } catch (e) {}
 }
 
+function getTodayKey() {
+  const n = new Date();
+  const y = n.getFullYear();
+  const m = String(n.getMonth() + 1).padStart(2, '0');
+  const d = String(n.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+}
+function hashStr(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return h >>> 0;
+}
+
+/* Para / Jeton Sistemi */
+const COIN_KEY = 'tubish_coins_v1';
+function getCoins() {
+  return Number(localStorage.getItem(COIN_KEY) || 40);
+}
+function setCoins(val) {
+  const next = Math.max(0, Math.floor(val));
+  localStorage.setItem(COIN_KEY, String(next));
+  syncCoinUI();
+}
+function addCoins(delta) {
+  setCoins(getCoins() + delta);
+}
+function syncCoinUI() {
+  const c = getCoins();
+  const el1 = document.getElementById('headerCoinCount');
+  const el2 = document.getElementById('gCoinBal');
+  const el3 = document.getElementById('dCoinBal');
+  const el4 = document.getElementById('wCoinBal');
+  if (el1) el1.textContent = c;
+  if (el2) el2.textContent = c;
+  if (el3) el3.textContent = c;
+  if (el4) el4.textContent = c;
+}
+syncCoinUI();
+
+/* Her Girişte Günlük Para */
+let loginRewardClaimedThisVisit = false;
+function syncDailyLoginRewardUI() {
+  const txt = document.getElementById('dailyRewardText');
+  const btn = document.getElementById('claimDailyRewardBtn');
+  if (!txt || !btn) return;
+  if (loginRewardClaimedThisVisit) {
+    txt.textContent = '✅ Bu girişinin parası alındı (+15 🪙)';
+    btn.textContent = 'Alındı';
+    btn.disabled = true;
+    btn.style.opacity = '.65';
+  } else {
+    txt.textContent = '🎁 Her girişte para! Bu giriş hakkın hazır';
+    btn.textContent = '+15 🪙 Al';
+    btn.disabled = false;
+    btn.style.opacity = '1';
+  }
+}
+document.getElementById('claimDailyRewardBtn').onclick = () => {
+  if (loginRewardClaimedThisVisit) return;
+  loginRewardClaimedThisVisit = true;
+  addCoins(15);
+  syncDailyLoginRewardUI();
+  playTone(784, 0.2, 'triangle', 0.07);
+  st(window.innerWidth * 0.75, 90, 22);
+};
+syncDailyLoginRewardUI();
+
+const calmBtn = document.getElementById('calmModeBtn');
+if (localStorage.getItem('tubish_calm') === '1') {
+  document.body.classList.add('calm-mode');
+  calmBtn.textContent = '✨ Canlı';
+}
+calmBtn.onclick = () => {
+  const isCalm = document.body.classList.toggle('calm-mode');
+  localStorage.setItem('tubish_calm', isCalm ? '1' : '0');
+  calmBtn.textContent = isCalm ? '✨ Canlı' : '🌙 Gece';
+  playTone(isCalm ? 420 : 580, 0.09, 'sine', 0.04);
+};
+
 function renderScreenEdgeFlowers() {
   const frame = document.getElementById('edgeFrame');
   frame.innerHTML = '';
   const w = window.innerWidth;
   const h = window.innerHeight;
-  const step = w < 520 ? 36 : 48;
+  const step = w < 520 ? 44 : 54;
   const styles = ['ef-b', 'ef-m', 'ef-g', 'ef-p'];
   const pts = [];
 
@@ -387,7 +970,7 @@ function renderScreenEdgeFlowers() {
     el.style.top = (pt.y - 10) + 'px';
     el.style.setProperty('--es', (0.76 + (idx % 3) * 0.11).toFixed(2));
     el.style.setProperty('--er', ((idx * 29) % 360) + 'deg');
-    el.style.animationDelay = Math.min(2.2, idx * 0.035) + 's';
+    el.style.animationDelay = Math.min(1.6, idx * 0.025) + 's';
     el.innerHTML = '<span></span><span></span><span></span><span></span><span></span><i></i>';
     frame.appendChild(el);
   });
@@ -407,18 +990,28 @@ drawer.onclick = () => drawer.classList.remove('open');
 
 const views = {
   home: document.getElementById('view-home'),
+  garden: document.getElementById('view-garden'),
+  deeds: document.getElementById('view-deeds'),
+  wheel: document.getElementById('view-wheel'),
+  timer: document.getElementById('view-timer'),
+  drinks: document.getElementById('view-drinks'),
+  snake: document.getElementById('view-snake'),
+  catch: document.getElementById('view-catch'),
+  reflex: document.getElementById('view-reflex'),
+  runner: document.getElementById('view-runner'),
   stress: document.getElementById('view-stress'),
   mood: document.getElementById('view-mood'),
   notes: document.getElementById('view-notes'),
-  zikir: document.getElementById('view-zikir'),
-  catch: document.getElementById('view-catch'),
-  runner: document.getElementById('view-runner')
+  zikir: document.getElementById('view-zikir')
 };
 function navigateToView(v, closeDrawer) {
   if (!views[v]) return;
   document.querySelectorAll('.menu-item').forEach(m => m.classList.toggle('active', m.dataset.view === v));
   Object.keys(views).forEach(k => views[k].classList.toggle('active', k === v));
   if (closeDrawer) drawer.classList.remove('open');
+  if (v === 'garden') renderGarden();
+  if (v === 'deeds') renderDeedsBank();
+  if (v === 'wheel') renderWheelUI();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 document.querySelectorAll('.menu-item').forEach(btn => {
@@ -428,85 +1021,127 @@ document.querySelectorAll('#homeQuickGrid .quick-card').forEach(card => {
   card.onclick = () => navigateToView(card.dataset.view, false);
 });
 
-function getTodayKey() {
-  const n = new Date();
-  const y = n.getFullYear();
-  const m = String(n.getMonth() + 1).padStart(2, '0');
-  const d = String(n.getDate()).padStart(2, '0');
-  return `${y}-${m}-${d}`;
-}
-function hashStr(str) {
-  let h = 2166136261;
-  for (let i = 0; i < str.length; i++) {
-    h ^= str.charCodeAt(i);
-    h = Math.imul(h, 16777619);
-  }
-  return h >>> 0;
-}
+/* Otomatik Gündüz / Gece + Saat & Selamlama */
+function updateClockAndGreeting() {
+  const now = new Date();
+  const hr = now.getHours();
+  const min = String(now.getMinutes()).padStart(2, '0');
+  const hhmm = `${String(hr).padStart(2, '0')}:${min}`;
+  document.getElementById('liveClock').textContent = hhmm;
 
+  const isDay = (hr >= 7 && hr < 19);
+  document.body.classList.toggle('daytime-theme', isDay);
+
+  let greet = 'Gece vakti • Sakin ve huzurlu bir gece olsun 🌙';
+  if (hr >= 5 && hr < 12) greet = 'Sabah vakti • Günaydın, hayırlı sabahlar ☀️';
+  else if (hr >= 12 && hr < 18) greet = 'Öğle vakti • Güzel bir öğle olsun 🌸';
+  else if (hr >= 18 && hr < 23) greet = 'Akşam vakti • İyi akşamlar, huzurlu vakitler 🌇';
+  document.getElementById('dailyGreeting').textContent = greet;
+}
+updateClockAndGreeting();
+setInterval(updateClockAndGreeting, 15000);
+
+function updateStreak() {
+  const today = getTodayKey();
+  const lastVisit = localStorage.getItem('tubish_last_visit');
+  let streak = Number(localStorage.getItem('tubish_streak') || 0);
+  if (lastVisit !== today) {
+    const yesterday = new Date();
+    yesterday.setDate(yesterday.getDate() - 1);
+    const yKey = `${yesterday.getFullYear()}-${String(yesterday.getMonth() + 1).padStart(2, '0')}-${String(yesterday.getDate()).padStart(2, '0')}`;
+    streak = (lastVisit === yKey) ? streak + 1 : 1;
+    localStorage.setItem('tubish_last_visit', today);
+    localStorage.setItem('tubish_streak', String(streak));
+  }
+  document.getElementById('streakBadge').textContent = `🔥 ${streak}. Gün`;
+}
+updateStreak();
+
+/* Kağıt Sarımlı Buket */
 const s = document.getElementById('s');
+const flowerTypeLabel = document.getElementById('flowerTypeLabel');
+function getBouquetWrapHtml() {
+  return `<div class="bouquet-wrap">
+    <div class="paper-back"></div>
+    <div class="paper-front"></div>
+    <div class="paper-fold-l"></div>
+    <div class="paper-fold-r"></div>
+    <div class="bouquet-ribbon">
+      <div class="ribbon-bow-l"></div>
+      <div class="ribbon-bow-r"></div>
+    </div>
+  </div>`;
+}
 function renderDynamicBouquet() {
-  s.innerHTML = '<div class="rb"></div>';
+  s.innerHTML = getBouquetWrapHtml();
   const layouts = [
     [
-      {r:-38,x:-24,h:112,s:.74,d:.35,z:2,l:'l'},
-      {r:-18,x:-12,h:136,s:.84,d:.22,z:3,l:'l'},
-      {r:0,x:0,h:154,s:.96,d:.1,z:5,l:'b'},
-      {r:18,x:12,h:136,s:.84,d:.22,z:3,l:'r'},
-      {r:38,x:24,h:112,s:.74,d:.35,z:2,l:'r'}
+      {r:-42,x:-32,h:122,s:.82,d:.34,z:2,l:'l'},
+      {r:-21,x:-16,h:148,s:.94,d:.22,z:3,l:'l'},
+      {r:0,x:0,h:172,s:1.08,d:.1,z:5,l:'b'},
+      {r:21,x:16,h:148,s:.94,d:.22,z:3,l:'r'},
+      {r:42,x:32,h:122,s:.82,d:.34,z:2,l:'r'}
     ],
     [
-      {r:-30,x:-19,h:126,s:.8,d:.3,z:3,l:'l'},
-      {r:-10,x:-7,h:148,s:.9,d:.18,z:4,l:'b'},
-      {r:10,x:7,h:148,s:.9,d:.18,z:4,l:'b'},
-      {r:30,x:19,h:126,s:.8,d:.3,z:3,l:'r'}
+      {r:-34,x:-24,h:136,s:.88,d:.28,z:3,l:'l'},
+      {r:-11,x:-8,h:164,s:1.02,d:.16,z:4,l:'b'},
+      {r:11,x:8,h:164,s:1.02,d:.16,z:4,l:'b'},
+      {r:34,x:24,h:136,s:.88,d:.28,z:3,l:'r'}
     ],
     [
-      {r:-42,x:-27,h:108,s:.72,d:.4,z:2,l:'l'},
-      {r:-22,x:-14,h:132,s:.82,d:.26,z:3,l:'l'},
-      {r:0,x:0,h:158,s:.98,d:.1,z:5,l:'b'},
-      {r:22,x:14,h:132,s:.82,d:.26,z:3,l:'r'},
-      {r:42,x:27,h:108,s:.72,d:.4,z:2,l:'r'}
-    ],
-    [
-      {r:-24,x:-16,h:132,s:.82,d:.25,z:3,l:'l'},
-      {r:0,x:0,h:156,s:.96,d:.12,z:5,l:'b'},
-      {r:24,x:16,h:132,s:.82,d:.25,z:3,l:'r'}
-    ],
-    [
-      {r:-46,x:-29,h:104,s:.7,d:.42,z:2,l:'l'},
-      {r:-28,x:-18,h:126,s:.78,d:.32,z:3,l:'l'},
-      {r:-10,x:-6,h:146,s:.88,d:.2,z:4,l:'b'},
-      {r:10,x:6,h:146,s:.88,d:.2,z:4,l:'b'},
-      {r:28,x:18,h:126,s:.78,d:.32,z:3,l:'r'},
-      {r:46,x:29,h:104,s:.7,d:.42,z:2,l:'r'}
+      {r:-48,x:-36,h:114,s:.78,d:.4,z:2,l:'l'},
+      {r:-29,x:-22,h:138,s:.88,d:.3,z:3,l:'l'},
+      {r:-10,x:-7,h:162,s:1.0,d:.18,z:4,l:'b'},
+      {r:10,x:7,h:162,s:1.0,d:.18,z:4,l:'b'},
+      {r:29,x:22,h:138,s:.88,d:.3,z:3,l:'r'},
+      {r:48,x:36,h:114,s:.78,d:.4,z:2,l:'r'}
     ]
   ];
-  const palette = ['tb', 'tm', 'tk', 'tg', 'tp', 'te'];
-  const shapes = ['', 'sh-lily', 'sh-daisy'];
-  const chosen = layouts[Math.floor(Math.random() * layouts.length)];
-  const baseShapeClass = shapes[Math.floor(Math.random() * shapes.length)];
 
-  chosen.forEach((f, idx) => {
-    const colorClass = idx === Math.floor(chosen.length / 2)
-      ? palette[Math.floor(Math.random() * 3)]
-      : palette[Math.floor(Math.random() * palette.length)];
-    const flowerShape = Math.random() > 0.35 ? baseShapeClass : shapes[Math.floor(Math.random() * shapes.length)];
-    const hVar = Math.round((Math.random() - 0.5) * 14);
-    const sVar = Number((f.s + (Math.random() - 0.5) * 0.08).toFixed(2));
+  const palette = ['tb', 'tm', 'tk', 'tg', 'tp', 'te', 'tc', 'tr', 'tw'];
+  const shapes = [
+    { cls: 'sh-sunflower', name: 'Ayçiçeği', petals: 9 },
+    { cls: 'sh-tulip', name: 'Lale', petals: 5 },
+    { cls: 'sh-lily', name: 'Zambak', petals: 6 },
+    { cls: 'sh-daisy', name: 'Papatya', petals: 8 },
+    { cls: 'sh-rose', name: 'Gül', petals: 7 },
+    { cls: 'sh-orchid', name: 'Orkide', petals: 5 },
+    { cls: 'sh-snowdrop', name: 'Kardelen', petals: 6 },
+    { cls: 'sh-peony', name: 'Şakayık', petals: 8 },
+    { cls: 'sh-starflower', name: 'Yıldız Çiçeği', petals: 6 }
+  ];
+
+  const chosen = layouts[Math.floor(Math.random() * layouts.length)];
+  const mixedMode = Math.random() > 0.2;
+  const themeShape = shapes[Math.floor(Math.random() * shapes.length)];
+  flowerTypeLabel.textContent = (mixedMode ? 'Kağıt Sarımlı Çeşitli Buket' : `Kağıt Sarımlı ${themeShape.name}`) + ' ✨';
+
+  chosen.forEach((f) => {
+    const shObj = mixedMode
+      ? shapes[Math.floor(Math.random() * shapes.length)]
+      : (Math.random() > 0.25 ? themeShape : shapes[Math.floor(Math.random() * shapes.length)]);
+
+    let colorClass = palette[Math.floor(Math.random() * palette.length)];
+    if (shObj.cls === 'sh-sunflower' && Math.random() > 0.2) colorClass = 'tg';
+    if (shObj.cls === 'sh-snowdrop' && Math.random() > 0.3) colorClass = 'tw';
+
+    const hVar = Math.round((Math.random() - 0.5) * 16);
+    const sVar = Number((f.s + (Math.random() - 0.5) * 0.1).toFixed(2));
 
     const u = document.createElement('div');
-    u.className = `fu ${colorClass} ${flowerShape}`.trim();
+    u.className = `fu ${colorClass} ${shObj.cls}`.trim();
     u.style.zIndex = f.z;
     u.style.transform = 'rotate(' + f.r + 'deg) translateX(' + f.x + 'px)';
 
     const h = document.createElement('div');
     h.className = 'fh';
     h.style.setProperty('--s', sVar);
-    h.style.animationDelay = (f.d + 0.55) + 's';
-    for (let k = 0; k < 5; k++) {
+    h.style.animationDelay = (f.d + 0.5) + 's';
+    for (let k = 0; k < shObj.petals; k++) {
       const p = document.createElement('div');
       p.className = 'pe';
+      p.style.transform = `rotate(${(360 / shObj.petals) * k}deg) translateY(${7 + (k % 3) * 2}px) scale(${1 - (k % 2) * 0.08})`;
+      p.style.zIndex = 10 + (shObj.petals - (k % 4));
       h.appendChild(p);
     }
     const g = document.createElement('div');
@@ -515,7 +1150,7 @@ function renderDynamicBouquet() {
 
     const st = document.createElement('div');
     st.className = 'sm';
-    st.style.height = (f.h + hVar) + 'px';
+    st.style.setProperty('--h', (f.h + hVar) + 'px'); st.style.height = (f.h + hVar) + 'px';
     st.style.animationDelay = f.d + 's';
     if (f.l == 'b' || f.l == 'l') { const l = document.createElement('div'); l.className = 'lf l'; st.appendChild(l); }
     if (f.l == 'b' || f.l == 'r') { const r = document.createElement('div'); r.className = 'lf r'; st.appendChild(r); }
@@ -525,6 +1160,543 @@ function renderDynamicBouquet() {
   });
 }
 renderDynamicBouquet();
+document.getElementById('refreshBouquetBtn').onclick = () => {
+  renderDynamicBouquet();
+  playTone(659.25, 0.16, 'triangle', 0.06);
+  const rect = s.getBoundingClientRect();
+  st(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
+};
+
+/* Çiçek Bahçesi Mantığı (30 Gün / 30 Seviye + Canlı Görsel) */
+const GARDEN_KEY = 'tubish_garden_v2';
+const MAX_GARDEN_LV = 30;
+
+function getGrowPriceForLv(lv) {
+  return 15 + (lv - 1) * 3; // Sv.1 -> 15, Sv.15 -> 57, Sv.30 -> 102
+}
+
+function loadGarden() {
+  try {
+    const d = JSON.parse(localStorage.getItem(GARDEN_KEY) || '{}');
+    const rawLv = Number(d.flowerLv) || 1;
+    return {
+      water: Number.isFinite(Number(d.water)) ? Number(d.water) : 2,
+      flowerLv: Math.max(1, Math.min(MAX_GARDEN_LV, rawLv)),
+      fence: Boolean(d.fence),
+      wall: Boolean(d.wall),
+      house: Boolean(d.house),
+      well: Boolean(d.well),
+      lantern: Boolean(d.lantern),
+      butterfly: Boolean(d.butterfly)
+    };
+  } catch (e) {
+    return { water: 2, flowerLv: 1, fence: false, wall: false, house: false, well: false, lantern: false, butterfly: false };
+  }
+}
+function saveGarden(g) {
+  localStorage.setItem(GARDEN_KEY, JSON.stringify(g));
+}
+
+let gardenCyclesCompleted = Number(localStorage.getItem('tubish_garden_cycles') || 0);
+
+function isGardenFull(g) {
+  return g.flowerLv >= MAX_GARDEN_LV && g.fence && g.wall && g.house && g.well && g.lantern && g.butterfly;
+}
+
+function drawGardenCanvas(g) {
+  const cvG = document.getElementById('gardenVisualCanvas');
+  if (!cvG) return;
+  const ctxG = cvG.getContext('2d');
+  const W = cvG.width, H = cvG.height;
+  const t = performance.now() * 0.002;
+  ctxG.clearRect(0, 0, W, H);
+
+  // Sky & hills
+  const sky = ctxG.createLinearGradient(0, 0, 0, H);
+  sky.addColorStop(0, '#09182b');
+  sky.addColorStop(0.62, '#132a46');
+  sky.addColorStop(0.62, '#123524');
+  sky.addColorStop(1, '#0b2217');
+  ctxG.fillStyle = sky;
+  ctxG.fillRect(0, 0, W, H);
+
+  // Soft sun/moon
+  ctxG.beginPath();
+  ctxG.arc(365, 34, 15, 0, Math.PI * 2);
+  ctxG.fillStyle = 'rgba(255,209,102,.88)';
+  ctxG.fill();
+
+  // Optional Stone Wall (back)
+  if (g.wall) {
+    ctxG.fillStyle = '#64748b';
+    ctxG.fillRect(18, 92, W - 36, 24);
+    ctxG.strokeStyle = '#94a3b8';
+    ctxG.lineWidth = 1.4;
+    for (let x = 18; x < W - 18; x += 28) {
+      ctxG.strokeRect(x, 92, 28, 12);
+      ctxG.strokeRect(x - 14, 104, 28, 12);
+    }
+  }
+
+  // Optional House in center-back
+  if (g.house) {
+    const hx = W / 2 - 34, hy = 72;
+    ctxG.fillStyle = '#fef3c7';
+    ctxG.fillRect(hx, hy + 20, 68, 42);
+    ctxG.beginPath();
+    ctxG.moveTo(hx - 8, hy + 22);
+    ctxG.lineTo(hx + 34, hy - 4);
+    ctxG.lineTo(hx + 76, hy + 22);
+    ctxG.closePath();
+    ctxG.fillStyle = '#a4244b';
+    ctxG.fill();
+    ctxG.fillStyle = g.lantern ? '#fde047' : '#38bdf8';
+    ctxG.fillRect(hx + 12, hy + 30, 14, 14);
+    ctxG.fillStyle = '#78350f';
+    ctxG.fillRect(hx + 40, hy + 32, 14, 30);
+  }
+
+  // Optional Fountain/Well on left
+  if (g.well) {
+    ctxG.fillStyle = '#94a3b8';
+    ctxG.fillRect(36, 126, 30, 18);
+    ctxG.fillStyle = '#38bdf8';
+    ctxG.fillRect(40, 122, 22, 5);
+    const spY = 112 + Math.sin(t * 3) * 3;
+    ctxG.beginPath();
+    ctxG.arc(51, spY, 3, 0, Math.PI * 2);
+    ctxG.fillStyle = '#bae6fd';
+    ctxG.fill();
+  }
+
+  // Optional Garden Lanterns
+  if (g.lantern) {
+    [105, W - 105].forEach((lx, idx) => {
+      ctxG.strokeStyle = '#cbd5e1';
+      ctxG.lineWidth = 2;
+      ctxG.beginPath();
+      ctxG.moveTo(lx, 152);
+      ctxG.lineTo(lx, 118);
+      ctxG.stroke();
+      const glow = ctxG.createRadialGradient(lx, 114, 2, lx, 114, 22 + Math.sin(t + idx) * 2);
+      glow.addColorStop(0, 'rgba(255,224,102,.95)');
+      glow.addColorStop(1, 'rgba(255,209,102,0)');
+      ctxG.fillStyle = glow;
+      ctxG.beginPath();
+      ctxG.arc(lx, 114, 24, 0, Math.PI * 2);
+      ctxG.fill();
+    });
+  }
+
+  // Flowers scale dynamically from Lv.1 to Lv.30
+  const progressRatio = (g.flowerLv - 1) / (MAX_GARDEN_LV - 1);
+  const numFlowers = Math.min(11, 2 + Math.floor(g.flowerLv / 3));
+  const stemHeight = 14 + progressRatio * 34;
+  const petalRadius = 4.5 + progressRatio * 6.5;
+  const flowerColors = ['#f472b6', '#ffd166', '#7dd3fc', '#fb7185', '#c084fc', '#4ade80'];
+
+  for (let i = 0; i < numFlowers; i++) {
+    const fx = 55 + ((W - 110) / Math.max(1, numFlowers - 1)) * i;
+    const fy = 158 - (i % 2) * 8;
+    const sway = Math.sin(t * 1.4 + i * 0.7) * (1.5 + progressRatio * 2.5);
+    ctxG.strokeStyle = '#4ade80';
+    ctxG.lineWidth = 2.6;
+    ctxG.beginPath();
+    ctxG.moveTo(fx, fy);
+    ctxG.lineTo(fx + sway, fy - stemHeight);
+    ctxG.stroke();
+
+    const col = flowerColors[(i + g.flowerLv) % flowerColors.length];
+    ctxG.fillStyle = col;
+    for (let p = 0; p < 5; p++) {
+      const ang = (p * Math.PI * 2) / 5;
+      ctxG.beginPath();
+      ctxG.arc(fx + sway + Math.cos(ang) * petalRadius * 0.75, (fy - stemHeight) + Math.sin(ang) * petalRadius * 0.75, petalRadius * 0.65, 0, Math.PI * 2);
+      ctxG.fill();
+    }
+    ctxG.beginPath();
+    ctxG.arc(fx + sway, fy - stemHeight, Math.max(2.5, petalRadius * 0.42), 0, Math.PI * 2);
+    ctxG.fillStyle = '#fef08a';
+    ctxG.fill();
+  }
+
+  // Optional Butterflies
+  if (g.butterfly) {
+    for (let b = 0; b < 3; b++) {
+      const bx = (W * 0.25) + b * 95 + Math.cos(t * 1.6 + b * 2) * 22;
+      const by = 66 + Math.sin(t * 2.4 + b * 1.7) * 14;
+      const wing = Math.abs(Math.sin(t * 8 + b)) * 6 + 2;
+      ctxG.fillStyle = b === 0 ? '#ffd166' : (b === 1 ? '#f472b6' : '#7dd3fc');
+      ctxG.beginPath();
+      ctxG.ellipse(bx - wing * 0.6, by, wing, 3.5, -0.3, 0, Math.PI * 2);
+      ctxG.ellipse(bx + wing * 0.6, by, wing, 3.5, 0.3, 0, Math.PI * 2);
+      ctxG.fill();
+    }
+  }
+
+  // Optional Wooden Fence (front border)
+  if (g.fence) {
+    ctxG.strokeStyle = '#d9a066';
+    ctxG.lineWidth = 3;
+    ctxG.beginPath();
+    ctxG.moveTo(10, 174);
+    ctxG.lineTo(W - 10, 174);
+    ctxG.stroke();
+    ctxG.fillStyle = '#e7b887';
+    for (let x = 14; x < W - 10; x += 24) {
+      ctxG.fillRect(x, 162, 6, 18);
+    }
+  }
+}
+
+setInterval(() => {
+  if (views.garden && views.garden.classList.contains('active')) {
+    drawGardenCanvas(loadGarden());
+  }
+}, 120);
+
+function renderGarden() {
+  syncCoinUI();
+  const g = loadGarden();
+  const nextPrice = getGrowPriceForLv(g.flowerLv);
+  const pct = Math.round((g.flowerLv / MAX_GARDEN_LV) * 100);
+
+  document.getElementById('gWaterStock').textContent = g.water;
+  document.getElementById('gFlowerLv').textContent = g.flowerLv;
+  document.getElementById('gPlotSummary').textContent = `Sv. ${g.flowerLv}/${MAX_GARDEN_LV} (%${pct})`;
+  document.getElementById('gProgressBar').style.width = pct + '%';
+
+  const growLabel = document.getElementById('gGrowCostLabel');
+  const growBtn = document.getElementById('gGrowFlowerBtn');
+  if (g.flowerLv >= MAX_GARDEN_LV) {
+    growLabel.textContent = 'MAX (30/30)';
+    growBtn.textContent = 'Maxlandı ★';
+    growBtn.disabled = true;
+    growBtn.style.opacity = '.65';
+  } else {
+    growLabel.textContent = `${nextPrice} 🪙 + 1 💧`;
+    growBtn.textContent = `Büyüt (${nextPrice} 🪙)`;
+    growBtn.disabled = false;
+    growBtn.style.opacity = '1';
+  }
+
+  const chips = [
+    `<span class="g-chip active">🌸 Çiçek Sv.${g.flowerLv}/${MAX_GARDEN_LV}</span>`,
+    `<span class="g-chip active">💧 Su: ${g.water}</span>`,
+    `<span class="g-chip ${g.fence ? 'active' : ''}">🪵 Çit</span>`,
+    `<span class="g-chip ${g.wall ? 'active' : ''}">🧱 Duvar</span>`,
+    `<span class="g-chip ${g.house ? 'active' : ''}">🏡 Ev</span>`,
+    `<span class="g-chip ${g.well ? 'active' : ''}">⛲ Çeşme</span>`,
+    `<span class="g-chip ${g.lantern ? 'active' : ''}">🏮 Fener</span>`,
+    `<span class="g-chip ${g.butterfly ? 'active' : ''}">🦋 Kelebek</span>`
+  ];
+  document.getElementById('gSceneChips').innerHTML = chips.join('');
+
+  const mapCards = [
+    ['fence', 'gCardFence', 'Çit Kurulu ✓'],
+    ['wall', 'gCardWall', 'Duvar Örüldü ✓'],
+    ['house', 'gCardHouse', 'Ev Kurulu ✓'],
+    ['well', 'gCardWell', 'Çeşme Kurulu ✓'],
+    ['lantern', 'gCardLantern', 'Fener Asıldı ✓'],
+    ['butterfly', 'gCardButterfly', 'Kelebekler Geldi ✓']
+  ];
+  mapCards.forEach(([key, cardId, ownedText]) => {
+    const card = document.getElementById(cardId);
+    if (!card) return;
+    card.classList.toggle('owned', Boolean(g[key]));
+    const btn = card.querySelector('.g-buy-item');
+    if (btn && g[key]) {
+      btn.textContent = ownedText;
+      btn.disabled = true;
+      btn.style.opacity = '.65';
+    }
+  });
+
+  const fullNow = isGardenFull(g);
+  const resetBtn = document.getElementById('gResetGardenBtn');
+  if (resetBtn) {
+    resetBtn.style.display = fullNow ? 'inline-flex' : 'none';
+  }
+  if (fullNow) {
+    document.getElementById('gardenMsg').textContent = `🎉 Bahçe 30/30 ve tüm yapılar tam doldu! (Tamamlanan tur: ${gardenCyclesCompleted}) Sıfırla butonuyla yeni tura geçebilirsin.`;
+  }
+
+  drawGardenCanvas(g);
+}
+
+document.querySelector('.g-buy-water').onclick = () => {
+  const cost = 10;
+  if (getCoins() < cost) {
+    document.getElementById('gardenMsg').textContent = 'Yeterli jeton yok; giriş ödülü veya İyilik Jeton Bankası ile jeton alabilirsin.';
+    return;
+  }
+  addCoins(-cost);
+  const g = loadGarden();
+  g.water += 2;
+  saveGarden(g);
+  renderGarden();
+  document.getElementById('gardenMsg').textContent = '💧 +2 bahçe suyu eklendi!';
+  playTone(620, 0.12, 'sine', 0.06);
+};
+
+document.getElementById('gGrowFlowerBtn').onclick = () => {
+  const g = loadGarden();
+  if (g.flowerLv >= MAX_GARDEN_LV) {
+    document.getElementById('gardenMsg').textContent = 'Bahçen 30. seviyede maxlandı!';
+    return;
+  }
+  const cost = getGrowPriceForLv(g.flowerLv);
+  if (getCoins() < cost || g.water < 1) {
+    document.getElementById('gardenMsg').textContent = `Büyütmek için ${cost} 🪙 ve en az 1 💧 su lazım.`;
+    return;
+  }
+  addCoins(-cost);
+  g.water -= 1;
+  g.flowerLv += 1;
+  saveGarden(g);
+  renderGarden();
+  document.getElementById('gardenMsg').textContent = `🌸 Bahçe büyüdü! Yeni seviye: ${g.flowerLv} / ${MAX_GARDEN_LV}.`;
+  playTone(740, 0.16, 'triangle', 0.06);
+};
+
+document.querySelectorAll('.g-buy-item').forEach(btn => {
+  btn.onclick = () => {
+    const item = btn.dataset.item;
+    const cost = Number(btn.dataset.cost) || 35;
+    const g = loadGarden();
+    if (g[item]) return;
+    if (getCoins() < cost) {
+      document.getElementById('gardenMsg').textContent = `Bu yapı için ${cost} 🪙 gerekiyor.`;
+      return;
+    }
+    addCoins(-cost);
+    g[item] = true;
+    saveGarden(g);
+    renderGarden();
+    const labelMap = { fence: '🪵 Ahşap Çit', wall: '🧱 Taş Duvar', house: '🏡 Bahçe Evi', well: '⛲ Bahçe Çeşmesi', lantern: '🏮 Bahçe Fenerleri', butterfly: '🦋 Kelebekler' };
+    document.getElementById('gardenMsg').textContent = `${labelMap[item] || item} bahçeye kuruldu!`;
+    playTone(784, 0.18, 'triangle', 0.07);
+  };
+});
+
+document.getElementById('gResetGardenBtn').onclick = () => {
+  const prev = loadGarden();
+  if (!isGardenFull(prev)) return;
+  gardenCyclesCompleted += 1;
+  localStorage.setItem('tubish_garden_cycles', String(gardenCyclesCompleted));
+  const fresh = {
+    water: 2,
+    flowerLv: 1,
+    fence: false,
+    wall: false,
+    house: false,
+    well: false,
+    lantern: false,
+    butterfly: false
+  };
+  saveGarden(fresh);
+  renderGarden();
+  document.getElementById('gardenMsg').textContent = `🔄 Bahçe sıfırlandı! Yeni tur başladı (Tamamlanan tur: ${gardenCyclesCompleted}).`;
+  playTone(784, 0.18, 'triangle', 0.06);
+};
+
+renderGarden();
+
+/* İyilik Bankası (Günde Tek Seferlik • 80 Coin) */
+const DAILY_DEED_MAX = 1;
+const DEED_REWARD = 80;
+const DAILY_BANK_CAP = 80;
+
+function getBankDayData() {
+  const key = 'deeds_bank_v2_' + getTodayKey();
+  try {
+    const d = JSON.parse(localStorage.getItem(key) || '{}');
+    return {
+      count: Number(d.count) || 0,
+      earned: Number(d.earned) || 0,
+      items: Array.isArray(d.items) ? d.items : []
+    };
+  } catch (e) {
+    return { count: 0, earned: 0, items: [] };
+  }
+}
+function saveBankDayData(d) {
+  localStorage.setItem('deeds_bank_v2_' + getTodayKey(), JSON.stringify(d));
+}
+
+function renderDeedsBank() {
+  syncCoinUI();
+  const bank = getBankDayData();
+  document.getElementById('dEarnedToday').textContent = bank.earned;
+  document.getElementById('dDailyCap').textContent = DAILY_BANK_CAP;
+  document.getElementById('dCountToday').textContent = bank.count;
+  document.getElementById('dMaxDeeds').textContent = DAILY_DEED_MAX;
+
+  const btn = document.getElementById('addDeedBtn');
+  if (btn) {
+    if (bank.count >= DAILY_DEED_MAX) {
+      btn.textContent = '✅ Bugünkü Ödül Alındı (80 🪙)';
+      btn.disabled = true;
+      btn.style.opacity = '.65';
+    } else {
+      btn.textContent = '✨ Ödülü Al (+80 🪙)';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    }
+  }
+
+  const listEl = document.getElementById('deedList');
+  listEl.innerHTML = '';
+  if (!bank.items.length) {
+    listEl.innerHTML = '<div class="qa-item" style="color:rgba(255,255,255,.55)">Bugünkü tek seferlik iyilik ödülü henüz alınmadı.</div>';
+    return;
+  }
+  bank.items.slice().reverse().forEach(it => {
+    const div = document.createElement('div');
+    div.className = 'qa-item';
+    div.innerHTML = `<div class="qa-meta"><span>${it.time} • Günlük Tek Seferlik Ödül</span><strong>+${it.reward} 🪙</strong></div>`;
+    listEl.appendChild(div);
+  });
+}
+
+document.getElementById('addDeedBtn').onclick = () => {
+  const statusEl = document.getElementById('deedStatus');
+  const bank = getBankDayData();
+  if (bank.count >= DAILY_DEED_MAX || bank.earned >= DAILY_BANK_CAP) {
+    statusEl.textContent = "Bugünkü tek seferlik 80 coin ödülünü zaten aldın; yarın yenilenecek!";
+    renderDeedsBank();
+    return;
+  }
+  const reward = DEED_REWARD;
+  const nowStr = new Date().toLocaleTimeString('tr-TR', { hour: '2-digit', minute: '2-digit' });
+  bank.count = 1;
+  bank.earned = reward;
+  bank.items.push({ reward, time: nowStr });
+  saveBankDayData(bank);
+  addCoins(reward);
+  renderDeedsBank();
+  playTone(740, 0.16, 'triangle', 0.06);
+  statusEl.textContent = `Harika! Bugünkü +${reward} 🪙 ödülün verildi. Şimdi Çiçek Bahçesi'ne geçebilirsin.`;
+};
+document.getElementById('goGardenFromDeedsBtn').onclick = () => {
+  navigateToView('garden', false);
+  playTone(659.25, 0.14, 'triangle', 0.05);
+};
+renderDeedsBank();
+
+/* Çay & Kahve Molası */
+const drinkNotes = [
+  "Sıcak bir çay ya da kahve molası, günün temposunu yumuşatır.",
+  "Küçük bir fincan molası, kafadaki gürültüyü sessizce indirir.",
+  "Acele etmeden içilen bir çay veya kahve, günün en keyifli duraklarından biridir.",
+  "Sakin bir mola, geri kalan saatlere daha berrak devam etmeni sağlar."
+];
+function getDrinkData() {
+  const key = getTodayKey();
+  try { return JSON.parse(localStorage.getItem('drinks_v4_' + key) || '{"tea":0,"coffee":0}'); }
+  catch (e) { return { tea: 0, coffee: 0 }; }
+}
+function renderDrinks() {
+  const d = getDrinkData();
+  document.getElementById('teaCount').textContent = d.tea || 0;
+  document.getElementById('coffeeCount').textContent = d.coffee || 0;
+}
+function addDrink(type) {
+  const key = getTodayKey();
+  const d = getDrinkData();
+  d[type] = (d[type] || 0) + 1;
+  localStorage.setItem('drinks_v4_' + key, JSON.stringify(d));
+  renderDrinks();
+  const total = (d.tea || 0) + (d.coffee || 0);
+  document.getElementById('drinkNoteBox').textContent = drinkNotes[total % drinkNotes.length];
+  playTone(type === 'tea' ? 587 : 523, 0.12, 'triangle', 0.05);
+}
+document.getElementById('addTeaBtn').onclick = () => addDrink('tea');
+document.getElementById('addCoffeeBtn').onclick = () => addDrink('coffee');
+document.getElementById('resetDrinksBtn').onclick = () => {
+  localStorage.setItem('drinks_v4_' + getTodayKey(), '{"tea":0,"coffee":0}');
+  renderDrinks();
+  document.getElementById('drinkNoteBox').textContent = drinkNotes[0];
+};
+renderDrinks();
+
+/* Günlük Görev & 3 Litre Su Takibi (15 Bardak x 200 ml) */
+const dailyQuests = [
+  "Bugün kendine sıcak bir çay veya kahve hazırlayıp kısa bir mola ver.",
+  "Çiçek Bahçesi'ni ziyaret edip çiçeklerini sulamayı veya büyütmeyi dene.",
+  "Sevdiğin birine hiç sebep yokken içten bir mesaj atıp gününü güzelleştir.",
+  "Şu an omuzlarını gevşet, 3 derin nefes al ve kendine bugünkü emeğin için teşekkür et.",
+  "İnci veya Zeynep'le bugün ekstra neşeli bir oyun ya da sohbet vakti ayır.",
+  "İyilik Jeton Bankası'ndan tek tıkla iyilik jetonu al.",
+  "Bugün kendine sakin ve keyifli bir mola alanı aç."
+];
+let questOffset = 0;
+function renderDailyQuest() {
+  const key = getTodayKey();
+  const idx = (hashStr(key + '-quest') + questOffset) % dailyQuests.length;
+  document.getElementById('dailyQuestText').textContent = dailyQuests[idx];
+  const done = localStorage.getItem('quest_done_' + key) === '1';
+  const badge = document.getElementById('questStatusBadge');
+  const btn = document.getElementById('questDoneBtn');
+  if (done) {
+    badge.textContent = 'Tamamlandı ✨';
+    badge.style.color = '#6ee7b7';
+    btn.textContent = '🎉 Harikasın!';
+  } else {
+    badge.textContent = 'Bekliyor';
+    badge.style.color = '#90d5f5';
+    btn.textContent = '✅ Tamamladım (+10 🪙)';
+  }
+}
+document.getElementById('questDoneBtn').onclick = () => {
+  const key = getTodayKey();
+  if (localStorage.getItem('quest_done_' + key) === '1') return;
+  localStorage.setItem('quest_done_' + key, '1');
+  addCoins(10);
+  renderDailyQuest();
+  playTone(784, 0.2, 'triangle', 0.07);
+  st(window.innerWidth / 2, window.innerHeight * 0.6, 22);
+};
+document.getElementById('questNextBtn').onclick = () => {
+  questOffset += 1;
+  renderDailyQuest();
+  playTone(520, 0.08, 'sine', 0.05);
+};
+renderDailyQuest();
+
+const CUP_ML = 200;
+const TOTAL_CUPS = 15;
+function getWaterCups() {
+  const key = getTodayKey();
+  return Number(localStorage.getItem('water_cups_' + key) || 0);
+}
+function setWaterCups(cups) {
+  const key = getTodayKey();
+  const clamped = Math.max(0, Math.min(TOTAL_CUPS, cups));
+  localStorage.setItem('water_cups_' + key, String(clamped));
+  renderWaterCups();
+}
+function renderWaterCups() {
+  const cups = getWaterCups();
+  const liters = (cups * CUP_ML) / 1000;
+  const pct = Math.min(100, Math.round((cups / TOTAL_CUPS) * 100));
+  document.getElementById('waterLiterText').textContent = `${liters.toFixed(2).replace('.', ',')} L / 3,00 L`;
+  document.getElementById('waterCupText').textContent = `${cups} / ${TOTAL_CUPS} bardak • 1 bardak = 200 ml`;
+  document.getElementById('waterLiterBar').style.width = pct + '%';
+}
+document.getElementById('addWater200').onclick = () => {
+  setWaterCups(getWaterCups() + 1);
+  playTone(520, 0.09, 'sine', 0.05);
+};
+document.getElementById('addWater600').onclick = () => {
+  setWaterCups(getWaterCups() + 3);
+  playTone(620, 0.11, 'sine', 0.05);
+};
+document.getElementById('resetWaterBtn').onclick = () => {
+  setWaterCups(0);
+  playTone(380, 0.08, 'sine', 0.04);
+};
+renderWaterCups();
 
 const inciWishes = [
   "İnci’ye sağlık, neşe ve merakla keşfedeceği güzel bi gün.",
@@ -559,35 +1731,7 @@ const ayetler = [
   {src:"Duhâ Suresi, 4",meal:"“Muhakkak ki sonu senin için öncesinden daha hayırlı olacaktır.”"},
   {src:"Duhâ Suresi, 11",meal:"“Rabbinin nimetini de minnet ve şükranla anlat.”"},
   {src:"Asr Suresi, 2-3",meal:"“İnsan gerçekten ziyandadır; ancak iman edip salih amel işleyenler, hakkı ve sabrı tavsiye edenler müstesna.”"},
-  {src:"Bakara Suresi, 153",meal:"“Şüphesiz Allah sabredenlerle beraberdir.”"},
-  {src:"Nahl Suresi, 97",meal:"“Erkek veya kadın, kim güzel iş yaparsa, ona mutlaka güzel bir hayat yaşatırız.”"},
-  {src:"İsrâ Suresi, 23",meal:"“Anne babaya iyilikle davran.”"},
-  {src:"İsrâ Suresi, 36",meal:"“Hakkında bilgin olmayan şeyin ardına düşme; çünkü kulak, göz ve kalp bunların hepsinden sorumludur.”"},
-  {src:"İsrâ Suresi, 53",meal:"“Kullarıma söyle, sözün en güzelini söylesinler.”"},
-  {src:"Lokmân Suresi, 18",meal:"“İnsanlardan yüz çevirip kibirle yürüme ve yeryüzünde şımarıkça dolaşma.”"},
-  {src:"Lokmân Suresi, 19",meal:"“Yürüyüşünde ölçülü ol, sesini alçalt.”"},
-  {src:"Rahmân Suresi, 9",meal:"“Tartıyı adaletle yapın, eksik tartmayın.”"},
-  {src:"Hadîd Suresi, 4",meal:"“Nerede olursanız olun, O sizinle beraberdir.”"},
-  {src:"Talâk Suresi, 3",meal:"“Kim Allah’a dayanırsa, O ona yeter.”"},
-  {src:"Bakara Suresi, 195",meal:"“İyilik edin; şüphesiz Allah iyilik edenleri sever.”"},
-  {src:"Âl-i İmrân Suresi, 134",meal:"“Onlar bollukta da darlıkta da infak ederler, öfkelerini yutarlar ve insanları affederler.”"},
-  {src:"Âl-i İmrân Suresi, 200",meal:"“Ey iman edenler! Sabredin, sabırda yarışın.”"},
-  {src:"Nisâ Suresi, 58",meal:"“Emanetleri ehline vermenizi ve insanlar arasında hükmettiğinizde adaletle hükmetmenizi emreder.”"},
-  {src:"Mâide Suresi, 2",meal:"“İyilik ve takva üzere yardımlaşın.”"},
-  {src:"A'râf Suresi, 31",meal:"“Yiyin, için fakat israf etmeyin.”"},
-  {src:"Tevbe Suresi, 105",meal:"“Çalışın; yaptıklarınızı Allah da Resulü de müminler de görecektir.”"},
-  {src:"Yûnus Suresi, 62",meal:"“Bilesiniz ki Allah’ın dostlarına korku yoktur ve onlar üzülmeyeceklerdir.”"},
-  {src:"Hûd Suresi, 112",meal:"“Emrolunduğun gibi dosdoğru ol.”"},
-  {src:"Hicr Suresi, 9",meal:"“Şüphesiz zikri biz indirdik ve onu koruyacak olan elbette biziz.”"},
-  {src:"Nahl Suresi, 90",meal:"“Allah adaleti, iyilik etmeyi ve yakınlara vermeyi emreder.”"},
-  {src:"Kehf Suresi, 46",meal:"“Mal ve evlat dünya hayatının süsüdür; kalıcı olan güzel işler ise Rabbinin katında daha hayırlıdır.”"},
-  {src:"Kasas Suresi, 77",meal:"“Dünyadaki nasibini de unutma; Allah sana iyilik ettiği gibi sen de iyilik et.”"},
-  {src:"Şûrâ Suresi, 40",meal:"“Kim affeder ve ıslah ederse, onun mükafatı Allah’a aittir.”"},
-  {src:"Zuhruf Suresi, 13",meal:"“Bunu bize boyun eğdiren Allah’ı tesbih ederiz; yoksa biz buna güç yetiremezdik.”"},
-  {src:"Mücadele Suresi, 11",meal:"“Allah sizden iman edenlerin ve ilim verilenlerin derecelerini yükseltir.”"},
-  {src:"Haşr Suresi, 18",meal:"“Herkes yarın için ne hazırladığına baksın.”"},
-  {src:"Cum'a Suresi, 10",meal:"“Namaz kılınınca yeryüzüne dağılın ve Allah’ın lütfundan rızık arayın.”"},
-  {src:"Mülk Suresi, 2",meal:"“Hanginizin daha güzel iş yapacağını sınamak için ölümü ve hayatı yaratan O’dur.”"}
+  {src:"Bakara Suresi, 153",meal:"“Şüphesiz Allah sabredenlerle beraberdir.”"}
 ];
 
 let activeDayKey = getTodayKey();
@@ -605,10 +1749,289 @@ function applyDailyContent() {
     moodSlider.value = 1;
     moodSlider.min = 1;
     syncMoodUI(false);
+    renderDailyQuest();
+    renderWaterCups();
+    renderDrinks();
+    renderGarden();
+    renderDeedsBank();
+    syncDailyLoginRewardUI();
+    updateStreak();
   }
 }
 applyDailyContent();
 setInterval(applyDailyContent, 30000);
+
+/* Klasik Yılan Oyunu */
+const sCanvas = document.getElementById('snakeCanvas');
+const sCtx = sCanvas.getContext('2d');
+const sScoreEl = document.getElementById('sScore');
+const sBestEl = document.getElementById('sBest');
+const sMsgEl = document.getElementById('sMsg');
+let sBest = Number(localStorage.getItem('snake_best') || 0);
+sBestEl.textContent = sBest;
+
+const gridCount = 15;
+const tileSize = sCanvas.width / gridCount;
+let snake = [], sDir = {x: 1, y: 0}, nextDir = {x: 1, y: 0}, food = {x: 10, y: 7, bonus: false};
+let sScore = 0, sLoop = null, sActive = false;
+
+function spawnSnakeFood() {
+  let valid = false;
+  while (!valid) {
+    food.x = Math.floor(Math.random() * gridCount);
+    food.y = Math.floor(Math.random() * gridCount);
+    valid = !snake.some(seg => seg.x === food.x && seg.y === food.y);
+  }
+  food.bonus = Math.random() < 0.25;
+}
+
+function drawSnakeBoard() {
+  sCtx.fillStyle = '#060811';
+  sCtx.fillRect(0, 0, sCanvas.width, sCanvas.height);
+
+  sCtx.strokeStyle = 'rgba(144, 213, 245, 0.06)';
+  sCtx.lineWidth = 1;
+  for (let i = 1; i < gridCount; i++) {
+    sCtx.beginPath(); sCtx.moveTo(i * tileSize, 0); sCtx.lineTo(i * tileSize, sCanvas.height); sCtx.stroke();
+    sCtx.beginPath(); sCtx.moveTo(0, i * tileSize); sCtx.lineTo(sCanvas.width, i * tileSize); sCtx.stroke();
+  }
+
+  const fx = food.x * tileSize + tileSize / 2;
+  const fy = food.y * tileSize + tileSize / 2;
+  sCtx.beginPath();
+  sCtx.arc(fx, fy, tileSize * 0.36, 0, Math.PI * 2);
+  sCtx.fillStyle = food.bonus ? '#ffd166' : '#38bdf8';
+  sCtx.shadowColor = food.bonus ? '#ffd166' : '#38bdf8';
+  sCtx.shadowBlur = 10;
+  sCtx.fill();
+  sCtx.shadowBlur = 0;
+
+  snake.forEach((seg, idx) => {
+    const px = seg.x * tileSize + 1.5;
+    const py = seg.y * tileSize + 1.5;
+    const sz = tileSize - 3;
+    sCtx.fillStyle = idx === 0 ? '#ffd166' : (idx % 2 === 1 ? '#a4244b' : '#2563eb');
+    sCtx.beginPath();
+    sCtx.roundRect(px, py, sz, sz, 5);
+    sCtx.fill();
+  });
+}
+
+function stopSnake(msg) {
+  sActive = false;
+  clearInterval(sLoop);
+  if (sScore > sBest) {
+    sBest = sScore;
+    localStorage.setItem('snake_best', String(sBest));
+    sBestEl.textContent = sBest;
+  }
+  sMsgEl.textContent = msg;
+}
+
+function stepSnake() {
+  if (!sActive) return;
+  sDir = nextDir;
+  const head = { x: snake[0].x + sDir.x, y: snake[0].y + sDir.y };
+
+  if (head.x < 0 || head.x >= gridCount || head.y < 0 || head.y >= gridCount || snake.some(seg => seg.x === head.x && seg.y === head.y)) {
+    playTone(210, 0.22, 'sawtooth', 0.05);
+    stopSnake(`Oyun bitti! Skorun: ${sScore}`);
+    return;
+  }
+
+  snake.unshift(head);
+  if (head.x === food.x && head.y === food.y) {
+    sScore += food.bonus ? 3 : 1;
+    sScoreEl.textContent = sScore;
+    playTone(food.bonus ? 784 : 587.33, 0.1, 'sine', 0.06);
+    spawnSnakeFood();
+  } else {
+    snake.pop();
+  }
+  drawSnakeBoard();
+}
+
+function setSnakeDirection(dirName) {
+  if (!sActive) return;
+  if (dirName === 'UP' && sDir.y !== 1) nextDir = { x: 0, y: -1 };
+  else if (dirName === 'DOWN' && sDir.y !== -1) nextDir = { x: 0, y: 1 };
+  else if (dirName === 'LEFT' && sDir.x !== 1) nextDir = { x: -1, y: 0 };
+  else if (dirName === 'RIGHT' && sDir.x !== -1) nextDir = { x: 1, y: 0 };
+}
+
+document.querySelectorAll('.dpad button').forEach(btn => {
+  btn.onclick = () => setSnakeDirection(btn.dataset.dir);
+});
+
+let touchStartX = 0, touchStartY = 0;
+sCanvas.addEventListener('touchstart', e => {
+  touchStartX = e.touches[0].clientX;
+  touchStartY = e.touches[0].clientY;
+}, { passive: true });
+sCanvas.addEventListener('touchmove', e => {
+  if (!sActive) return;
+  e.preventDefault();
+  const dx = e.touches[0].clientX - touchStartX;
+  const dy = e.touches[0].clientY - touchStartY;
+  if (Math.abs(dx) > 18 || Math.abs(dy) > 18) {
+    if (Math.abs(dx) > Math.abs(dy)) setSnakeDirection(dx > 0 ? 'RIGHT' : 'LEFT');
+    else setSnakeDirection(dy > 0 ? 'DOWN' : 'UP');
+    touchStartX = e.touches[0].clientX;
+    touchStartY = e.touches[0].clientY;
+  }
+}, { passive: false });
+
+window.addEventListener('keydown', e => {
+  if (!views.snake.classList.contains('active')) return;
+  if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight'].includes(e.key)) e.preventDefault();
+  if (e.key === 'ArrowUp') setSnakeDirection('UP');
+  if (e.key === 'ArrowDown') setSnakeDirection('DOWN');
+  if (e.key === 'ArrowLeft') setSnakeDirection('LEFT');
+  if (e.key === 'ArrowRight') setSnakeDirection('RIGHT');
+});
+
+document.getElementById('sStart').onclick = () => {
+  clearInterval(sLoop);
+  snake = [{ x: 6, y: 7 }, { x: 5, y: 7 }, { x: 4, y: 7 }];
+  sDir = { x: 1, y: 0 };
+  nextDir = { x: 1, y: 0 };
+  sScore = 0;
+  sActive = true;
+  sScoreEl.textContent = 0;
+  sMsgEl.textContent = '';
+  spawnSnakeFood();
+  drawSnakeBoard();
+  playTone(523.25, 0.14, 'triangle', 0.06);
+  sLoop = setInterval(stepSnake, 155);
+};
+snake = [{ x: 6, y: 7 }, { x: 5, y: 7 }, { x: 4, y: 7 }];
+drawSnakeBoard();
+
+/* Güncellenmiş Trabzon Kelime Yağmuru ("Sınıf Defteri" güncellendi) */
+const cArena = document.getElementById('cArena'), cScoreEl = document.getElementById('cScore'), cTimeEl = document.getElementById('cTime'), cBestEl = document.getElementById('cBest'), cMsgEl = document.getElementById('cMsg');
+let cBest = Number(localStorage.getItem('catch_best') || 0), cScore = 0, cTime = 30, cTimer = null, cSpawnTimeout = null, cActive = false;
+cBestEl.textContent = cBest;
+
+const specialPlus3Words = ['Âl-i Osman', 'Profiterol'];
+const normalPlus1Words = ['Bordo', 'Mavi', '61', 'Çaykara', 'Kahve', 'Çay', 'Biberli Ekmek', 'Mola', 'Huzur'];
+const trapMinus2Words = ['Acele', 'Sınıf Defteri', 'Müdür', 'Toplantı'];
+
+function stopCatch() {
+  cActive = false;
+  clearInterval(cTimer);
+  clearTimeout(cSpawnTimeout);
+  cArena.innerHTML = '';
+  if (cScore > cBest) { cBest = cScore; localStorage.setItem('catch_best', cBest); cBestEl.textContent = cBest; }
+  cMsgEl.textContent = `Süre bitti! Toplam puanun: ${cScore}`;
+}
+
+function spawnCatchItem() {
+  if (!cActive) return;
+  const roll = Math.random();
+  let word, pts, cls = '';
+  if (roll < 0.24) {
+    word = trapMinus2Words[Math.floor(Math.random() * trapMinus2Words.length)];
+    pts = -2;
+    cls = 'trap';
+  } else if (roll < 0.44) {
+    word = specialPlus3Words[Math.floor(Math.random() * specialPlus3Words.length)];
+    pts = 3;
+    cls = 'special';
+  } else {
+    word = normalPlus1Words[Math.floor(Math.random() * normalPlus1Words.length)];
+    pts = 1;
+  }
+
+  const el = document.createElement('div');
+  el.className = 'drop-tag' + (cls ? ' ' + cls : '');
+  el.textContent = word;
+  el.style.left = (20 + Math.random() * 60) + '%';
+
+  const progress = (30 - cTime) / 30;
+  const dur = Math.max(1050, (1850 - progress * 650) + Math.random() * 320);
+  el.style.transition = `top ${dur}ms linear`;
+  cArena.appendChild(el);
+  requestAnimationFrame(() => { el.style.top = '198px'; });
+  const rm = setTimeout(() => el.remove(), dur + 80);
+
+  el.onpointerdown = ev => {
+    ev.stopPropagation();
+    clearTimeout(rm);
+    cScore += pts;
+    cScoreEl.textContent = cScore;
+    if (pts < 0) playTone(220, 0.12, 'sawtooth', 0.05);
+    else playTone(pts === 3 ? 784 : 587, 0.08, 'sine', 0.06);
+    el.remove();
+  };
+
+  const nextDelay = Math.max(380, 660 - progress * 220);
+  cSpawnTimeout = setTimeout(spawnCatchItem, nextDelay);
+}
+
+document.getElementById('cStart').onclick = () => {
+  clearInterval(cTimer);
+  clearTimeout(cSpawnTimeout);
+  cArena.innerHTML = '';
+  cScore = 0; cTime = 30; cActive = true;
+  cScoreEl.textContent = 0; cTimeEl.textContent = 30; cMsgEl.textContent = '';
+  playTone(523.25, 0.14, 'triangle', 0.06);
+  cTimer = setInterval(() => {
+    cTime -= 1;
+    cTimeEl.textContent = cTime;
+    if (cTime <= 0) stopCatch();
+  }, 1000);
+  spawnCatchItem();
+};
+
+/* Hızlı Refleks Mini Oyunu */
+const rxArena = document.getElementById('rxArena'), rxScoreEl = document.getElementById('rxScore'), rxTimeEl = document.getElementById('rxTime'), rxBestEl = document.getElementById('rxBest'), rxMsgEl = document.getElementById('rxMsg');
+let rxBest = Number(localStorage.getItem('reflex_best') || 0), rxScore = 0, rxTime = 20, rxTimer = null, rxMoveTimeout = null, rxActive = false;
+rxBestEl.textContent = rxBest;
+
+function placeReflexTarget() {
+  if (!rxActive) return;
+  rxArena.innerHTML = '';
+  const t = document.createElement('div');
+  t.className = 'reflex-target';
+  t.textContent = '★';
+  t.style.left = (16 + Math.random() * 68) + '%';
+  t.style.top = (18 + Math.random() * 64) + '%';
+  t.onpointerdown = ev => {
+    ev.stopPropagation();
+    clearTimeout(rxMoveTimeout);
+    rxScore += 1;
+    rxScoreEl.textContent = rxScore;
+    playTone(680 + (rxScore % 5) * 40, 0.07, 'sine', 0.05);
+    placeReflexTarget();
+  };
+  rxArena.appendChild(t);
+  rxMoveTimeout = setTimeout(() => {
+    if (rxActive) placeReflexTarget();
+  }, 1150);
+}
+
+function stopReflex() {
+  rxActive = false;
+  clearInterval(rxTimer);
+  clearTimeout(rxMoveTimeout);
+  rxArena.innerHTML = '';
+  if (rxScore > rxBest) { rxBest = rxScore; localStorage.setItem('reflex_best', String(rxBest)); rxBestEl.textContent = rxBest; }
+  rxMsgEl.textContent = `Tur bitti! İsabet: ${rxScore}`;
+}
+
+document.getElementById('rxStart').onclick = () => {
+  clearInterval(rxTimer);
+  clearTimeout(rxMoveTimeout);
+  rxScore = 0; rxTime = 20; rxActive = true;
+  rxScoreEl.textContent = 0; rxTimeEl.textContent = 20; rxMsgEl.textContent = '';
+  playTone(523.25, 0.14, 'triangle', 0.06);
+  placeReflexTarget();
+  rxTimer = setInterval(() => {
+    rxTime -= 1;
+    rxTimeEl.textContent = rxTime;
+    if (rxTime <= 0) stopReflex();
+  }, 1000);
+};
 
 let inciStars = Number(localStorage.getItem('inci_stars') || 0);
 let zeynepStars = Number(localStorage.getItem('zeynep_stars') || 0);
@@ -725,21 +2148,13 @@ const lowMessages = [
   "Bugün biraz yorgun olabilursun; çizgi sağa gittikçe yük de hafifler.",
   "Ağır gün olsa bile tek bi adımla bile yukarı çıkabilursun.",
   "Keyfin düşükse kendine yüklenme; kısa bi mola bile iyi gelur.",
-  "Düşük mod kalıcı değil; çizgiyi çektiğun her nokta ufak bi toparlanma.",
-  "Yorgunluk hissetsen de emekler boşa gitmiyor, bugünlük bi nefes al.",
-  "Morali düşük anlarda büyük işler yerine ufak şeylere bakmak rahatlatır.",
-  "Bugün biraz griyse yarın başka sayfa açılur; çizgiyi tuttuğun yerde bırak.",
-  "Dalgın geçen saatler de günün bi parçası; acele etmeden toparlan."
+  "Düşük mod kalıcı değil; çizgiyi çektiğun her nokta ufak bi toparlanma."
 ];
 const highMessages = [
   "Modun yukarıda! Bu enerjiyle iş de keyif de tam kıvamında akar.",
   "Gayet iyi çizgidesun; bu güzel akışı etrafa da yansıtıyorsun.",
   "Yüksek mod yakalandı! Bugünün temposu ve enerjisi yerli yerinde.",
-  "Keyifler ve odak gayet güzel; verimli ve keyifli bi vakit.",
-  "Çizgi yukarıda, morale taze kan gelmiş; günün bereketi üstünde olsun.",
-  "Harika bi mod haçan; ufak bi tebessümle günün geri kalanı da güzel geçer.",
-  "Modun yükselmiş durumda; hem zihin hem gönül ferah bi akışta.",
-  "Diri ve güzel bi seviye; bu halinle her şey daha kolay toparlanur."
+  "Keyifler ve odak gayet güzel; verimli ve keyifli bi vakit."
 ];
 
 const moodSlider = document.getElementById('moodSlider');
@@ -842,7 +2257,7 @@ document.getElementById('qaExport').onclick = async () => {
     qaStatusEl.textContent = 'Kopyalanacak not yok.';
     return;
   }
-  const text = items.map(i => `[${i.time}] ${i.tag}: ${i.msg}`).join('\n');
+  const text = items.map(i => `[${i.time}] ${i.tag}: ${i.msg}`).join('\\n');
   try {
     await navigator.clipboard.writeText(text);
     qaStatusEl.textContent = 'Notlar panoya kopyalandı.';
@@ -888,54 +2303,6 @@ document.getElementById('zikirRing').onclick = () => {
 };
 document.getElementById('zikirReset').onclick = () => { zCount = 0; syncZikir(); };
 syncZikir();
-
-const cArena = document.getElementById('cArena'), cScoreEl = document.getElementById('cScore'), cTimeEl = document.getElementById('cTime'), cBestEl = document.getElementById('cBest'), cMsgEl = document.getElementById('cMsg');
-let cBest = Number(localStorage.getItem('catch_best') || 0), cScore = 0, cTime = 30, cTimer = null, cSpawn = null, cActive = false;
-cBestEl.textContent = cBest;
-const trabzonWords = ['Bordo', 'Mavi', '61', 'Trabzon', 'Karadeniz', 'Fırtına', 'Uzungöl', 'Sümela', 'Hamsiköy', 'Horon', 'Kemençe', 'Yayla', 'Boztepe', 'Çaykara', 'Akçaabat'];
-function stopCatch() {
-  cActive = false;
-  clearInterval(cTimer);
-  clearInterval(cSpawn);
-  cArena.innerHTML = '';
-  if (cScore > cBest) { cBest = cScore; localStorage.setItem('catch_best', cBest); cBestEl.textContent = cBest; }
-  cMsgEl.textContent = `Süre bitti! Toplam puanun: ${cScore}`;
-}
-document.getElementById('cStart').onclick = () => {
-  clearInterval(cTimer);
-  clearInterval(cSpawn);
-  cArena.innerHTML = '';
-  cScore = 0; cTime = 30; cActive = true;
-  cScoreEl.textContent = 0; cTimeEl.textContent = 30; cMsgEl.textContent = '';
-  playTone(523.25, 0.14, 'triangle', 0.06);
-  cTimer = setInterval(() => {
-    cTime -= 1;
-    cTimeEl.textContent = cTime;
-    if (cTime <= 0) stopCatch();
-  }, 1000);
-  cSpawn = setInterval(() => {
-    if (!cActive) return;
-    const word = trabzonWords[Math.floor(Math.random() * trabzonWords.length)];
-    const isSpecial = word === 'Bordo' || word === 'Mavi' || word === '61';
-    const el = document.createElement('div');
-    el.className = 'drop-tag' + (isSpecial ? ' special' : '');
-    el.textContent = word;
-    el.style.left = (16 + Math.random() * 68) + '%';
-    const dur = 1850 + Math.random() * 1000;
-    el.style.transition = `top ${dur}ms linear`;
-    cArena.appendChild(el);
-    requestAnimationFrame(() => { el.style.top = '200px'; });
-    const rm = setTimeout(() => el.remove(), dur + 80);
-    el.onpointerdown = ev => {
-      ev.stopPropagation();
-      clearTimeout(rm);
-      cScore += isSpecial ? 3 : 1;
-      cScoreEl.textContent = cScore;
-      playTone(isSpecial ? 784 : 587, 0.08, 'sine', 0.06);
-      el.remove();
-    };
-  }, 640);
-};
 
 const rArena = document.getElementById('rArena'), rPlayer = document.getElementById('rPlayer');
 const rScoreEl = document.getElementById('rScore'), rBestEl = document.getElementById('rBest'), rMsgEl = document.getElementById('rMsg');
@@ -1048,7 +2415,7 @@ document.getElementById('rStart').onclick = () => {
 
 const cl = ['#e5829e', '#90d5f5'];
 function cp(x, y, b) {
-  if (document.querySelectorAll('.pt').length > 35) return;
+  if (document.querySelectorAll('.pt').length > 26) return;
   const p = document.createElement('div'); p.className = 'pt';
   const c = cl[Math.floor(Math.random() * 2)]; p.style.background = c;
   const z = Math.random() * 4 + 3; p.style.width = p.style.height = z + 'px';
@@ -1057,14 +2424,14 @@ function cp(x, y, b) {
   const d = b ? Math.random() * 1.8 + 1.2 : Math.random() * 5 + 4;
   p.style.animationDuration = d + 's'; document.body.appendChild(p); setTimeout(() => p.remove(), d * 1000);
 }
-setInterval(() => cp(null, null, 0), 380);
+setInterval(() => cp(null, null, 0), 480);
 
 const cv = document.getElementById('c'), cx = cv.getContext('2d');
 let w = cv.width = innerWidth, h = cv.height = innerHeight;
 onresize = () => { w = cv.width = innerWidth; h = cv.height = innerHeight; };
 const tc = ['#e5829e', '#90d5f5', '#ffd166', '#fff'], sp = [];
 function st(x, y, n) {
-  if (sp.length > 90) return;
+  if (sp.length > 75) return;
   for (let i = 0; i < n; i++) {
     const a = Math.random() * 6.28, v = Math.random() * 1.8 + .4;
     sp.push({ x: x + Math.random() * 8 - 4, y: y + Math.random() * 8 - 4, vx: Math.cos(a) * v, vy: Math.sin(a) * v - .4, sz: Math.random() * 3 + 1.5, al: 1, dc: Math.random() * .03 + .02, c: tc[i % 4], st: Math.random() > .4 });
@@ -1091,12 +2458,18 @@ an();
 s.onclick = e => {
   s.classList.remove('sh'); void s.offsetWidth; s.classList.add('sh');
   const x = e.clientX || w / 2, y = e.clientY || h / 2;
-  for (let i = 0; i < 18; i++) cp(x + Math.random() * 140 - 70, y + Math.random() * 80 - 40, 1);
+  for (let i = 0; i < 16; i++) cp(x + Math.random() * 140 - 70, y + Math.random() * 80 - 40, 1);
   st(x, y, 16);
   playTone(587.33, 0.22, 'sine', 0.05);
 };
-onpointermove = e => st(e.clientX, e.clientY, 2);
-onpointerdown = e => st(e.clientX, e.clientY, 10);
+let lastTrailTs = 0;
+onpointermove = e => {
+  const now = performance.now();
+  if (now - lastTrailTs < 36) return;
+  lastTrailTs = now;
+  st(e.clientX, e.clientY, 2);
+};
+onpointerdown = e => st(e.clientX, e.clientY, 8);
 
 const baseTitle = 'Sir Tubish';
 const titleFrames = [
@@ -1134,6 +2507,185 @@ function updateFavicon() {
   favLink.href = favCanvas.toDataURL('image/png');
   fIdx++;
 }
+
+/* 1) Ana Sayfa Gökyüzü / Atmosfer Modu */
+const SKY_KEY = 'tubish_sky_mode';
+const skyLabels = {
+  starry: '🌌 Gökyüzü: Yıldızlı Gece',
+  sunset: '🌅 Gökyüzü: Gün Batımı',
+  rain: '🌧️ Gökyüzü: Yağmurlu Akşam',
+  snow: '❄️ Gökyüzü: Karlı Gece'
+};
+function applySkyMode(mode) {
+  const valid = skyLabels[mode] ? mode : 'starry';
+  localStorage.setItem(SKY_KEY, valid);
+  document.body.classList.remove('sky-rain', 'sky-sunset', 'sky-snow');
+  if (valid !== 'starry') document.body.classList.add('sky-' + valid);
+  const lbl = document.getElementById('skyModeLabel');
+  if (lbl) lbl.textContent = skyLabels[valid];
+  document.querySelectorAll('#homeSkyStrip .sky-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.sky === valid);
+  });
+  const shooting = document.querySelector('.shooting-layer');
+  const consts = document.querySelectorAll('.constellation-left');
+  if (shooting) shooting.style.opacity = valid === 'rain' ? '0.25' : '1';
+  consts.forEach(el => { el.style.opacity = valid === 'rain' ? '0.25' : '0.65'; });
+  if (valid === 'snow') {
+    for (let i = 0; i < 10; i++) cp(Math.random() * innerWidth, innerHeight - 10, 1);
+  }
+}
+document.querySelectorAll('#homeSkyStrip .sky-btn').forEach(btn => {
+  btn.onclick = () => {
+    applySkyMode(btn.dataset.sky);
+    playTone(540, 0.1, 'sine', 0.05);
+  };
+});
+applySkyMode(localStorage.getItem(SKY_KEY) || 'starry');
+
+/* 2) Günlük Şans Çarkı */
+const wheelPrizes = [
+  { label: '🪙 +25 Altın Jeton', coins: 25, water: 0, note: 'Şansın açık! Hesabına +25 🪙 eklendi.' },
+  { label: '💧 +3 Bahçe Suyu', coins: 0, water: 3, note: 'Bahçene +3 💧 su geldi; çiçekleri büyütmeye hazır!' },
+  { label: '🪙 +15 Jeton & 💧 +1 Su', coins: 15, water: 1, note: 'Hem +15 🪙 hem +1 💧 bahçe suyu kazandın!' },
+  { label: '☕ Tatlı Mola & +20 🪙', coins: 20, water: 0, note: 'Kısa bir çay/kahve molası ve +20 🪙 seninle.' },
+  { label: '🌸 Bahçe Bereketi (+2 💧 & +10 🪙)', coins: 10, water: 2, note: 'Çiçek bahçesine bereket geldi: +2 💧 ve +10 🪙!' },
+  { label: '✨ +30 Şans Jetonu', coins: 30, water: 0, note: 'Günün en tatlı jeton ödülü: +30 🪙!' }
+];
+
+function hasSpunWheelToday() {
+  return localStorage.getItem('tubish_wheel_spun_' + getTodayKey()) === '1';
+}
+
+function renderWheelUI() {
+  syncCoinUI();
+  const g = loadGarden();
+  const wBal = document.getElementById('wWaterBal');
+  const tag = document.getElementById('wStatusTag');
+  const btn = document.getElementById('spinWheelBtn');
+  if (wBal) wBal.textContent = g.water;
+  if (hasSpunWheelToday()) {
+    if (tag) tag.textContent = 'Bugün Kullanıldı';
+    if (btn) {
+      btn.textContent = '✅ Bugünkü Hak Kullanıldı';
+      btn.disabled = true;
+      btn.style.opacity = '.65';
+    }
+  } else {
+    if (tag) tag.textContent = 'Hazır';
+    if (btn) {
+      btn.textContent = '🎡 Çarkı Çevir (Günlük 1 Hak)';
+      btn.disabled = false;
+      btn.style.opacity = '1';
+    }
+  }
+}
+
+let wheelSpinning = false;
+document.getElementById('spinWheelBtn').onclick = () => {
+  if (wheelSpinning || hasSpunWheelToday()) return;
+  wheelSpinning = true;
+  const disp = document.getElementById('wheelDisplay');
+  const msg = document.getElementById('wheelResultMsg');
+  disp.classList.add('spinning');
+  let ticks = 0;
+  const iv = setInterval(() => {
+    const sample = wheelPrizes[ticks % wheelPrizes.length];
+    disp.textContent = sample.label;
+    playTone(440 + (ticks % 5) * 70, 0.05, 'sine', 0.04);
+    ticks += 1;
+    if (ticks >= 12) {
+      clearInterval(iv);
+      const chosen = wheelPrizes[Math.floor(Math.random() * wheelPrizes.length)];
+      disp.textContent = chosen.label;
+      disp.classList.remove('spinning');
+      localStorage.setItem('tubish_wheel_spun_' + getTodayKey(), '1');
+      if (chosen.coins > 0) addCoins(chosen.coins);
+      if (chosen.water > 0) {
+        const curG = loadGarden();
+        curG.water += chosen.water;
+        saveGarden(curG);
+        renderGarden();
+      }
+      msg.textContent = chosen.note;
+      wheelSpinning = false;
+      renderWheelUI();
+      playTone(784, 0.2, 'triangle', 0.07);
+      st(window.innerWidth / 2, window.innerHeight * 0.45, 20);
+    }
+  }, 85);
+};
+renderWheelUI();
+
+/* 3) Mola Zamanlayıcısı (3 / 5 / 10 dk) */
+let timerTotalSec = 180;
+let timerRemainSec = 180;
+let timerInterval = null;
+let timerRunning = false;
+
+function formatMinSec(sec) {
+  const s = Math.max(0, Math.floor(sec));
+  const m = String(Math.floor(s / 60)).padStart(2, '0');
+  const r = String(s % 60).padStart(2, '0');
+  return `${m}:${r}`;
+}
+
+function syncTimerUI() {
+  document.getElementById('timerClock').textContent = formatMinSec(timerRemainSec);
+  const pct = timerTotalSec > 0 ? Math.max(0, Math.min(100, (timerRemainSec / timerTotalSec) * 100)) : 0;
+  document.getElementById('timerBar').style.width = pct + '%';
+  const btn = document.getElementById('timerStartPauseBtn');
+  if (btn) btn.textContent = timerRunning ? 'Duraklat' : 'Başlat';
+}
+
+document.querySelectorAll('#timerPresets .chip').forEach(ch => {
+  ch.onclick = () => {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.querySelectorAll('#timerPresets .chip').forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    timerTotalSec = Number(ch.dataset.sec) || 180;
+    timerRemainSec = timerTotalSec;
+    document.getElementById('timerStatusMsg').textContent = `${Math.round(timerTotalSec / 60)} dakikalık mola seçildi.`;
+    syncTimerUI();
+  };
+});
+
+document.getElementById('timerStartPauseBtn').onclick = () => {
+  if (timerRunning) {
+    clearInterval(timerInterval);
+    timerRunning = false;
+    document.getElementById('timerStatusMsg').textContent = 'Mola duraklatıldı.';
+    syncTimerUI();
+    return;
+  }
+  if (timerRemainSec <= 0) timerRemainSec = timerTotalSec;
+  timerRunning = true;
+  document.getElementById('timerStatusMsg').textContent = 'Mola başladı; derin bir nefes al.';
+  syncTimerUI();
+  timerInterval = setInterval(() => {
+    timerRemainSec -= 1;
+    syncTimerUI();
+    if (timerRemainSec <= 0) {
+      clearInterval(timerInterval);
+      timerRunning = false;
+      timerRemainSec = 0;
+      syncTimerUI();
+      document.getElementById('timerStatusMsg').textContent = '🔔 Mola süresi doldu! Harika bir nefes oldu.';
+      playTone(659.25, 0.25, 'triangle', 0.08);
+      setTimeout(() => playTone(783.99, 0.3, 'triangle', 0.08), 180);
+    }
+  }, 1000);
+};
+
+document.getElementById('timerResetBtn').onclick = () => {
+  clearInterval(timerInterval);
+  timerRunning = false;
+  timerRemainSec = timerTotalSec;
+  document.getElementById('timerStatusMsg').textContent = 'Zamanlayıcı sıfırlandı.';
+  syncTimerUI();
+};
+syncTimerUI();
+
 updateFavicon();
 setInterval(updateFavicon, 900);
 </script></body></html>
