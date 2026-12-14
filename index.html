@@ -6,7 +6,7 @@
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{background:#060811;min-height:100dvh;overflow-x:hidden;overflow-y:auto;font-family:'Poppins',sans-serif;color:#fff;user-select:none;-webkit-tap-highlight-color:transparent;transition:background .5s ease,color .4s ease}
 
-/* Otomatik Gündüz / Gece Teması (Göz yormayan yumuşak geçişler) */
+/* Otomatik Gündüz / Gece Teması */
 body.daytime-theme{background:#0b1326;color:#f8fafc}
 body.daytime-theme .orb.b{background:radial-gradient(circle,rgba(164,36,75,.22) 0%,transparent 72%)}
 body.daytime-theme .orb.m{background:radial-gradient(circle,rgba(56,189,248,.24) 0%,transparent 72%)}
@@ -20,10 +20,14 @@ body.calm-mode .orb.m{background:radial-gradient(circle,rgba(25,70,130,.18) 0%,t
 body.calm-mode .st{opacity:.25}
 body.calm-mode .shooting-star{opacity:.28}
 
+/* Streak Özel Temalar */
+body.streak-aurora .g-orb{background:radial-gradient(circle,rgba(52,211,153,.22),rgba(56,189,248,.16) 60%,transparent 75%)}
+body.streak-aurora .bm-wash{background:linear-gradient(135deg,rgba(16,185,129,.11) 0%,rgba(6,8,17,0) 48%,rgba(56,189,248,.13) 100%)}
+
 body{display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding:calc(68px + env(safe-area-inset-top)) 14px calc(36px + env(safe-area-inset-bottom))}
 #c{position:fixed;inset:0;pointer-events:none;z-index:99}
 
-/* Mobilde Akıcı Arka Plan Katmanları + Hafif Bordo-Mavi Işık & Kayan Yıldızlar */
+/* Arka Plan Katmanları */
 .bg{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
 .orb{position:absolute;width:360px;height:360px;border-radius:50%;transform:translate3d(0,0,0);will-change:transform;animation:dr 13s infinite alternate ease-in-out}
 .b{background:radial-gradient(circle,rgba(37,99,235,.36) 0%,transparent 72%);top:4%;left:-110px}
@@ -197,8 +201,8 @@ body{display:flex;flex-direction:column;align-items:center;justify-content:flex-
 
 /* Sekme & Kart Izgaraları */
 .section-tabs{max-width:480px;width:96%;display:flex;gap:6px;flex-wrap:wrap;justify-content:center;margin-top:12px;margin-bottom:4px;z-index:3}
-.sec-tab{background:rgba(255,255,255,.06);border:1px solid rgba(165,180,252,.24);color:#e2e8f0;border-radius:999px;padding:7px 12px;font-size:.74rem;font-weight:500;cursor:pointer;min-height:36px;transition:.18s}
-.sec-tab.active{background:rgba(255,209,102,.2);border-color:#ffd166;color:#ffd166;font-weight:600}
+.sec-tab{background:rgba(255,255,255,.06);border:1px solid rgba(165,180,252,.24);color:#e2e8f0;border-radius:999px;padding:8px 13px;font-size:.75rem;font-weight:500;cursor:pointer;min-height:38px;transition:.18s}
+.sec-tab.active{background:rgba(255,209,102,.22);border-color:#ffd166;color:#ffd166;font-weight:600;box-shadow:0 0 12px rgba(255,209,102,.18)}
 .tab-group-grid{max-width:480px;width:96%;margin-top:8px;display:grid;grid-template-columns:repeat(2,1fr);gap:8px;z-index:3}
 .quick-card{background:linear-gradient(145deg,rgba(28,16,36,.88),rgba(15,28,54,.88));border:1px solid rgba(165,180,252,.28);border-radius:15px;padding:11px 12px;color:#f8fafc;text-align:left;cursor:pointer;display:flex;align-items:center;gap:9px;min-height:52px;box-shadow:0 8px 20px rgba(0,0,0,.45);transition:.18s;touch-action:manipulation}
 .quick-card:hover{border-color:rgba(255,209,102,.6);transform:translateY(-1px)}
@@ -308,6 +312,9 @@ body.sky-snow .st{opacity:.78}
 .wheel-readout.spinning{transform:scale(1.03);border-color:#ffd166}
 
 .timer-display{font-size:2.1rem;font-weight:700;color:#ffd166;text-align:center;margin:8px 0 10px;letter-spacing:1px}
+.milestone-box{margin-top:8px;padding:9px 11px;border-radius:12px;background:rgba(255,209,102,.09);border:1px solid rgba(255,209,102,.28);font-size:.75rem;color:#fff8e7;line-height:1.45}
+.cosmetic-pill{display:inline-flex;align-items:center;gap:5px;padding:4px 9px;border-radius:999px;font-size:.7rem;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#e2e8f0;cursor:pointer}
+.cosmetic-pill.active{background:rgba(255,209,102,.22);border-color:#ffd166;color:#ffd166;font-weight:600}
 </style></head><body>
 <canvas id="c"></canvas>
 <div class="bg"><div class="orb b"></div><div class="orb m"></div></div>
@@ -341,7 +348,7 @@ body.sky-snow .st{opacity:.78}
 <div class="edge-frame" id="edgeFrame"></div>
 
 <div class="top-bar">
-  <button id="menuOpenBtn" class="menu-attention" type="button"><span>☰ Menü</span><span id="menuSixBadge" class="menu-badge">Bahçe &amp; Banka</span></button>
+  <button id="menuOpenBtn" class="menu-attention" type="button"><span>☰ Menü</span><span id="menuSixBadge" class="menu-badge">Bahçe &amp; Yedek</span></button>
   <div class="top-right-group">
     <span class="top-coin-pill">🪙 <strong id="headerCoinCount">0</strong></span>
     <button id="calmModeBtn" type="button">🌙 Gece</button>
@@ -351,21 +358,22 @@ body.sky-snow .st{opacity:.78}
 
 <div class="drawer-backdrop" id="drawer">
   <div class="menu-card" onclick="event.stopPropagation()">
-    <div class="menu-title">Sayfa Bölümleri</div>
+    <div class="menu-title">Sayfa Bölümleri &amp; Yedek</div>
     <button class="menu-item active" data-view="home" type="button"><span>🌸 Buket &amp; Günlük Akış</span><span>›</span></button>
-    <button class="menu-item" data-view="garden" type="button"><span>🌷 Çiçek Bahçesi</span><span>›</span></button>
+    <button class="menu-item" data-view="garden" type="button"><span>🌷 Çiçek Bahçesi (30 Gün)</span><span>›</span></button>
+    <button class="menu-item" data-view="stress" type="button"><span>🫧 Stres Atma</span><span>›</span></button>
     <button class="menu-item" data-view="deeds" type="button"><span>💛 İyilik Bankası</span><span>›</span></button>
     <button class="menu-item" data-view="wheel" type="button"><span>🎡 Şans Çarkı</span><span>›</span></button>
-    <button class="menu-item" data-view="timer" type="button"><span>⏱️ Mola Zamanlayıcısı</span><span>›</span></button>
+    <button class="menu-item" data-view="timer" type="button"><span>⏱️ Mola &amp; Ambiyans</span><span>›</span></button>
     <button class="menu-item" data-view="drinks" type="button"><span>☕ Çay &amp; Kahve Molası</span><span>›</span></button>
     <button class="menu-item" data-view="snake" type="button"><span>🐍 Bordo-Mavi Yılan Oyunu</span><span>›</span></button>
     <button class="menu-item" data-view="catch" type="button"><span>⚽ Trabzon Kelime Yağmuru</span><span>›</span></button>
     <button class="menu-item" data-view="reflex" type="button"><span>⚡ Hızlı Refleks</span><span>›</span></button>
     <button class="menu-item" data-view="runner" type="button"><span>🏃 Engel Atlama</span><span>›</span></button>
-    <button class="menu-item" data-view="stress" type="button"><span>🫧 Stres Atma</span><span>›</span></button>
     <button class="menu-item" data-view="mood" type="button"><span>🎚️ Şu Anki Modum</span><span>›</span></button>
     <button class="menu-item" data-view="notes" type="button"><span>📝 Kendine Bir Not Bırak</span><span>›</span></button>
     <button class="menu-item" data-view="zikir" type="button"><span>📿 Zikirmatik</span><span>›</span></button>
+    <button class="menu-item" data-view="backup" type="button"><span>💾 İlerleme Yedekle / Yükle</span><span>›</span></button>
   </div>
 </div>
 
@@ -381,7 +389,7 @@ body.sky-snow .st{opacity:.78}
   </div>
 
   <div class="reward-banner" id="dailyRewardBanner">
-    <span id="dailyRewardText">🎁 Her girişte para! Bu giriş hakkın hazır</span>
+    <span id="dailyRewardText">🎁 Günlük giriş ödülü hazır (Günde 1 kez)</span>
     <button class="mini-refresh-btn" id="claimDailyRewardBtn" type="button">+15 🪙 Al</button>
   </div>
 
@@ -392,6 +400,7 @@ body.sky-snow .st{opacity:.78}
       <button class="sky-btn" data-sky="sunset" type="button">🌅 Gün Batımı</button>
       <button class="sky-btn" data-sky="rain" type="button">🌧️ Yağmurlu</button>
       <button class="sky-btn" data-sky="snow" type="button">❄️ Karlı</button>
+      <button class="sky-btn" data-sky="aurora" id="streakAuroraBtn" type="button">🌿 Kuzey Işıkları (3+ Gün)</button>
     </div>
   </div>
 
@@ -410,6 +419,7 @@ body.sky-snow .st{opacity:.78}
   <div class="bouquet-controls">
     <span class="bouquet-note" id="flowerTypeLabel">Kağıt Sarımlı Buket ✨</span>
     <button class="mini-refresh-btn" id="refreshBouquetBtn" type="button">🔄 Buketi Yenile</button>
+    <button class="mini-refresh-btn" id="streakBouquetBtn" type="button" style="display:none">👑 Seri Buketi (7+ Gün)</button>
   </div>
 
   <div class="mb"><p>"Bir hoş sadâ bırakanın kadrini bilir cân elbet,<br>İhsân eden el, dâima sultân olur elbet."</p></div>
@@ -443,7 +453,7 @@ body.sky-snow .st{opacity:.78}
       </div>
       <div class="liter-readout">
         <span class="liter-big" id="waterLiterText">0,00 L / 3,00 L</span>
-        <span class="liter-goal" id="waterCupText">0 / 15 bardak • 1 bardak = 200 ml</span>
+        <span class="liter-goal" id="waterCupText">0 / 15 bardak • Hedef: +2 💧 Su</span>
       </div>
       <div class="liter-bar-bg">
         <div class="liter-bar-fill" id="waterLiterBar"></div>
@@ -453,6 +463,7 @@ body.sky-snow .st{opacity:.78}
         <button class="l-btn" id="addWater600" type="button">+600 ml (3 Bardak)</button>
         <button class="l-btn reset" id="resetWaterBtn" type="button">Sıfırla</button>
       </div>
+      <div class="game-msg" id="waterBonusMsg" style="margin-top:6px;margin-bottom:0;font-size:.72rem"></div>
     </div>
   </div>
 
@@ -466,7 +477,7 @@ body.sky-snow .st{opacity:.78}
     <button class="quick-card" data-view="garden" type="button"><span class="quick-ic">🌷</span><span class="quick-txt">Çiçek Bahçesi</span></button>
     <button class="quick-card" data-view="deeds" type="button"><span class="quick-ic">💛</span><span class="quick-txt">İyilik Bankası</span></button>
     <button class="quick-card" data-view="wheel" type="button"><span class="quick-ic">🎡</span><span class="quick-txt">Şans Çarkı</span></button>
-    <button class="quick-card" data-view="timer" type="button"><span class="quick-ic">⏱️</span><span class="quick-txt">Mola Zamanlayıcısı</span></button>
+    <button class="quick-card" data-view="timer" type="button"><span class="quick-ic">⏱️</span><span class="quick-txt">Mola &amp; Ambiyans</span></button>
     <button class="quick-card" data-view="drinks" type="button"><span class="quick-ic">☕</span><span class="quick-txt">Çay &amp; Kahve Molası</span></button>
     <button class="quick-card" data-view="stress" type="button"><span class="quick-ic">🫧</span><span class="quick-txt">Stres Atma</span></button>
   </div>
@@ -482,6 +493,7 @@ body.sky-snow .st{opacity:.78}
     <button class="quick-card" data-view="mood" type="button"><span class="quick-ic">🎚️</span><span class="quick-txt">Şu Anki Modum</span></button>
     <button class="quick-card" data-view="notes" type="button"><span class="quick-ic">📝</span><span class="quick-txt">Kendine Bir Not Bırak</span></button>
     <button class="quick-card" data-view="zikir" type="button"><span class="quick-ic">📿</span><span class="quick-txt">Zikirmatik</span></button>
+    <button class="quick-card" data-view="backup" type="button"><span class="quick-ic">💾</span><span class="quick-txt">Yedekle / Yükle</span></button>
   </div>
   <div class="ht">Parmağını ekranda gezdir veya bukete dokun haburada ✨</div>
 </div>
@@ -490,7 +502,7 @@ body.sky-snow .st{opacity:.78}
 <div class="view" id="view-garden">
   <div class="panel">
     <h2>🌷 Çiçek Bahçesi (30 Günlük Yolculuk)</h2>
-    <div class="panel-sub">1 ayda (30. seviyeye) maxlanacak şekilde tasarlandı. Bahçeyi canlı sahnede büyüt, çit, duvar ve ev kur!</div>
+    <div class="panel-sub">30 günlük uzun soluklu serüven: her 5 seviyede ara sürpriz, yağmurda otomatik sulama ve karda bacadan duman!</div>
 
     <div class="game-hud">
       <span>🪙 Bakiye: <strong id="gCoinBal">0</strong></span>
@@ -503,6 +515,7 @@ body.sky-snow .st{opacity:.78}
       <canvas id="gardenVisualCanvas" width="420" height="190" style="width:100%;height:190px;border-radius:12px;display:block;margin-top:8px;background:#07131f;border:1px solid rgba(255,255,255,.12)"></canvas>
       <div class="liter-bar-bg" style="margin-top:8px;margin-bottom:6px"><div class="liter-bar-fill" id="gProgressBar"></div></div>
       <div class="garden-scene-row" id="gSceneChips"></div>
+      <div class="milestone-box" id="gMilestoneNote">✨ Ara Aşama (Sv. 5): Bahçeye ilk renkli tomurcuklar dizilir ve Tuba Hoca'ya özel ilk tebrik notu açılır.</div>
       <div class="btn-row" style="margin-top:10px;justify-content:flex-start">
         <button class="mini-refresh-btn" id="gResetGardenBtn" type="button" style="display:none;border-color:rgba(255,209,102,.85);color:#ffd166;background:rgba(255,209,102,.16)">🎉 Bahçe Fullendi! Sıfırla (Yeni Tur)</button>
       </div>
@@ -520,7 +533,7 @@ body.sky-snow .st{opacity:.78}
       <div class="garden-card">
         <div>
           <div class="garden-title"><span>🌱 Çiçek Büyüt</span><span id="gGrowCostLabel">12 🪙 + 1 💧</span></div>
-          <div class="garden-desc">Bahçedeki çiçekleri 1 seviye büyütür (Max Sv.30).</div>
+          <div class="garden-desc">30 seviyelik serüvende çiçekleri 1 seviye büyütür.</div>
         </div>
         <button class="mini-refresh-btn g-grow-flower" id="gGrowFlowerBtn" type="button">Büyüt (+1 Sv)</button>
       </div>
@@ -603,7 +616,7 @@ body.sky-snow .st{opacity:.78}
 <div class="view" id="view-wheel">
   <div class="panel">
     <h2>🎡 Günlük Şans Çarkı</h2>
-    <div class="panel-sub">Günde 1 kez çevir; jeton, bahçe suyu veya keyifli bir mola cümlesi gelsin.</div>
+    <div class="panel-sub">Günde 1 kez çevir; jeton veya bahçe suyu gelsin.</div>
     <div class="game-hud">
       <span>🪙 Bakiye: <strong id="wCoinBal">0</strong></span>
       <span>💧 Bahçe Suyu: <strong id="wWaterBal">0</strong></span>
@@ -619,15 +632,21 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
-<!-- Mola Zamanlayıcısı -->
+<!-- Mola Zamanlayıcısı & Ambiyans -->
 <div class="view" id="view-timer">
   <div class="panel">
-    <h2>⏱️ Mola Zamanlayıcısı</h2>
-    <div class="panel-sub">3, 5 veya 10 dakikalık kısa molalarla kafayı toparla; süre bitince yumuşak tını verir.</div>
+    <h2>⏱️ Mola Zamanlayıcısı &amp; Ambiyans</h2>
+    <div class="panel-sub">3, 5 veya 10 dakikalık molalarda hafif ambiyans tınısı eşliğinde kafayı toparla.</div>
     <div class="targets" id="timerPresets">
       <button class="chip active" data-sec="180" type="button">3 dk</button>
       <button class="chip" data-sec="300" type="button">5 dk</button>
       <button class="chip" data-sec="600" type="button">10 dk</button>
+    </div>
+    <div class="targets" id="ambienceModes" style="margin-bottom:10px">
+      <button class="chip active" data-amb="none" type="button">🔇 Ambiyans Yok</button>
+      <button class="chip" data-amb="rain" type="button">🌧️ Yağmur</button>
+      <button class="chip" data-amb="hearth" type="button">🔥 Şömine</button>
+      <button class="chip" data-amb="ney" type="button">🎶 Ney / Tını</button>
     </div>
     <div class="timer-display" id="timerClock">03:00</div>
     <div class="bar-wrap"><div class="bar-fill" id="timerBar" style="width:100%"></div></div>
@@ -657,13 +676,19 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- Yılan Oyunu -->
 <div class="view" id="view-snake">
   <div class="panel">
     <h2>Bordo-Mavi Yılan Oyunu</h2>
-    <div class="panel-sub">Yemleri topla uzasın; altın 61 yemi +3 puan verir! Ekranda kaydır veya tuşları kullan.</div>
+    <div class="panel-sub">Yemleri topla uzasın; altın 61 yemi +3 puan verir! 30+ rekorla yeni yılan derisi açılır.</div>
     <div class="game-hud">
       <span>Skor: <strong id="sScore">0</strong></span>
       <span>Rekor: <strong id="sBest">0</strong></span>
+    </div>
+    <div class="btn-row" id="snakeSkinRow" style="margin-bottom:8px">
+      <button class="cosmetic-pill active" data-skin="bm" type="button">❤️💙 Bordo-Mavi</button>
+      <button class="cosmetic-pill" data-skin="gold" id="snakeSkinGold" type="button">🔒 Altın Karadeniz (30+ Rekor)</button>
+      <button class="cosmetic-pill" data-skin="emerald" id="snakeSkinEmerald" type="button">🔒 Rize Yeşili (45+ Rekor)</button>
     </div>
     <canvas class="snake-canvas" id="snakeCanvas" width="300" height="300"></canvas>
     <div class="game-msg" id="sMsg"></div>
@@ -679,6 +704,7 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- Kelime Yağmuru -->
 <div class="view" id="view-catch">
   <div class="panel">
     <h2>Trabzon Kelime Yağmuru</h2>
@@ -696,10 +722,11 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- Hızlı Refleks -->
 <div class="view" id="view-reflex">
   <div class="panel">
     <h2>Hızlı Refleks</h2>
-    <div class="panel-sub">20 saniyede beliren parıltılı hedeflere hızlı dokun; kafayı toparlamalık kısa tur.</div>
+    <div class="panel-sub">20 saniyede beliren parıltılı hedeflere hızlı dokun; rekor kırdıkça bahçe kuşu neşelenir!</div>
     <div class="game-hud">
       <span>İsabet: <strong id="rxScore">0</strong></span>
       <span>Süre: <strong id="rxTime">20</strong>s</span>
@@ -713,6 +740,7 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- Engel Atlama -->
 <div class="view" id="view-runner">
   <div class="panel">
     <h2>Engel Atlama</h2>
@@ -733,6 +761,7 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- Stres Atma -->
 <div class="view" id="view-stress">
   <div class="panel">
     <h2>Stres Atma</h2>
@@ -793,6 +822,7 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- Mod -->
 <div class="view" id="view-mood">
   <div class="panel">
     <h2>Şu Anki Modum</h2>
@@ -812,6 +842,7 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- Notlar -->
 <div class="view" id="view-notes">
   <div class="panel">
     <h2>Kendine Bir Not Bırak</h2>
@@ -827,6 +858,7 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- Zikirmatik -->
 <div class="view" id="view-zikir">
   <div class="panel">
     <h2>Zikirmatik</h2>
@@ -847,12 +879,27 @@ body.sky-snow .st{opacity:.78}
   </div>
 </div>
 
+<!-- İlerleme Yedekle / Yükle -->
+<div class="view" id="view-backup">
+  <div class="panel">
+    <h2>💾 İlerleme Yedekle / Yükle</h2>
+    <div class="panel-sub">30 günlük bahçe emeğin, jetonların, rekorların ve notların tarayıcıda saklanır. Buradan metin yedek kodu alıp başka cihazda veya tarayıcı temizlendikten sonra geri yükleyebilirsin.</div>
+    <textarea class="qa-textarea" id="backupCodeBox" placeholder="Yedek kodu burada görünür; geri yüklemek için buraya yapıştır..."></textarea>
+    <div class="btn-row">
+      <button class="soft-btn" id="createBackupBtn" type="button">📤 Yedek Kodu Oluştur &amp; Kopyala</button>
+      <button class="soft-btn" id="restoreBackupBtn" type="button">📥 Kodu Yükle</button>
+    </div>
+    <div class="game-msg" id="backupStatusMsg" style="margin-top:10px">30 günlük serüveninde verin güvende kalsın diye düzenli yedek alabilirsin.</div>
+  </div>
+</div>
+
 <script>
 let soundOn = true, audioCtx = null;
 const soundBtn = document.getElementById('soundToggleBtn');
 soundBtn.onclick = () => {
   soundOn = !soundOn;
   soundBtn.textContent = soundOn ? '🔊 Ses' : '🔇 Kapalı';
+  if (!soundOn) stopAmbience();
 };
 function playTone(freq, dur, type = 'sine', gainVal = 0.06) {
   if (!soundOn) return;
@@ -911,27 +958,29 @@ function syncCoinUI() {
 }
 syncCoinUI();
 
-/* Her Girişte Günlük Para */
-let loginRewardClaimedThisVisit = false;
+/* Günde 1 Kez Giriş Ödülü (F5 Bugu Düzeltildi) */
+function hasClaimedDailyLoginToday() {
+  return localStorage.getItem('tubish_login_reward_' + getTodayKey()) === '1';
+}
 function syncDailyLoginRewardUI() {
   const txt = document.getElementById('dailyRewardText');
   const btn = document.getElementById('claimDailyRewardBtn');
   if (!txt || !btn) return;
-  if (loginRewardClaimedThisVisit) {
-    txt.textContent = '✅ Bu girişinin parası alındı (+15 🪙)';
+  if (hasClaimedDailyLoginToday()) {
+    txt.textContent = '✅ Bugünkü giriş ödülü alındı (+15 🪙)';
     btn.textContent = 'Alındı';
     btn.disabled = true;
     btn.style.opacity = '.65';
   } else {
-    txt.textContent = '🎁 Her girişte para! Bu giriş hakkın hazır';
+    txt.textContent = '🎁 Günlük giriş ödülü hazır (Günde 1 kez)';
     btn.textContent = '+15 🪙 Al';
     btn.disabled = false;
     btn.style.opacity = '1';
   }
 }
 document.getElementById('claimDailyRewardBtn').onclick = () => {
-  if (loginRewardClaimedThisVisit) return;
-  loginRewardClaimedThisVisit = true;
+  if (hasClaimedDailyLoginToday()) return;
+  localStorage.setItem('tubish_login_reward_' + getTodayKey(), '1');
   addCoins(15);
   syncDailyLoginRewardUI();
   playTone(784, 0.2, 'triangle', 0.07);
@@ -1008,7 +1057,8 @@ const views = {
   stress: document.getElementById('view-stress'),
   mood: document.getElementById('view-mood'),
   notes: document.getElementById('view-notes'),
-  zikir: document.getElementById('view-zikir')
+  zikir: document.getElementById('view-zikir'),
+  backup: document.getElementById('view-backup')
 };
 function navigateToView(v, closeDrawer) {
   if (!views[v]) return;
@@ -1018,6 +1068,8 @@ function navigateToView(v, closeDrawer) {
   if (v === 'garden') renderGarden();
   if (v === 'deeds') renderDeedsBank();
   if (v === 'wheel') renderWheelUI();
+  if (v === 'snake') syncSnakeCosmetics();
+  if (v === 'backup') buildBackupString();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 document.querySelectorAll('.menu-item').forEach(btn => {
@@ -1057,6 +1109,7 @@ function updateClockAndGreeting() {
 updateClockAndGreeting();
 setInterval(updateClockAndGreeting, 15000);
 
+let currentStreak = 1;
 function updateStreak() {
   const today = getTodayKey();
   const lastVisit = localStorage.getItem('tubish_last_visit');
@@ -1069,13 +1122,25 @@ function updateStreak() {
     localStorage.setItem('tubish_last_visit', today);
     localStorage.setItem('tubish_streak', String(streak));
   }
-  document.getElementById('streakBadge').textContent = `🔥 ${streak}. Gün`;
+  currentStreak = Math.max(1, streak);
+  document.getElementById('streakBadge').textContent = `🔥 ${currentStreak}. Gün`;
+
+  const auroraBtn = document.getElementById('streakAuroraBtn');
+  const streakBqBtn = document.getElementById('streakBouquetBtn');
+  if (auroraBtn) {
+    auroraBtn.textContent = currentStreak >= 3 ? '🌿 Kuzey Işıkları (Açık)' : `🔒 Kuzey Işıkları (${currentStreak}/3 Gün)`;
+    auroraBtn.style.opacity = currentStreak >= 3 ? '1' : '.72';
+  }
+  if (streakBqBtn) {
+    streakBqBtn.style.display = currentStreak >= 7 ? 'inline-flex' : 'none';
+  }
 }
 updateStreak();
 
 /* Kağıt Sarımlı Buket */
 const s = document.getElementById('s');
 const flowerTypeLabel = document.getElementById('flowerTypeLabel');
+let royalBouquetMode = false;
 function getBouquetWrapHtml() {
   return `<div class="bouquet-wrap">
     <div class="paper-back"></div>
@@ -1114,7 +1179,7 @@ function renderDynamicBouquet() {
     ]
   ];
 
-  const palette = ['tb', 'tm', 'tk', 'tg', 'tp', 'te', 'tc', 'tr', 'tw'];
+  const palette = royalBouquetMode ? ['tb', 'tm', 'tg', 'tr'] : ['tb', 'tm', 'tk', 'tg', 'tp', 'te', 'tc', 'tr', 'tw'];
   const shapes = [
     { cls: 'sh-sunflower', name: 'Ayçiçeği', petals: 9 },
     { cls: 'sh-tulip', name: 'Lale', petals: 5 },
@@ -1130,7 +1195,7 @@ function renderDynamicBouquet() {
   const chosen = layouts[Math.floor(Math.random() * layouts.length)];
   const mixedMode = Math.random() > 0.2;
   const themeShape = shapes[Math.floor(Math.random() * shapes.length)];
-  flowerTypeLabel.textContent = (mixedMode ? 'Kağıt Sarımlı Çeşitli Buket' : `Kağıt Sarımlı ${themeShape.name}`) + ' ✨';
+  flowerTypeLabel.textContent = (royalBouquetMode ? '👑 7+ Gün Seri Buketi' : (mixedMode ? 'Kağıt Sarımlı Çeşitli Buket' : `Kağıt Sarımlı ${themeShape.name}`)) + ' ✨';
 
   chosen.forEach((f) => {
     const shObj = mixedMode
@@ -1139,7 +1204,7 @@ function renderDynamicBouquet() {
 
     let colorClass = palette[Math.floor(Math.random() * palette.length)];
     if (shObj.cls === 'sh-sunflower' && Math.random() > 0.2) colorClass = 'tg';
-    if (shObj.cls === 'sh-snowdrop' && Math.random() > 0.3) colorClass = 'tw';
+    if (shObj.cls === 'sh-snowdrop' && Math.random() > 0.3 && !royalBouquetMode) colorClass = 'tw';
 
     const hVar = Math.round((Math.random() - 0.5) * 16);
     const sVar = Number((f.s + (Math.random() - 0.5) * 0.1).toFixed(2));
@@ -1164,26 +1229,33 @@ function renderDynamicBouquet() {
     g.className = 'cg';
     h.appendChild(g);
 
-    const st = document.createElement('div');
-    st.className = 'sm';
-    st.style.setProperty('--h', (f.h + hVar) + 'px'); st.style.height = (f.h + hVar) + 'px';
-    st.style.animationDelay = f.d + 's';
-    if (f.l == 'b' || f.l == 'l') { const l = document.createElement('div'); l.className = 'lf l'; st.appendChild(l); }
-    if (f.l == 'b' || f.l == 'r') { const r = document.createElement('div'); r.className = 'lf r'; st.appendChild(r); }
+    const stEl = document.createElement('div');
+    stEl.className = 'sm';
+    stEl.style.setProperty('--h', (f.h + hVar) + 'px'); stEl.style.height = (f.h + hVar) + 'px';
+    stEl.style.animationDelay = f.d + 's';
+    if (f.l == 'b' || f.l == 'l') { const l = document.createElement('div'); l.className = 'lf l'; stEl.appendChild(l); }
+    if (f.l == 'b' || f.l == 'r') { const r = document.createElement('div'); r.className = 'lf r'; stEl.appendChild(r); }
 
-    u.append(h, st);
+    u.append(h, stEl);
     s.appendChild(u);
   });
 }
 renderDynamicBouquet();
 document.getElementById('refreshBouquetBtn').onclick = () => {
+  royalBouquetMode = false;
   renderDynamicBouquet();
   playTone(659.25, 0.16, 'triangle', 0.06);
   const rect = s.getBoundingClientRect();
   st(rect.left + rect.width / 2, rect.top + rect.height / 2, 18);
 };
+document.getElementById('streakBouquetBtn').onclick = () => {
+  if (currentStreak < 7) return;
+  royalBouquetMode = !royalBouquetMode;
+  renderDynamicBouquet();
+  playTone(784, 0.18, 'triangle', 0.07);
+};
 
-/* Çiçek Bahçesi Mantığı (30 Gün / 30 Seviye + Canlı Görsel) */
+/* Çiçek Bahçesi Mantığı (30 Gün / 30 Seviye + Ara Aşamalar + Hava Etkileşimi) */
 const GARDEN_KEY = 'tubish_garden_v2';
 const MAX_GARDEN_LV = 30;
 
@@ -1214,6 +1286,30 @@ function saveGarden(g) {
 }
 
 let gardenCyclesCompleted = Number(localStorage.getItem('tubish_garden_cycles') || 0);
+let rainAutoWateredDay = localStorage.getItem('tubish_rain_water_day') || '';
+
+function applyRainAutoWaterIfNeeded() {
+  const sky = localStorage.getItem('tubish_sky_mode') || 'starry';
+  const today = getTodayKey();
+  if (sky === 'rain' && rainAutoWateredDay !== today) {
+    rainAutoWateredDay = today;
+    localStorage.setItem('tubish_rain_water_day', today);
+    const g = loadGarden();
+    g.water += 1;
+    saveGarden(g);
+    const gm = document.getElementById('gardenMsg');
+    if (gm) gm.textContent = '🌧️ Yağmur bahçeyi suladı: bugünlük +1 💧 bahçe suyu eklendi!';
+  }
+}
+
+function getMilestoneText(lv) {
+  if (lv >= 25) return '🌟 Sv. 25+ Sürprizi: Bahçenin dört bir yanında altın parıltılar açıldı! Son 5 adıma yaklaştın.';
+  if (lv >= 20) return '🌺 Sv. 20+ Sürprizi: Çiçekler tam boy açtı; Tuba Hoca için sabır ve emek bahçesi parlıyor.';
+  if (lv >= 15) return '🦋 Sv. 15+ Sürprizi: Bahçenin orta yolu çiçeklendi; 30 günlük yolculuğun tam yarısına geldin!';
+  if (lv >= 10) return '🏮 Sv. 10+ Sürprizi: Bahçede ikinci çiçek kümesi filizlendi; emek yavaş yavaş meyve veriyor.';
+  if (lv >= 5) return '🌸 Sv. 5+ Sürprizi: İlk 5 seviye tamamlandı! Tomurcuklar belirginleşti.';
+  return '✨ Sıradaki Ara Aşama (Sv. 5): 5. seviyede ilk sürpriz çiçek ve Tuba Hoca tebrik notu açılır.';
+}
 
 function isGardenFull(g) {
   return g.flowerLv >= MAX_GARDEN_LV && g.fence && g.wall && g.house && g.well && g.lantern && g.butterfly;
@@ -1225,11 +1321,26 @@ function drawGardenCanvas(g) {
   const ctxG = cvG.getContext('2d');
   const W = cvG.width, H = cvG.height;
   const t = performance.now() * 0.002;
+  const skyMode = localStorage.getItem('tubish_sky_mode') || 'starry';
   ctxG.clearRect(0, 0, W, H);
 
   const sky = ctxG.createLinearGradient(0, 0, 0, H);
-  sky.addColorStop(0, '#09182b');
-  sky.addColorStop(0.62, '#132a46');
+  if (skyMode === 'sunset') {
+    sky.addColorStop(0, '#3b1634');
+    sky.addColorStop(0.62, '#9a3412');
+  } else if (skyMode === 'rain') {
+    sky.addColorStop(0, '#0f172a');
+    sky.addColorStop(0.62, '#1e293b');
+  } else if (skyMode === 'snow') {
+    sky.addColorStop(0, '#0c192c');
+    sky.addColorStop(0.62, '#1d3557');
+  } else if (skyMode === 'aurora') {
+    sky.addColorStop(0, '#052029');
+    sky.addColorStop(0.62, '#0f3d4c');
+  } else {
+    sky.addColorStop(0, '#09182b');
+    sky.addColorStop(0.62, '#132a46');
+  }
   sky.addColorStop(0.62, '#123524');
   sky.addColorStop(1, '#0b2217');
   ctxG.fillStyle = sky;
@@ -1237,7 +1348,7 @@ function drawGardenCanvas(g) {
 
   ctxG.beginPath();
   ctxG.arc(365, 34, 15, 0, Math.PI * 2);
-  ctxG.fillStyle = 'rgba(255,209,102,.88)';
+  ctxG.fillStyle = skyMode === 'sunset' ? 'rgba(251,146,60,.92)' : 'rgba(255,209,102,.88)';
   ctxG.fill();
 
   if (g.wall) {
@@ -1266,6 +1377,18 @@ function drawGardenCanvas(g) {
     ctxG.fillRect(hx + 12, hy + 30, 14, 14);
     ctxG.fillStyle = '#78350f';
     ctxG.fillRect(hx + 40, hy + 32, 14, 30);
+
+    // Karlı temada bacadan duman tüter
+    if (skyMode === 'snow') {
+      for (let sm = 0; sm < 3; sm++) {
+        const sy = 64 - sm * 11 - ((t * 10) % 10);
+        const sx = hx + 52 + Math.sin(t * 2 + sm) * 5 + sm * 3;
+        ctxG.beginPath();
+        ctxG.arc(sx, sy, 4 + sm * 1.5, 0, Math.PI * 2);
+        ctxG.fillStyle = 'rgba(241,245,249,0.55)';
+        ctxG.fill();
+      }
+    }
   }
 
   if (g.well) {
@@ -1329,8 +1452,11 @@ function drawGardenCanvas(g) {
     ctxG.fill();
   }
 
-  if (g.butterfly) {
-    for (let b = 0; b < 3; b++) {
+  // Refleks rekoru veya kelebek varsa canlı kuş/kelebek
+  const bestReflex = Number(localStorage.getItem('reflex_best') || 0);
+  if (g.butterfly || bestReflex >= 10) {
+    const countB = g.butterfly ? 3 : 1;
+    for (let b = 0; b < countB; b++) {
       const bx = (W * 0.25) + b * 95 + Math.cos(t * 1.6 + b * 2) * 22;
       const by = 66 + Math.sin(t * 2.4 + b * 1.7) * 14;
       const wing = Math.abs(Math.sin(t * 8 + b)) * 6 + 2;
@@ -1354,6 +1480,19 @@ function drawGardenCanvas(g) {
       ctxG.fillRect(x, 162, 6, 18);
     }
   }
+
+  if (skyMode === 'rain') {
+    ctxG.strokeStyle = 'rgba(186,230,253,0.45)';
+    ctxG.lineWidth = 1.2;
+    for (let r = 0; r < 24; r++) {
+      const rx = ((r * 37 + t * 90) % W);
+      const ry = ((r * 23 + t * 220) % 150);
+      ctxG.beginPath();
+      ctxG.moveTo(rx, ry);
+      ctxG.lineTo(rx - 4, ry + 11);
+      ctxG.stroke();
+    }
+  }
 }
 
 setInterval(() => {
@@ -1363,6 +1502,7 @@ setInterval(() => {
 }, 120);
 
 function renderGarden() {
+  applyRainAutoWaterIfNeeded();
   syncCoinUI();
   const g = loadGarden();
   const nextPrice = getGrowPriceForLv(g.flowerLv);
@@ -1372,6 +1512,7 @@ function renderGarden() {
   document.getElementById('gFlowerLv').textContent = g.flowerLv;
   document.getElementById('gPlotSummary').textContent = `Sv. ${g.flowerLv}/${MAX_GARDEN_LV} (%${pct})`;
   document.getElementById('gProgressBar').style.width = pct + '%';
+  document.getElementById('gMilestoneNote').textContent = getMilestoneText(g.flowerLv);
 
   const growLabel = document.getElementById('gGrowCostLabel');
   const growBtn = document.getElementById('gGrowFlowerBtn');
@@ -1412,10 +1553,17 @@ function renderGarden() {
     if (!card) return;
     card.classList.toggle('owned', Boolean(g[key]));
     const btn = card.querySelector('.g-buy-item');
-    if (btn && g[key]) {
-      btn.textContent = ownedText;
-      btn.disabled = true;
-      btn.style.opacity = '.65';
+    if (btn) {
+      if (!btn.dataset.origText) btn.dataset.origText = btn.textContent;
+      if (g[key]) {
+        btn.textContent = ownedText;
+        btn.disabled = true;
+        btn.style.opacity = '.65';
+      } else {
+        btn.textContent = btn.dataset.origText;
+        btn.disabled = false;
+        btn.style.opacity = '1';
+      }
     }
   });
 
@@ -1425,7 +1573,7 @@ function renderGarden() {
     resetBtn.style.display = fullNow ? 'inline-flex' : 'none';
   }
   if (fullNow) {
-    document.getElementById('gardenMsg').textContent = `🎉 Bahçe 30/30 ve tüm yapılar tam doldu! (Tamamlanan tur: ${gardenCyclesCompleted}) Sıfırla butonuyla yeni tura geçebilirsin.`;
+    document.getElementById('gardenMsg').textContent = `🎉 Bahçe Fullendi! 30/30 ve tüm yapılar tam doldu! (Tamamlanan tur: ${gardenCyclesCompleted}) Sıfırla butonuyla yeni tura geçebilirsin.`;
   }
 
   drawGardenCanvas(g);
@@ -1462,7 +1610,8 @@ document.getElementById('gGrowFlowerBtn').onclick = () => {
   g.flowerLv += 1;
   saveGarden(g);
   renderGarden();
-  document.getElementById('gardenMsg').textContent = `🌸 Bahçe büyüdü! Yeni seviye: ${g.flowerLv} / ${MAX_GARDEN_LV}.`;
+  const extraMilestone = (g.flowerLv % 5 === 0) ? ` • ${getMilestoneText(g.flowerLv)}` : '';
+  document.getElementById('gardenMsg').textContent = `🌸 Bahçe büyüdü! Yeni seviye: ${g.flowerLv} / ${MAX_GARDEN_LV}${extraMilestone}`;
   playTone(740, 0.16, 'triangle', 0.06);
 };
 
@@ -1561,7 +1710,7 @@ function renderDeedsBank() {
   bank.items.slice().reverse().forEach(it => {
     const div = document.createElement('div');
     div.className = 'qa-item';
-    div.innerHTML = `<div class="qa-meta"><span>${it.time} • Günlük Tek Seferlik Ödül</span><strong>+${it.reward} 🪙</strong></div>`;
+    div.innerHTML = `<div class="qa-meta"><span>${escapeHtml(it.time)} • Günlük Tek Seferlik Ödül</span><strong>+${Number(it.reward) || 25} 🪙</strong></div>`;
     listEl.appendChild(div);
   });
 }
@@ -1627,7 +1776,7 @@ document.getElementById('resetDrinksBtn').onclick = () => {
 };
 renderDrinks();
 
-/* Günlük Görev & 3 Litre Su Takibi (15 Bardak x 200 ml) */
+/* Günlük Görev & 3 Litre Su Takibi (15 Bardak x 200 ml + +2 Su Bonusu) */
 const dailyQuests = [
   "Bugün kendine sıcak bir çay veya kahve hazırlayıp kısa bir mola ver.",
   "Çiçek Bahçesi'ni ziyaret edip çiçeklerini sulamayı veya büyütmeyi dene.",
@@ -1682,14 +1831,28 @@ function setWaterCups(cups) {
   const clamped = Math.max(0, Math.min(TOTAL_CUPS, cups));
   localStorage.setItem('water_cups_' + key, String(clamped));
   renderWaterCups();
+  if (clamped >= TOTAL_CUPS && localStorage.getItem('water_goal_bonus_' + key) !== '1') {
+    localStorage.setItem('water_goal_bonus_' + key, '1');
+    const g = loadGarden();
+    g.water += 2;
+    saveGarden(g);
+    renderGarden();
+    const wMsg = document.getElementById('waterBonusMsg');
+    if (wMsg) wMsg.textContent = '🎉 Tebrikler! 3 Litre su hedefine ulaştın; bahçeye ekstra +2 💧 Bahçe Suyu verildi!';
+    playTone(784, 0.22, 'triangle', 0.07);
+  }
 }
 function renderWaterCups() {
   const cups = getWaterCups();
   const liters = (cups * CUP_ML) / 1000;
   const pct = Math.min(100, Math.round((cups / TOTAL_CUPS) * 100));
   document.getElementById('waterLiterText').textContent = `${liters.toFixed(2).replace('.', ',')} L / 3,00 L`;
-  document.getElementById('waterCupText').textContent = `${cups} / ${TOTAL_CUPS} bardak • 1 bardak = 200 ml`;
+  document.getElementById('waterCupText').textContent = `${cups} / ${TOTAL_CUPS} bardak • 15 bardakta +2 💧`;
   document.getElementById('waterLiterBar').style.width = pct + '%';
+  const wMsg = document.getElementById('waterBonusMsg');
+  if (wMsg && localStorage.getItem('water_goal_bonus_' + getTodayKey()) === '1') {
+    wMsg.textContent = '✅ Bugünkü 3L su hedefi ve +2 💧 bahçe suyu bonusu tamamlandı!';
+  }
 }
 document.getElementById('addWater200').onclick = () => {
   setWaterCups(getWaterCups() + 1);
@@ -1767,7 +1930,7 @@ function applyDailyContent() {
 applyDailyContent();
 setInterval(applyDailyContent, 30000);
 
-/* Klasik Yılan Oyunu */
+/* Klasik Yılan Oyunu + Kozmetik Deriler */
 const sCanvas = document.getElementById('snakeCanvas');
 const sCtx = sCanvas.getContext('2d');
 const sScoreEl = document.getElementById('sScore');
@@ -1775,6 +1938,43 @@ const sBestEl = document.getElementById('sBest');
 const sMsgEl = document.getElementById('sMsg');
 let sBest = Number(localStorage.getItem('snake_best') || 0);
 sBestEl.textContent = sBest;
+let selectedSnakeSkin = localStorage.getItem('snake_skin') || 'bm';
+
+function syncSnakeCosmetics() {
+  const goldBtn = document.getElementById('snakeSkinGold');
+  const emBtn = document.getElementById('snakeSkinEmerald');
+  if (goldBtn) {
+    goldBtn.textContent = sBest >= 30 ? '✨ Altın Karadeniz (Açık)' : '🔒 Altın Karadeniz (30+ Rekor)';
+    goldBtn.style.opacity = sBest >= 30 ? '1' : '.6';
+  }
+  if (emBtn) {
+    emBtn.textContent = sBest >= 45 ? '🌿 Rize Yeşili (Açık)' : '🔒 Rize Yeşili (45+ Rekor)';
+    emBtn.style.opacity = sBest >= 45 ? '1' : '.6';
+  }
+  document.querySelectorAll('#snakeSkinRow .cosmetic-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.skin === selectedSnakeSkin);
+  });
+}
+syncSnakeCosmetics();
+
+document.querySelectorAll('#snakeSkinRow .cosmetic-pill').forEach(btn => {
+  btn.onclick = () => {
+    const sk = btn.dataset.skin;
+    if (sk === 'gold' && sBest < 30) {
+      sMsgEl.textContent = 'Altın Karadeniz derisi için yılan rekorunda 30 puana ulaşmalısın!';
+      return;
+    }
+    if (sk === 'emerald' && sBest < 45) {
+      sMsgEl.textContent = 'Rize Yeşili derisi için yılan rekorunda 45 puana ulaşmalısın!';
+      return;
+    }
+    selectedSnakeSkin = sk;
+    localStorage.setItem('snake_skin', sk);
+    syncSnakeCosmetics();
+    drawSnakeBoard();
+    playTone(620, 0.1, 'sine', 0.05);
+  };
+});
 
 const gridCount = 15;
 const tileSize = sCanvas.width / gridCount;
@@ -1816,7 +2016,13 @@ function drawSnakeBoard() {
     const px = seg.x * tileSize + 1.5;
     const py = seg.y * tileSize + 1.5;
     const sz = tileSize - 3;
-    sCtx.fillStyle = idx === 0 ? '#ffd166' : (idx % 2 === 1 ? '#a4244b' : '#2563eb');
+    if (selectedSnakeSkin === 'gold') {
+      sCtx.fillStyle = idx === 0 ? '#fffbeb' : (idx % 2 === 1 ? '#f59e0b' : '#b45309');
+    } else if (selectedSnakeSkin === 'emerald') {
+      sCtx.fillStyle = idx === 0 ? '#ecfdf5' : (idx % 2 === 1 ? '#10b981' : '#047857');
+    } else {
+      sCtx.fillStyle = idx === 0 ? '#ffd166' : (idx % 2 === 1 ? '#a4244b' : '#2563eb');
+    }
     sCtx.beginPath();
     sCtx.roundRect(px, py, sz, sz, 5);
     sCtx.fill();
@@ -1830,6 +2036,7 @@ function stopSnake(msg) {
     sBest = sScore;
     localStorage.setItem('snake_best', String(sBest));
     sBestEl.textContent = sBest;
+    syncSnakeCosmetics();
   }
   sMsgEl.textContent = msg;
 }
@@ -1879,7 +2086,7 @@ sCanvas.addEventListener('touchmove', e => {
   e.preventDefault();
   const dx = e.touches[0].clientX - touchStartX;
   const dy = e.touches[0].clientY - touchStartY;
-  if (Math.abs(dx) > 18 || Math.abs(dy) > 18) {
+  if (Math.abs(dx) > 12 || Math.abs(dy) > 12) {
     if (Math.abs(dx) > Math.abs(dy)) setSnakeDirection(dx > 0 ? 'RIGHT' : 'LEFT');
     else setSnakeDirection(dy > 0 ? 'DOWN' : 'UP');
     touchStartX = e.touches[0].clientX;
@@ -1919,7 +2126,7 @@ let cBest = Number(localStorage.getItem('catch_best') || 0), cScore = 0, cTime =
 cBestEl.textContent = cBest;
 
 const specialPlus3Words = ['Âl-i Osman', 'Profiterol'];
-const normalPlus1Words = ['Bordo', 'Mavi', '61', 'Çaykara', 'Kahve', 'Çay', 'Biberli Ekmek', 'Mola', 'Huzur'];
+const normalPlus1Words = ['Bordo', 'Mavi', '61', 'Çaykara', 'Kahve', 'Çay', 'Sarma', 'Mola', 'Huzur'];
 const trapMinus2Words = ['Acele', 'Sınıf Defteri', 'Müdür', 'Toplantı'];
 
 function stopCatch() {
@@ -1927,8 +2134,14 @@ function stopCatch() {
   clearInterval(cTimer);
   clearTimeout(cSpawnTimeout);
   cArena.innerHTML = '';
-  if (cScore > cBest) { cBest = cScore; localStorage.setItem('catch_best', cBest); cBestEl.textContent = cBest; }
-  cMsgEl.textContent = `Süre bitti! Toplam puanun: ${cScore}`;
+  let recNote = '';
+  if (cScore > cBest) {
+    cBest = cScore;
+    localStorage.setItem('catch_best', cBest);
+    cBestEl.textContent = cBest;
+    recNote = ' Yeni rekor! Bahçede kanatlı dostlar neşelendi.';
+  }
+  cMsgEl.textContent = `Süre bitti! Toplam puanun: ${cScore}${recNote}`;
 }
 
 function spawnCatchItem() {
@@ -1954,10 +2167,14 @@ function spawnCatchItem() {
   el.style.left = (20 + Math.random() * 60) + '%';
 
   const progress = (30 - cTime) / 30;
-  const dur = Math.max(1050, (1850 - progress * 650) + Math.random() * 320);
+  const dur = Math.max(760, (1380 - progress * 540) + Math.random() * 210);
   el.style.transition = `top ${dur}ms linear`;
   cArena.appendChild(el);
-  requestAnimationFrame(() => { el.style.top = '198px'; });
+  requestAnimationFrame(() => {
+    requestAnimationFrame(() => {
+      if (el.parentElement) el.style.top = '198px';
+    });
+  });
   const rm = setTimeout(() => el.remove(), dur + 80);
 
   el.onpointerdown = ev => {
@@ -1970,7 +2187,7 @@ function spawnCatchItem() {
     el.remove();
   };
 
-  const nextDelay = Math.max(380, 660 - progress * 220);
+  const nextDelay = Math.max(270, 480 - progress * 170);
   cSpawnTimeout = setTimeout(spawnCatchItem, nextDelay);
 }
 
@@ -2236,7 +2453,7 @@ function renderNoteItems() {
   items.slice().reverse().forEach(it => {
     const div = document.createElement('div');
     div.className = 'qa-item';
-    div.innerHTML = `<div class="qa-meta"><span>${escapeHtml(it.tag || 'Günün Notu')} • ${escapeHtml(it.time)}</span><button class="qa-del" data-id="${it.id}" type="button">Sil</button></div><div>${escapeHtml(it.msg)}</div>`;
+    div.innerHTML = `<div class="qa-meta"><span>${escapeHtml(it.tag || 'Günün Notu')} • ${escapeHtml(it.time)}</span><button class="qa-del" data-id="${Number(it.id) || 0}" type="button">Sil</button></div><div>${escapeHtml(it.msg)}</div>`;
     div.querySelector('.qa-del').onclick = () => {
       const next = loadNoteItems().filter(x => x.id !== it.id);
       saveNoteItems(next);
@@ -2270,7 +2487,7 @@ document.getElementById('qaExport').onclick = async () => {
     qaStatusEl.textContent = 'Kopyalanacak not yok.';
     return;
   }
-  const text = items.map(i => `[${i.time}] ${i.tag}: ${i.msg}`).join('\\n');
+  const text = items.map(i => `[${i.time}] ${i.tag}: ${i.msg}`).join('\n');
   try {
     await navigator.clipboard.writeText(text);
     qaStatusEl.textContent = 'Notlar panoya kopyalandı.';
@@ -2527,13 +2744,18 @@ const skyLabels = {
   starry: '🌌 Gökyüzü: Yıldızlı Gece',
   sunset: '🌅 Gökyüzü: Gün Batımı',
   rain: '🌧️ Gökyüzü: Yağmurlu Akşam',
-  snow: '❄️ Gökyüzü: Karlı Gece'
+  snow: '❄️ Gökyüzü: Karlı Gece',
+  aurora: '🌿 Gökyüzü: Kuzey Işıkları'
 };
 function applySkyMode(mode) {
+  if (mode === 'aurora' && currentStreak < 3) {
+    mode = 'starry';
+  }
   const valid = skyLabels[mode] ? mode : 'starry';
   localStorage.setItem(SKY_KEY, valid);
-  document.body.classList.remove('sky-rain', 'sky-sunset', 'sky-snow');
-  if (valid !== 'starry') document.body.classList.add('sky-' + valid);
+  document.body.classList.remove('sky-rain', 'sky-sunset', 'sky-snow', 'streak-aurora');
+  if (valid === 'aurora') document.body.classList.add('streak-aurora');
+  else if (valid !== 'starry') document.body.classList.add('sky-' + valid);
   const lbl = document.getElementById('skyModeLabel');
   if (lbl) lbl.textContent = skyLabels[valid];
   document.querySelectorAll('#homeSkyStrip .sky-btn').forEach(b => {
@@ -2546,9 +2768,18 @@ function applySkyMode(mode) {
   if (valid === 'snow') {
     for (let i = 0; i < 10; i++) cp(Math.random() * innerWidth, innerHeight - 10, 1);
   }
+  if (valid === 'rain') {
+    applyRainAutoWaterIfNeeded();
+  }
+  drawGardenCanvas(loadGarden());
 }
 document.querySelectorAll('#homeSkyStrip .sky-btn').forEach(btn => {
   btn.onclick = () => {
+    if (btn.dataset.sky === 'aurora' && currentStreak < 3) {
+      const lbl = document.getElementById('skyModeLabel');
+      if (lbl) lbl.textContent = '🔒 Kuzey Işıkları için 3 günlük seri gerekli';
+      return;
+    }
     applySkyMode(btn.dataset.sky);
     playTone(540, 0.1, 'sine', 0.05);
   };
@@ -2629,11 +2860,46 @@ document.getElementById('spinWheelBtn').onclick = () => {
 };
 renderWheelUI();
 
-/* Mola Zamanlayıcısı (3 / 5 / 10 dk) */
+/* Mola Zamanlayıcısı + Ambiyans */
 let timerTotalSec = 180;
 let timerRemainSec = 180;
 let timerInterval = null;
 let timerRunning = false;
+let selectedAmbience = 'none';
+let ambInterval = null;
+
+function stopAmbience() {
+  clearInterval(ambInterval);
+  ambInterval = null;
+}
+
+function startAmbience(mode) {
+  stopAmbience();
+  if (!soundOn || mode === 'none') return;
+  const tick = () => {
+    if (!soundOn) return;
+    if (mode === 'rain') {
+      playTone(1100 + Math.random() * 600, 0.045, 'sine', 0.015);
+    } else if (mode === 'hearth') {
+      playTone(130 + Math.random() * 70, 0.07, 'triangle', 0.02);
+    } else if (mode === 'ney') {
+      const notes = [440, 493.88, 523.25, 587.33, 659.25];
+      playTone(notes[Math.floor(Math.random() * notes.length)], 0.55, 'sine', 0.025);
+    }
+  };
+  tick();
+  ambInterval = setInterval(tick, mode === 'ney' ? 1400 : 320);
+}
+
+document.querySelectorAll('#ambienceModes .chip').forEach(ch => {
+  ch.onclick = () => {
+    selectedAmbience = ch.dataset.amb;
+    document.querySelectorAll('#ambienceModes .chip').forEach(x => x.classList.remove('active'));
+    ch.classList.add('active');
+    if (timerRunning) startAmbience(selectedAmbience);
+    else playTone(500, 0.08, 'sine', 0.04);
+  };
+});
 
 function formatMinSec(sec) {
   const s = Math.max(0, Math.floor(sec));
@@ -2653,6 +2919,7 @@ function syncTimerUI() {
 document.querySelectorAll('#timerPresets .chip').forEach(ch => {
   ch.onclick = () => {
     clearInterval(timerInterval);
+    stopAmbience();
     timerRunning = false;
     document.querySelectorAll('#timerPresets .chip').forEach(x => x.classList.remove('active'));
     ch.classList.add('active');
@@ -2666,6 +2933,7 @@ document.querySelectorAll('#timerPresets .chip').forEach(ch => {
 document.getElementById('timerStartPauseBtn').onclick = () => {
   if (timerRunning) {
     clearInterval(timerInterval);
+    stopAmbience();
     timerRunning = false;
     document.getElementById('timerStatusMsg').textContent = 'Mola duraklatıldı.';
     syncTimerUI();
@@ -2673,6 +2941,7 @@ document.getElementById('timerStartPauseBtn').onclick = () => {
   }
   if (timerRemainSec <= 0) timerRemainSec = timerTotalSec;
   timerRunning = true;
+  startAmbience(selectedAmbience);
   document.getElementById('timerStatusMsg').textContent = 'Mola başladı; derin bir nefes al.';
   syncTimerUI();
   timerInterval = setInterval(() => {
@@ -2680,6 +2949,7 @@ document.getElementById('timerStartPauseBtn').onclick = () => {
     syncTimerUI();
     if (timerRemainSec <= 0) {
       clearInterval(timerInterval);
+      stopAmbience();
       timerRunning = false;
       timerRemainSec = 0;
       syncTimerUI();
@@ -2692,12 +2962,112 @@ document.getElementById('timerStartPauseBtn').onclick = () => {
 
 document.getElementById('timerResetBtn').onclick = () => {
   clearInterval(timerInterval);
+  stopAmbience();
   timerRunning = false;
   timerRemainSec = timerTotalSec;
   document.getElementById('timerStatusMsg').textContent = 'Zamanlayıcı sıfırlandı.';
   syncTimerUI();
 };
 syncTimerUI();
+
+/* İlerleme Yedekle / Yükle */
+const backupBoxEl = document.getElementById('backupCodeBox');
+const backupStatusEl = document.getElementById('backupStatusMsg');
+
+function collectAllState() {
+  const obj = {};
+  for (let i = 0; i < localStorage.length; i++) {
+    const k = localStorage.key(i);
+    if (k && (k.startsWith('tubish_') || k.startsWith('deeds_') || k.startsWith('drinks_') || k.startsWith('quest_') || k.startsWith('water_') || k.startsWith('snake_') || k.startsWith('catch_') || k.startsWith('reflex_') || k.startsWith('run_') || k.startsWith('inci_') || k.startsWith('zeynep_') || k.startsWith('mood_') || k.startsWith('zikir_') || k === NOTES_STORAGE_KEY)) {
+      obj[k] = localStorage.getItem(k);
+    }
+  }
+  return obj;
+}
+
+function encodeUtf8Base64(str) {
+  const bytes = new TextEncoder().encode(str);
+  let bin = '';
+  for (let i = 0; i < bytes.length; i++) bin += String.fromCharCode(bytes[i]);
+  return btoa(bin);
+}
+
+function decodeUtf8Base64(b64) {
+  const clean = b64.replace(/\s+/g, '').replace(/-/g, '+').replace(/_/g, '/');
+  const bin = atob(clean);
+  const bytes = new Uint8Array(bin.length);
+  for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+  return new TextDecoder().decode(bytes);
+}
+
+function buildBackupString() {
+  try {
+    const json = JSON.stringify(collectAllState());
+    const encoded = encodeUtf8Base64(json);
+    if (backupBoxEl) backupBoxEl.value = encoded;
+    return encoded;
+  } catch (e) {
+    return '';
+  }
+}
+
+document.getElementById('createBackupBtn').onclick = async () => {
+  const code = buildBackupString();
+  if (!code) {
+    backupStatusEl.textContent = 'Yedek kodu oluşturulamadı.';
+    return;
+  }
+  try {
+    await navigator.clipboard.writeText(code);
+    backupStatusEl.textContent = '✅ Yedek kodu oluşturuldu ve panoya kopyalandı!';
+  } catch (e) {
+    backupStatusEl.textContent = '✅ Yedek kodu kutuda hazır; kopyalayıp saklayabilirsin.';
+  }
+  playTone(659.25, 0.14, 'triangle', 0.06);
+};
+
+document.getElementById('restoreBackupBtn').onclick = () => {
+  const raw = (backupBoxEl ? backupBoxEl.value : '').trim();
+  if (!raw) {
+    backupStatusEl.textContent = 'Önce geçerli bir yedek kodu yapıştır.';
+    return;
+  }
+  try {
+    const json = decodeUtf8Base64(raw);
+    const parsed = JSON.parse(json);
+    if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed)) throw new Error('invalid');
+    Object.keys(parsed).forEach(k => {
+      if (typeof parsed[k] === 'string') localStorage.setItem(k, parsed[k]);
+    });
+    syncCoinUI();
+    renderGarden();
+    renderDeedsBank();
+    renderWheelUI();
+    renderWaterCups();
+    renderDrinks();
+    renderNoteItems();
+    sBest = Number(localStorage.getItem('snake_best') || 0);
+    sBestEl.textContent = sBest;
+    syncSnakeCosmetics();
+    cBest = Number(localStorage.getItem('catch_best') || 0);
+    cBestEl.textContent = cBest;
+    rxBest = Number(localStorage.getItem('reflex_best') || 0);
+    rxBestEl.textContent = rxBest;
+    rBest = Number(localStorage.getItem('run_best') || 0);
+    rBestEl.textContent = rBest;
+    inciStars = Number(localStorage.getItem('inci_stars') || 0);
+    inciStarsEl.textContent = inciStars;
+    zeynepStars = Number(localStorage.getItem('zeynep_stars') || 0);
+    zeynepStarsEl.textContent = zeynepStars;
+    zCount = Number(localStorage.getItem('zikir_count') || 0);
+    zGoal = Number(localStorage.getItem('zikir_goal') || 33);
+    syncZikir();
+    backupStatusEl.textContent = '🎉 İlerleme başarıyla geri yüklendi!';
+    playTone(784, 0.18, 'triangle', 0.07);
+  } catch (e) {
+    backupStatusEl.textContent = '❌ Yedek kodu bozuk veya eksik; kontrol edip tekrar dene.';
+  }
+};
 
 updateFavicon();
 setInterval(updateFavicon, 900);
